@@ -4,6 +4,8 @@ An Arabic programming language built on Lean 4 macros.
 
 لغة برمجة عربية مبنية على ماكروهات Lean 4.
 
+**دليل الاستعمال بالعربية، بالأمثلة:** [docs/GUIDE_AR.md](docs/GUIDE_AR.md)
+
 See [docs/ALBURHAN_SYNTAX.md](docs/ALBURHAN_SYNTAX.md) for the syntax reference.
 
 ## Contents / المحتويات
@@ -13,7 +15,7 @@ See [docs/ALBURHAN_SYNTAX.md](docs/ALBURHAN_SYNTAX.md) for the syntax reference.
 | [AlBurhan.lean](AlBurhan.lean), [AlBurhan/](AlBurhan/) | The library: Arabic names, keywords, types and functions / المكتبة |
 | [examples/](examples/) | Example programs and proofs / أمثلة |
 | [tests/](tests/) | Checks run with Lean / اختبارات |
-| [docs/](docs/) | The syntax reference / مرجع الصيغة |
+| [docs/](docs/) | The Arabic guide and the syntax reference / الدليل ومرجع الصيغة |
 | [assets/logo/](assets/logo/) | The logo / الشعار |
 | [tools/vscode-dad-rtl/](tools/vscode-dad-rtl/) | A right-to-left preview for VS Code / عرض من اليمين إلى اليسار في VS Code |
 
