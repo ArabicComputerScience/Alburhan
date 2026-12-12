@@ -1,6 +1,6 @@
-import Burhan.Parser
+import AlBurhan.Parser
 /-!
-# الكلمات المفتاحية للغة «برهان»
+# الكلمات المفتاحية للغة «البرهان»
 
 كل كلمة عربية هنا ماكرو يتحول إلى شفرة Lean عادية.
 بعض الكلمات تقبل الكتابة بالهمزة وبدونها (إذا / اذا ...).
@@ -10,17 +10,17 @@ import Burhan.Parser
 -/
 open Lean Parser
 
-namespace Burhan
+namespace AlBurhan
 
-/-- يحوّل نتيجة `Burhan.arIdent` إلى `Ident` عادي. -/
+/-- يحوّل نتيجة `AlBurhan.arIdent` إلى `Ident` عادي. -/
 def toId (x : Syntax) : Ident := ⟨x⟩
 
 /-! ## المعاملات (binders): `س`، `(س ص : عدد)`، `{ن : Type}` -/
 
 declare_syntax_cat arBinder
-syntax Burhan.arIdent : arBinder
-syntax "(" Burhan.arIdent+ " : " term ")" : arBinder
-syntax "{" Burhan.arIdent+ (" : " term)? "}" : arBinder
+syntax AlBurhan.arIdent : arBinder
+syntax "(" AlBurhan.arIdent+ " : " term ")" : arBinder
+syntax "{" AlBurhan.arIdent+ (" : " term)? "}" : arBinder
 
 /-- معامل لـ `def` و`theorem`. -/
 def toDeclBinder : TSyntax `arBinder → MacroM Syntax
@@ -112,7 +112,7 @@ syntax:lead (name := arFunAlts) "دالة" arAlt+ : term
   `(fun $[| $ps,* => $rs]*)
 
 /-- `ليكن س := 5 ؛ س + 1` -/
-syntax:lead (name := arLet) "ليكن " Burhan.arIdent (" : " term)? " := " term (" ؛ " <|> "; ") term : term
+syntax:lead (name := arLet) "ليكن " AlBurhan.arIdent (" : " term)? " := " term (" ؛ " <|> "; ") term : term
 @[macro arLet] def expandArLet : Macro := fun stx => do
   -- `؛` or `;`: read by position (see `expandArIf`).
   let x := toId stx[1]; let v : Term := ⟨stx[4]⟩; let b : Term := ⟨stx[6]⟩
@@ -132,7 +132,7 @@ syntax:lead (name := arMatch) "حسب " term,+ " مع" arAlt+ : term
 macro:lead "اطبع " t:term : term => `(IO.println (toString $t))
 
 /-- `لكل س : عدد ، س + 0 = س` -/
-syntax:lead (name := arForall) "لكل " Burhan.arIdent+ (" : " term)? (" ، " <|> ", ") term : term
+syntax:lead (name := arForall) "لكل " AlBurhan.arIdent+ (" : " term)? (" ، " <|> ", ") term : term
 @[macro arForall] def expandArForall : Macro := fun stx => do
   -- `،` or `,`: read by position (see `expandArIf`).
   let xs := stx[1].getArgs.map toId; let p : Term := ⟨stx[4]⟩
@@ -140,7 +140,7 @@ syntax:lead (name := arForall) "لكل " Burhan.arIdent+ (" : " term)? (" ، " <
   else `(∀ $xs* : $(⟨stx[2][1]⟩), $p)
 
 /-- `يوجد س : عدد ، س > 3` -/
-syntax:lead (name := arExists) "يوجد " Burhan.arIdent+ (" : " term)? (" ، " <|> ", ") term : term
+syntax:lead (name := arExists) "يوجد " AlBurhan.arIdent+ (" : " term)? (" ، " <|> ", ") term : term
 @[macro arExists] def expandArExists : Macro := fun stx => do
   -- `،` or `,`: read by position (see `expandArIf`).
   let xs := stx[1].getArgs.map toId; let p : Term := ⟨stx[4]⟩
@@ -153,12 +153,12 @@ syntax:lead (name := arExists) "يوجد " Burhan.arIdent+ (" : " term)? (" ، "
 
 macro:lead "افعل " s:doSeq : term => `(do $s)
 
-syntax (name := doArLet) "ليكن " Burhan.arIdent (" : " term)? " := " term : doElem
-syntax (name := doArBind) "ليكن " Burhan.arIdent " → " term : doElem
-syntax (name := doArMut) "متغير " Burhan.arIdent (" : " term)? " := " term : doElem
-syntax (name := doArAdd) (Burhan.arIdentNoAntiquot <|> ident) " += " term : doElem
+syntax (name := doArLet) "ليكن " AlBurhan.arIdent (" : " term)? " := " term : doElem
+syntax (name := doArBind) "ليكن " AlBurhan.arIdent " → " term : doElem
+syntax (name := doArMut) "متغير " AlBurhan.arIdent (" : " term)? " := " term : doElem
+syntax (name := doArAdd) (AlBurhan.arIdentNoAntiquot <|> ident) " += " term : doElem
 syntax (name := doArRet) ("أرجع " <|> "ارجع ") term : doElem
-syntax (name := doArFor) "لكل " Burhan.arIdent " في " term " افعل " doSeq : doElem
+syntax (name := doArFor) "لكل " AlBurhan.arIdent " في " term " افعل " doSeq : doElem
 syntax (name := doArWhile) "بينما " term " افعل " doSeq : doElem
 syntax (name := doArRepeat) "كرر " term " مرات" " افعل " doSeq : doElem
 syntax (name := doArIf) (priority := high) ("إذا " <|> "اذا ") term (" فإن " <|> " فان ") doSeq
@@ -196,7 +196,7 @@ macro_rules (kind := doArRepeat)
 /-! ## الأوامر (commands) -/
 
 /-- `عرف مربع (س : عدد) : عدد := س * س` -/
-syntax (name := arDef) "عرف " Burhan.arIdent arBinder* (" : " term)? " := " term : command
+syntax (name := arDef) "عرف " AlBurhan.arIdent arBinder* (" : " term)? " := " term : command
 macro_rules (kind := arDef)
   | `(عرف $n $bs* : $t := $v) => do
     `(def $(toId n.raw):ident $(← toDeclBinders bs)* : $t := $v)
@@ -204,7 +204,7 @@ macro_rules (kind := arDef)
     `(def $(toId n.raw):ident $(← toDeclBinders bs)* := $v)
 
 /-- `عرف مضروب : عدد ⟵ عدد | 0 <= 1 | ن + 1 <= (ن + 1) * مضروب ن` -/
-syntax (name := arDefAlts) "عرف " Burhan.arIdent arBinder* " : " term arAlt+ : command
+syntax (name := arDefAlts) "عرف " AlBurhan.arIdent arBinder* " : " term arAlt+ : command
 @[macro arDefAlts] def expandArDefAlts : Macro := fun stx => do
     let n := stx[1]; let t : Term := ⟨stx[4]⟩
     let bs : Array (TSyntax `arBinder) := stx[2].getArgs.map (⟨·⟩)
@@ -217,7 +217,7 @@ syntax (name := arEval) ("احسب " <|> "أحسب ") term : command
   -- `احسب` or `أحسب`: read by position (see `expandArIf`).
   `(#eval $(⟨stx[1]⟩))
 
-/-- يجعل مخرجات Lean أقرب إلى برهان: تُحذف «» من الأسماء العربية و`Prop` تصبح `عبارة`.
+/-- يجعل مخرجات Lean أقرب إلى البرهان: تُحذف «» من الأسماء العربية و`Prop` تصبح `عبارة`.
 The arrow `→` is kept: `أ → ب` would be `ب ⟵ أ`, and swapping the two sides
 cannot be done safely on text. -/
 def arabizeOutput (s : String) : String :=
@@ -245,7 +245,7 @@ elab tk:"افحص " t:term : command => liftTermElabM do
 macro "نفذ " s:doSeq : command => `(#eval (do $s : IO Unit))
 
 /-- `نوع لون | أحمر | أخضر | أزرق` : نوع جديد. -/
-syntax (name := arInductive) "نوع " Burhan.arIdent arBinder* (" | " Burhan.arIdent arBinder*)+ : command
+syntax (name := arInductive) "نوع " AlBurhan.arIdent arBinder* (" | " AlBurhan.arIdent arBinder*)+ : command
 macro_rules (kind := arInductive)
   | `(نوع $n $bs* $[| $cs $cbs*]*) => do
     let ctors ← (cs.zip cbs).mapM fun (c, cb) => do
@@ -253,7 +253,7 @@ macro_rules (kind := arInductive)
     `(inductive $(toId n.raw):ident $(← toDeclBinders bs)* where $ctors:ctor* deriving Repr, BEq)
 
 /-- `بنية نقطة حيث (س : عدد) (ص : عدد)` -/
-syntax (name := arStructure) "بنية " Burhan.arIdent " حيث" ("(" Burhan.arIdent+ " : " term ")")+ : command
+syntax (name := arStructure) "بنية " AlBurhan.arIdent " حيث" ("(" AlBurhan.arIdent+ " : " term ")")+ : command
 macro_rules (kind := arStructure)
   | `(بنية $n حيث $[($fs* : $ts)]*) => do
     let fields ← (fs.zip ts).mapM fun (f, t) =>
@@ -263,21 +263,21 @@ macro_rules (kind := arStructure)
 /-! ## البراهين -/
 
 /-- `مبرهنة اسم : عبارة البرهان تكتيكات` -/
-syntax (name := arTheorem) "مبرهنة " Burhan.arIdent arBinder* " : " term " البرهان "
+syntax (name := arTheorem) "مبرهنة " AlBurhan.arIdent arBinder* " : " term " البرهان "
   Lean.Parser.Tactic.tacticSeq : command
 macro_rules (kind := arTheorem)
   | `(مبرهنة $n $bs* : $t البرهان $p) => do
     `(theorem $(toId n.raw):ident $(← toDeclBinders bs)* : $t := by $p)
 
 macro colGe "بالانعكاس" : tactic => `(tactic| rfl)
-syntax (name := arIntro) colGe "ليكن " Burhan.arIdent+ : tactic
+syntax (name := arIntro) colGe "ليكن " AlBurhan.arIdent+ : tactic
 macro_rules (kind := arIntro) | `(tactic| ليكن $xs*) => `(tactic| intro $(xs.map (toId ·.raw))*)
 macro colGe "طبق " t:term : tactic => `(tactic| apply $t)
 macro colGe "بالضبط " t:term : tactic => `(tactic| exact $t)
 macro colGe "عوض " "[" rs:term,* "]" : tactic => do
   let rules ← rs.getElems.mapM fun r => `(Lean.Parser.Tactic.rwRule| $r:term)
   `(tactic| rw [$rules,*])
-syntax (name := arInduction) colGe "بالاستقراء " Burhan.arIdent : tactic
+syntax (name := arInduction) colGe "بالاستقراء " AlBurhan.arIdent : tactic
 macro_rules (kind := arInduction)
   | `(tactic| بالاستقراء $x) => `(tactic| induction $(toId x.raw):ident <;> simp_all)
 macro colGe "بسط" : tactic => `(tactic| simp_all)
@@ -285,4 +285,4 @@ macro colGe "بالحساب" : tactic => `(tactic| omega)
 macro colGe "قرر" : tactic => `(tactic| decide)
 macro colGe "خذ " t:term : tactic => `(tactic| exists $t)
 
-end Burhan
+end AlBurhan

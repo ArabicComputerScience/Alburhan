@@ -1,7 +1,7 @@
 import Lake
 open Lake DSL
 
-package «burhan» where
+package «alburhan» where
 
 @[default_target]
-lean_lib Burhan where
+lean_lib AlBurhan where

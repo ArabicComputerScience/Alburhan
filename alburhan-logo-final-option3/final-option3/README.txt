@@ -1,16 +1,16 @@
-Burhan / برهان: final logo, option 3 "Code & Turnstile" (⊢ before ب)
+AlBurhan / البرهان: final logo, option 3 "Code & Turnstile" (⊢ before ب)
 Exported 2026-12-12
 
 svg/   (vector masters, edit or scale these)
-  burhan-logo.svg            light version, transparent background
-  burhan-logo-dark.svg       dark version, background #0D1117
+  alburhan-logo.svg            light version, transparent background
+  alburhan-logo-dark.svg       dark version, background #0D1117
 pdf/   (vector, for print and documents; all text is outlined, no fonts needed)
-  burhan-logo.pdf
-  burhan-logo-dark.pdf
+  alburhan-logo.pdf
+  alburhan-logo-dark.pdf
 png/   (full logo, 900:734 ratio)
-  burhan-logo-1024.png / -2048 / -4096        light, transparent background
-  burhan-logo-white-2048.png / -4096          light, on white
-  burhan-logo-dark-1024.png / -2048 / -4096   dark, on #0D1117
+  alburhan-logo-1024.png / -2048 / -4096        light, transparent background
+  alburhan-logo-white-2048.png / -4096          light, on white
+  alburhan-logo-dark-1024.png / -2048 / -4096   dark, on #0D1117
 favicon/   (mark only: ⊢ + ب)
   favicon.ico                16, 32, 48, 64, 128, 256 px
   favicon.svg                vector icon for modern browsers

@@ -105,7 +105,7 @@ function activate(context) {
     if (!editor) return;
     doc = editor.document;
     if (!panel) {
-      panel = vscode.window.createWebviewPanel('dadRtl', 'برهان ←', vscode.ViewColumn.Beside,
+      panel = vscode.window.createWebviewPanel('dadRtl', 'البرهان ←', vscode.ViewColumn.Beside,
         { enableScripts: true });
       panel.onDidDispose(() => { panel = null; });
       panel.webview.onDidReceiveMessage(async m => {

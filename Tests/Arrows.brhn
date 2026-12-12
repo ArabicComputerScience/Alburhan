@@ -1,4 +1,4 @@
-import Burhan
+import AlBurhan
 -- Checks for the arrows: `<=` in functions and cases, and `ب ← أ` = `ب ⟵ أ` = `أ → ب`.
 -- Run: lake env lean Tests/Arrows.brhn   (no output means every check passed)
 

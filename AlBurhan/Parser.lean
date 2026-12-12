@@ -5,7 +5,7 @@ import Lean
 لا يقبل Lean الحروف العربية في الأسماء (`isIdFirst` في Lean يقبل اللاتينية واليونانية فقط)،
 فكان يلزم كتابة `«العدد»` بدل `العدد`. هذا الملف يضيف:
 
-* `Burhan.arIdent` : محلل لاسم عربي مثل `العدد` أو `قائمة.طول` (أجزاء مفصولة بنقطة).
+* `AlBurhan.arIdent` : محلل لاسم عربي مثل `العدد` أو `قائمة.طول` (أجزاء مفصولة بنقطة).
 * حدّاً (term) لكل اسم عربي، فيصبح `العدد + 1` حدّاً صحيحاً في أي مكان.
 * الأعداد تُكتب بالأرقام المعتادة 1 2 3.
 
@@ -14,7 +14,7 @@ import Lean
 -/
 open Lean Parser
 
-namespace Burhan
+namespace AlBurhan
 
 /-- حرف عربي يصلح لبداية اسم. -/
 def isArLetter (c : Char) : Bool :=
@@ -118,25 +118,25 @@ def arSym (sym : String) : Parser :=
 /-! ## المنسِّقات (يحتاجها Lean لطباعة الشفرة) -/
 section
 open PrettyPrinter
-@[combinator_formatter Burhan.arSym]
+@[combinator_formatter AlBurhan.arSym]
 def arSym.formatter (sym : String) : Formatter := Lean.Parser.symbol.formatter sym
-@[combinator_parenthesizer Burhan.arSym]
+@[combinator_parenthesizer AlBurhan.arSym]
 def arSym.parenthesizer (sym : String) : Parenthesizer := Lean.Parser.symbol.parenthesizer sym
-@[combinator_formatter Burhan.arIdentOnly]
+@[combinator_formatter AlBurhan.arIdentOnly]
 def arIdentOnly.formatter : Formatter := Lean.Parser.Term.ident.formatter
-@[combinator_parenthesizer Burhan.arIdentOnly]
+@[combinator_parenthesizer AlBurhan.arIdentOnly]
 def arIdentOnly.parenthesizer : Parenthesizer := Lean.Parser.Term.ident.parenthesizer
-@[combinator_formatter Burhan.arIdent]
+@[combinator_formatter AlBurhan.arIdent]
 def arIdent.formatter : Formatter := Lean.Parser.Term.ident.formatter
-@[combinator_parenthesizer Burhan.arIdent]
+@[combinator_parenthesizer AlBurhan.arIdent]
 def arIdent.parenthesizer : Parenthesizer := Lean.Parser.Term.ident.parenthesizer
-@[combinator_formatter Burhan.arIdentNoAntiquot]
+@[combinator_formatter AlBurhan.arIdentNoAntiquot]
 def arIdentNoAntiquot.formatter : Formatter := Lean.Parser.Term.ident.formatter
-@[combinator_parenthesizer Burhan.arIdentNoAntiquot]
+@[combinator_parenthesizer AlBurhan.arIdentNoAntiquot]
 def arIdentNoAntiquot.parenthesizer : Parenthesizer := Lean.Parser.Term.ident.parenthesizer
-@[combinator_formatter Burhan.arNumNoAntiquot]
+@[combinator_formatter AlBurhan.arNumNoAntiquot]
 def arNumNoAntiquot.formatter : Formatter := Lean.Parser.Term.num.formatter
-@[combinator_parenthesizer Burhan.arNumNoAntiquot]
+@[combinator_parenthesizer AlBurhan.arNumNoAntiquot]
 def arNumNoAntiquot.parenthesizer : Parenthesizer := Lean.Parser.Term.num.parenthesizer
 end
 
@@ -150,4 +150,4 @@ end
   leadingNode ``Lean.Parser.Term.dotIdent maxPrec
     ("." >> checkNoWsBefore >> arIdentNoAntiquot)
 
-end Burhan
+end AlBurhan
