@@ -4,9 +4,9 @@ An Arabic programming language built on Lean 4 macros.
 
 لغة برمجة عربية مبنية على ماكروهات Lean 4.
 
-**دليل الاستعمال بالعربية، بالأمثلة:** [docs/GUIDE_AR.md](docs/GUIDE_AR.md)، أو صفحة ويب تُفتح في المتصفح: [docs/GUIDE_AR.html](docs/GUIDE_AR.html) (تُولَّد مع GUIDE_AR.md من [docs/GUIDE_AR.source.md](docs/GUIDE_AR.source.md))
+**التوثيق / Documentation:** [arabiccomputerscience.github.io/Burahan](https://arabiccomputerscience.github.io/Burahan/): دليل البرهان بالعربية، بالأمثلة، ومرجع الصيغة. مكتوب بـ [Verso](https://github.com/leanprover/verso)، ويتحقق Lean من كل مثال فيه عند بنائه.
 
-See [docs/ALBURHAN_SYNTAX.md](docs/ALBURHAN_SYNTAX.md) for the syntax reference.
+The documentation is written in Verso, in [docs/](docs/): the Arabic guide ([docs/AlBurhanDocs/Guide.lean](docs/AlBurhanDocs/Guide.lean)) and the syntax reference ([docs/AlBurhanDocs/Syntax.lean](docs/AlBurhanDocs/Syntax.lean)). Every example is checked by Lean when the site is built; to build it yourself, run `lake build` and then `lake exe alburhan-docs --output _out` in `docs/` (the site is in `docs/_out/html-multi`). GitHub Actions publishes it to GitHub Pages on every push to `main`.
 
 ## Contents / المحتويات
 
@@ -15,7 +15,7 @@ See [docs/ALBURHAN_SYNTAX.md](docs/ALBURHAN_SYNTAX.md) for the syntax reference.
 | [AlBurhan.lean](AlBurhan.lean), [AlBurhan/](AlBurhan/) | The library: Arabic names, keywords, types and functions / المكتبة |
 | [examples/](examples/) | Example programs and proofs / أمثلة |
 | [tests/](tests/) | Checks run with Lean / اختبارات |
-| [docs/](docs/) | The Arabic guide and the syntax reference / الدليل ومرجع الصيغة |
+| [docs/](docs/) | The documentation in Verso: the Arabic guide and the syntax reference / التوثيق بـ Verso: الدليل ومرجع الصيغة |
 | [assets/logo/](assets/logo/) | The logo / الشعار |
 | [tools/vscode-alburhan-rtl/](tools/vscode-alburhan-rtl/) | A right-to-left preview for VS Code / عرض من اليمين إلى اليسار في VS Code |
 

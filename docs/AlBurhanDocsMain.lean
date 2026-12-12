@@ -1,0 +1,21 @@
+import VersoManual
+import AlBurhanDocs
+
+open Verso.Genre Manual
+
+/-- Builds the site. The files in static/ are read when the site is built:
+right-to-left pages, AlBurhan code laid out as in Katib, and the Arabic font. -/
+def main (args : List String) : IO UInt32 := do
+  let css ← IO.FS.readFile "static/alburhan.css"
+  let js ← IO.FS.readFile "static/alburhan-rtl.js"
+  let font (file : String) : IO DataFile := do
+    return { filename := file, contents := ← IO.FS.readBinFile s!"static/fonts/{file}" }
+  let fonts := [← font "NotoNaskhArabic-Regular.ttf", ← font "NotoNaskhArabic-Bold.ttf"]
+  manualMain (%doc AlBurhanDocs) (options := args) (config := {
+    extraCss := (∅ : Std.HashSet CSS).insert ⟨css⟩
+    extraJs := (∅ : Std.HashSet JS).insert ⟨js⟩
+    extraDataFiles := Std.HashSet.ofList fonts
+    sourceLink := some "https://github.com/ArabicComputerScience/Burahan"
+    issueLink := some "https://github.com/ArabicComputerScience/Burahan/issues"
+    emitTeX := false
+  })

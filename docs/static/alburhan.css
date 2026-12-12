@@ -1,0 +1,32 @@
+/* AlBurhan's site: Arabic text in Noto Naskh Arabic (SIL Open Font License,
+   static/fonts/LICENSE-Noto.txt), pages right to left when written in Arabic. */
+@font-face { font-family: "AlBurhan Naskh"; font-weight: 400; src: url("-verso-data/NotoNaskhArabic-Regular.ttf") format("truetype"); }
+@font-face { font-family: "AlBurhan Naskh"; font-weight: 700; src: url("-verso-data/NotoNaskhArabic-Bold.ttf") format("truetype"); }
+
+/* Verso's font variables, with an Arabic font before the generic family, so
+   Arabic letters always join (in the text, the headings and the code). */
+:root {
+  --verso-structure-font-family: "Helvetica Neue", "Segoe UI", "Roboto", Arial, "AlBurhan Naskh", sans-serif;
+  --verso-text-font-family: "Helvetica Neue", "Segoe UI", "Roboto", Arial, "AlBurhan Naskh", sans-serif;
+  --verso-code-font-family: "DejaVu Sans Mono", Consolas, "Courier New", "AlBurhan Naskh", monospace;
+}
+html[lang="ar"] {
+  --verso-structure-font-family: "AlBurhan Naskh", "Noto Naskh Arabic", "Segoe UI", Arial, sans-serif;
+  --verso-text-font-family: "AlBurhan Naskh", "Noto Naskh Arabic", "Segoe UI", Arial, sans-serif;
+}
+html[lang="ar"] main { line-height: 1.9; }
+
+/* A code block keeps the direction of its code (set by alburhan-rtl.js). */
+code.block[dir="rtl"], pre > code[dir="rtl"] { text-align: right; }
+code.block[dir="ltr"], pre > code[dir="ltr"] { text-align: left; }
+
+/* Katib's code colours (Verso's pages are always light). */
+.hl.lean { --ab-kw: #7a1fa2; --ab-const: #0b5e8a; --ab-num: #0a7d55; --ab-str: #b3261e;
+  --ab-com: #5b6873; --ab-op: #5d4ab1; --ab-br: #55606b; }
+.hl.lean .token.keyword, .hl.lean .token.built-in { color: var(--ab-kw); font-weight: bold; }
+.hl.lean .const { color: var(--ab-const); }
+.hl.lean .literal.number { color: var(--ab-num); }
+.hl.lean .literal.string { color: var(--ab-str); }
+.hl.lean .comment { color: var(--ab-com); font-style: italic; }
+.hl.lean .punctuation.operator { color: var(--ab-op); }
+.hl.lean .punctuation.bracket, .hl.lean .punctuation.separator { color: var(--ab-br); }
