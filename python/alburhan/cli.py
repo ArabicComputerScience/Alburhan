@@ -8,6 +8,8 @@
 
 Like `jupyter lab`: it runs until Ctrl+C. Katib itself is the web page
 https://arabiccomputerscience.github.io/Katib/; nothing of it is installed.
+With `pip install alkatib` (Katib with its page, offline), the same `katib`
+command also opens folders the Katib way: `katib [folder]`.
 """
 from __future__ import annotations
 
@@ -99,14 +101,33 @@ def ensure_alburhan_lean(root: Path, yes: bool) -> None:
             print(f"Lean {LEAN_VERSION} could not be installed.")
 
 
+def katib_package():
+    """The `katib` module of `pip install alkatib` (Katib with its page, offline), or None."""
+    try:
+        from katib import cli as katib_cli, __version__ as katib_version
+        return katib_cli, katib_version
+    except ImportError:
+        return None
+
+
 def main(argv: list[str] | None = None) -> int:
+    """The `katib` command. `katib alburhan …` is this package's; anything
+    else (`katib [folder]`, `katib example`) goes to Katib's own package when
+    it is installed (`pip install alkatib`), so the two never fight over the
+    command."""
     argv = sys.argv[1:] if argv is None else argv
+    katib = katib_package()
     if argv[:1] in (["--version"], ["-V"]):
         print(f"alburhan {__version__} (Lean {LEAN_VERSION})")
+        if katib:
+            print(f"katib {katib[1]} (pip install alkatib)")
         return 0
     if argv[:1] != ["alburhan"]:
+        if katib:
+            return katib[0].main(argv)
         print(USAGE)
         print("Opens Katib, the AlBurhan editor, on a folder of this computer.")
+        print("For `katib [folder]` with the editor on this computer (offline): pip install alkatib")
         return 0 if argv[:1] in (["-h"], ["--help"]) else 2
     ap = argparse.ArgumentParser(prog="katib alburhan",
                                  description="Open Katib, the AlBurhan editor (on GitHub Pages), with Lean on this computer.")

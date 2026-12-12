@@ -60,6 +60,15 @@ class Command(unittest.TestCase):
         self.assertEqual(main(["--help"]), 0)
         self.assertEqual(main(["--version"]), 0)
 
+    def test_other_words_go_to_katib_when_installed(self):
+        from unittest import mock
+        seen = []
+        fake = mock.Mock(main=lambda argv: seen.append(argv) or 0)
+        with mock.patch("alburhan.cli.katib_package", return_value=(fake, "0.3.2")):
+            self.assertEqual(main(["example"]), 0)
+            self.assertEqual(main([]), 0)
+        self.assertEqual(seen, [["example"], []])
+
     def test_link_to_katib_on_pages(self):
         link = katib_link(8891, "abc")
         self.assertTrue(link.startswith("https://arabiccomputerscience.github.io/Katib/#bridge="))

@@ -30,6 +30,18 @@ and Lean stay on your computer. Stop the bridge with Ctrl+C.
 * `--yes` installs Lean without asking, if it is missing.
 * `katib --version` prints the version of this package and of Lean.
 
+## With the editor on your computer: `pip install alkatib`
+
+`pip install alkatib` installs Katib with its page, so it also works offline
+(and in Safari), and brings this package with it. The same `katib` command
+then also opens a folder the Katib way, on a local page:
+
+```
+pip install alkatib
+katib "C:\Users\me\Desktop\My AlBurhan files"   # Katib on this computer
+katib alburhan                                   # Katib on GitHub Pages
+```
+
 ## Lean
 
 AlBurhan is built for Lean `v4.36.0`, and Lean only reads libraries built
