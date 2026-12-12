@@ -111,10 +111,14 @@ syntax:lead (name := arFunAlts) "دالة" arAlt+ : term
   let (ps, rs) := splitAlts stx[1]
   `(fun $[| $ps,* => $rs]*)
 
-/-- `ليكن س := 5 ؛ س + 1` -/
-syntax:lead (name := arLet) "ليكن " AlBurhan.arIdent (" : " term)? " := " term (" ؛ " <|> "; ") term : term
+/-- The sign of a definition: `:=`, or `=:`, the same sign read right to left.
+Every rule that uses it reads its parts by position (see `expandArIf`). -/
+syntax arAssign := " := " <|> " =: "
+
+/-- `ليكن س := 5 ؛ س + 1` (أو `ليكن س =: 5 ؛ س + 1`) -/
+syntax:lead (name := arLet) "ليكن " AlBurhan.arIdent (" : " term)? arAssign term (" ؛ " <|> "; ") term : term
 @[macro arLet] def expandArLet : Macro := fun stx => do
-  -- `؛` or `;`: read by position (see `expandArIf`).
+  -- `:=` or `=:`, `؛` or `;`: read by position (see `expandArIf`).
   let x := toId stx[1]; let v : Term := ⟨stx[4]⟩; let b : Term := ⟨stx[6]⟩
   if stx[2].isNone then `(let $x := $v; $b)
   else `(let $x : $(⟨stx[2][1]⟩) := $v; $b)
@@ -153,9 +157,9 @@ syntax:lead (name := arExists) "يوجد " AlBurhan.arIdent+ (" : " term)? (" ،
 
 macro:lead "افعل " s:doSeq : term => `(do $s)
 
-syntax (name := doArLet) "ليكن " AlBurhan.arIdent (" : " term)? " := " term : doElem
+syntax (name := doArLet) "ليكن " AlBurhan.arIdent (" : " term)? arAssign term : doElem
 syntax (name := doArBind) "ليكن " AlBurhan.arIdent " → " term : doElem
-syntax (name := doArMut) "متغير " AlBurhan.arIdent (" : " term)? " := " term : doElem
+syntax (name := doArMut) "متغير " AlBurhan.arIdent (" : " term)? arAssign term : doElem
 syntax (name := doArAdd) (AlBurhan.arIdentNoAntiquot <|> ident) " += " term : doElem
 syntax (name := doArRet) ("أرجع " <|> "ارجع ") term : doElem
 syntax (name := doArFor) "لكل " AlBurhan.arIdent " في " term " افعل " doSeq : doElem
@@ -164,14 +168,17 @@ syntax (name := doArRepeat) "كرر " term " مرات" " افعل " doSeq : doEl
 syntax (name := doArIf) (priority := high) ("إذا " <|> "اذا ") term (" فإن " <|> " فان ") doSeq
   ((" وإلا " <|> " والا ") doSeq)? : doElem
 
-macro_rules (kind := doArLet)
-  | `(doElem| ليكن $x : $t := $v) => `(doElem| let $(toId x.raw) : $t := $v)
-  | `(doElem| ليكن $x := $v) => `(doElem| let $(toId x.raw) := $v)
+-- `:=` or `=:`: read by position (see `arAssign`).
+@[macro doArLet] def expandDoArLet : Macro := fun stx => do
+  let x := toId stx[1]; let v : Term := ⟨stx[4]⟩
+  if stx[2].isNone then `(doElem| let $x:ident := $v)
+  else `(doElem| let $x:ident : $(⟨stx[2][1]⟩) := $v)
 macro_rules (kind := doArBind)
   | `(doElem| ليكن $x → $v) => `(doElem| let $(toId x.raw) ← $v:term)
-macro_rules (kind := doArMut)
-  | `(doElem| متغير $x : $t := $v) => `(doElem| let mut $(toId x.raw) : $t := $v)
-  | `(doElem| متغير $x := $v) => `(doElem| let mut $(toId x.raw) := $v)
+@[macro doArMut] def expandDoArMut : Macro := fun stx => do
+  let x := toId stx[1]; let v : Term := ⟨stx[4]⟩
+  if stx[2].isNone then `(doElem| let mut $x:ident := $v)
+  else `(doElem| let mut $x:ident : $(⟨stx[2][1]⟩) := $v)
 @[macro doArAdd] def expandAdd : Macro := fun stx => do
   let x := toId stx[0]; let v : Term := ⟨stx[2]⟩
   `(doElem| $x:ident := $x + $v)
@@ -195,13 +202,14 @@ macro_rules (kind := doArRepeat)
 
 /-! ## الأوامر (commands) -/
 
-/-- `عرف مربع (س : عدد) : عدد := س * س` -/
-syntax (name := arDef) "عرف " AlBurhan.arIdent arBinder* (" : " term)? " := " term : command
-macro_rules (kind := arDef)
-  | `(عرف $n $bs* : $t := $v) => do
-    `(def $(toId n.raw):ident $(← toDeclBinders bs)* : $t := $v)
-  | `(عرف $n $bs* := $v) => do
-    `(def $(toId n.raw):ident $(← toDeclBinders bs)* := $v)
+/-- `عرف مربع (س : عدد) : عدد := س * س` (أو `=:`) -/
+syntax (name := arDef) "عرف " AlBurhan.arIdent arBinder* (" : " term)? arAssign term : command
+@[macro arDef] def expandArDef : Macro := fun stx => do
+  -- `:=` or `=:`: read by position (see `arAssign`).
+  let n := toId stx[1]; let v : Term := ⟨stx[5]⟩
+  let bs ← toDeclBinders (stx[2].getArgs.map (⟨·⟩))
+  if stx[3].isNone then `(def $n:ident $bs* := $v)
+  else `(def $n:ident $bs* : $(⟨stx[3][1]⟩) := $v)
 
 /-- `عرف مضروب : عدد ⟵ عدد | 0 <= 1 | ن + 1 <= (ن + 1) * مضروب ن` -/
 syntax (name := arDefAlts) "عرف " AlBurhan.arIdent arBinder* " : " term arAlt+ : command

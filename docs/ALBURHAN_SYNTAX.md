@@ -5,13 +5,13 @@ AlBurhan is an Arabic front end for Lean 4. This file describes how it is built 
 ## 1. How AlBurhan is built
 
 - **Standard Lean, not a modified Lean.** AlBurhan is an ordinary Lake library. The Lean compiler is unchanged. Every Arabic word is a `macro`, `syntax` plus `macro_rules`, `notation`, an `elab`, or a custom `@[term_parser]`, and each one expands to normal Lean 4 code.
-- **Lean version:** `leanprover/lean4:v4.36.0` (see [lean-toolchain](lean-toolchain)). Verified on 2026-12-12: `lake build` succeeds, and `Examples.brhn` and `Examples2.brhn` compile with no errors.
+- **Lean version:** `leanprover/lean4:v4.36.0` (see [lean-toolchain](../lean-toolchain)). Verified on 2026-12-12: `lake build` succeeds, and `examples/Examples.brhn`, `examples/Examples2.brhn` and `tests/Arrows.brhn` compile with no errors.
 - **No Mathlib.** The package has no dependencies (`lake-manifest.json` has `"packages": []`). It imports only `Lean` (in `AlBurhan/Parser.lean`). Proofs use core tactics only (`rfl`, `simp_all`, `omega`, `decide`, ...).
-- **Source files** are `.brhn`. They are Lean files: they start with `import AlBurhan` and are checked by the Lean server. `.vscode/settings.json` maps `*.brhn` to the `lean4` language. To check one from the command line, run `lake env lean Examples.brhn`. In Katib a `.brhn` file may leave out `import AlBurhan`: Katib adds it for Lean and hides it (VS Code and `lake env lean` still need the line).
+- **Source files** are `.brhn`. They are Lean files: they start with `import AlBurhan` and are checked by the Lean server. `.vscode/settings.json` maps `*.brhn` to the `lean4` language. To check one from the command line, run `lake env lean examples/Examples.brhn`. In Katib a `.brhn` file may leave out `import AlBurhan`: Katib adds it for Lean and hides it (VS Code and `lake env lean` still need the line).
 
 ### Arabic identifiers (the one non-obvious part)
 
-Lean's own tokenizer does not accept Arabic letters in names, so plain Lean would need `«العدد»`. [AlBurhan/Parser.lean](AlBurhan/Parser.lean) works around this without changing Lean:
+Lean's own tokenizer does not accept Arabic letters in names, so plain Lean would need `«العدد»`. [AlBurhan/Parser.lean](../AlBurhan/Parser.lean) works around this without changing Lean:
 
 1. Every Arabic letter (U+0621–U+064A, U+0671–U+06D3) and every Arabic digit (U+0660–U+0669, U+06F0–U+06F9) is registered as a token, so the tokenizer does not fail on them.
 2. `arIdentFn` then reads the whole word and produces a normal Lean `ident` node.
@@ -20,7 +20,7 @@ Lean's own tokenizer does not accept Arabic letters in names, so plain Lean woul
    - Dotted parts are allowed: `لون.أخضر`, `أ.س`, `س.length`.
 3. A word that is also a keyword is rejected as a name. For example, `عرف` cannot be a variable. The single letter `و` is also reserved.
 4. `arSym` matches a keyword only when it is not the start of a longer word. So `أو` is the "or" operator, but `أوراق` is a name.
-5. `.أحمر` is parsed as Lean's `dotIdent` (like `.red`). Latin names still work everywhere (see `Examples2.brhn`).
+5. `.أحمر` is parsed as Lean's `dotIdent` (like `.red`). Latin names still work everywhere (see `examples/Examples2.brhn`).
 
 The parser for Eastern Arabic digits (`arNumFn`, which turns `١٢٣` into `123`) is defined in this file. However, it is not registered as a term parser, so **source code should use Latin digits** `0-9`. Arabic digits are produced only on output, by `بالأرقام_العربية`.
 
@@ -36,14 +36,15 @@ The parser for Eastern Arabic digits (`arNumFn`, which turns `١٢٣` into `123`
   - `؛` (U+061B) separates `ليكن` from its body. `;` is also accepted.
 - **Hamza variants:** several keywords accept both spellings: `احسب`/`أحسب`, `إذا`/`اذا`, `فإن`/`فان`, `وإلا`/`والا`, `أو`/`او`, `أرجع`/`ارجع`. Every spelling works the same: these macros read their parts by position (`stx[i]`), because a quotation pattern only matches the spelling written in it, and before this fix the second spelling of `إذا`, `ليكن ... ;`, `لكل ... ,`, `أرجع` and `احسب` failed with "elaboration function ... has not been implemented".
 - **Arrows read right to left:** a function or a case is written `دالة س <= س + 1` and `| 0 <= 1`. `<=` points from the arguments to the result. `=>` and `↤` still work. A pattern stops before `<=` (it is read at precedence 51), so a result may itself compare with `<=`. In Katib `<=` is shown as typed; without its own left-to-right isolate the browser would mirror it into `=>`.
+- **`=:` is `:=`:** the sign of a definition may be written either way, `عرف ثلاثة =: 3` or `عرف ثلاثة := 3`, in `عرف`, `ليكن` (in a term and in a `do` block) and `متغير`.
 - **Reverse implication:** `ب ← أ` is `أ → ب` (left-associative, so `ج ← ب ← أ` is `أ → ب → ج`). Inside `do`, `x ← e` still assigns to a `let mut` variable, and `(← e)` and `rw [← h]` are unchanged. The long arrow `⟵` (`\from`) follows the same rule: `ب ⟵ أ` is `أ → ب`, so a function from `عدد` to `نص` has type `نص ⟵ عدد`. (Before this change `أ ⟵ ب` meant `أ → ب`.)
 - **The same word in several contexts:** `ليكن`, `لكل`, `إذا` and `افعل` mean different things in a term, in a `do` block, and in a tactic block (see the tables below).
 - **Output arabizing:** `افحص` rewrites Lean's output: `«»` are removed and `Prop` becomes `عبارة`. The arrow stays Lean's `→` (`عدد → نص`), because writing it as `⟵` would mean swapping its two sides.
-- **Existing RTL viewer:** [vscode-dad-rtl/extension.js](vscode-dad-rtl/extension.js) is a VS Code extension ("ضاد") that shows a `.brhn` file right-to-left in a side panel, with results and errors beside each line. Its `KEYWORDS`, `TYPES` and `CONSTS` sets can be reused for highlighting.
+- **Existing RTL viewer:** [tools/vscode-dad-rtl/extension.js](../tools/vscode-dad-rtl/extension.js) is a VS Code extension ("ضاد") that shows a `.brhn` file right-to-left in a side panel, with results and errors beside each line. Its `KEYWORDS`, `TYPES` and `CONSTS` sets can be reused for highlighting.
 
 ## 2. Keywords
 
-All of these are in [AlBurhan/Syntax.lean](AlBurhan/Syntax.lean), except the `⟵` and `←` arrows, which are in [AlBurhan/Prelude.lean](AlBurhan/Prelude.lean).
+All of these are in [AlBurhan/Syntax.lean](../AlBurhan/Syntax.lean), except the `⟵` and `←` arrows, which are in [AlBurhan/Prelude.lean](../AlBurhan/Prelude.lean).
 
 ### Commands (top level)
 
@@ -160,19 +161,20 @@ These are names, not keywords. A highlighter may color the types differently.
 
 | File | Role |
 |---|---|
-| [lean-toolchain](lean-toolchain) | Pins Lean `v4.36.0` |
-| [lakefile.lean](lakefile.lean) | Package `alburhan` with one library, `AlBurhan` (default target) |
-| [lake-manifest.json](lake-manifest.json) | No dependencies. Its `"name": "dad"` is a leftover from an earlier project name. |
-| [AlBurhan.lean](AlBurhan.lean) | Library root: imports `Parser`, `Syntax`, `Prelude` |
-| [AlBurhan/Parser.lean](AlBurhan/Parser.lean) | Arabic identifier and digit parsers, `arSym`, `.name` dot-identifiers, formatters |
-| [AlBurhan/Syntax.lean](AlBurhan/Syntax.lean) | All the keywords: commands, terms, do-elements, tactics |
-| [AlBurhan/Prelude.lean](AlBurhan/Prelude.lean) | Arabic type names, library functions, the `⟵` and `←` arrows |
-| [Examples.brhn](Examples.brhn) | Full tour with Arabic names (compiles) |
-| [Examples2.brhn](Examples2.brhn) | The same tour with Latin names (compiles) |
-| [Arabic.lean](Arabic.lean) | Early standalone prototype that does not use the library. Names need `«»`, and it covers only a subset of the keywords. It is not built by `lake build`. |
-| [.vscode/settings.json](.vscode/settings.json) | `*.brhn` → `lean4`, plus the `\from` / `\mf` abbreviations |
-| [vscode-dad-rtl/](vscode-dad-rtl/) | "ضاد" VS Code extension: RTL preview panel |
-| `#Examples.lean#`, `#Examples2.brhn#` | Editor autosave copies. These are not sources. |
+| [lean-toolchain](../lean-toolchain) | Pins Lean `v4.36.0` |
+| [lakefile.lean](../lakefile.lean) | Package `alburhan` with one library, `AlBurhan` (default target) |
+| [lake-manifest.json](../lake-manifest.json) | No dependencies |
+| [AlBurhan.lean](../AlBurhan.lean) | Library root: imports `Parser`, `Syntax`, `Prelude` |
+| [AlBurhan/Parser.lean](../AlBurhan/Parser.lean) | Arabic identifier and digit parsers, `arSym`, `.name` dot-identifiers, formatters |
+| [AlBurhan/Syntax.lean](../AlBurhan/Syntax.lean) | All the keywords: commands, terms, do-elements, tactics |
+| [AlBurhan/Prelude.lean](../AlBurhan/Prelude.lean) | Arabic type names, library functions, the `⟵` and `←` arrows |
+| [examples/Examples.brhn](../examples/Examples.brhn) | Full tour with Arabic names (compiles) |
+| [examples/Examples2.brhn](../examples/Examples2.brhn) | The same tour with Latin names (compiles) |
+| [tests/Arrows.brhn](../tests/Arrows.brhn) | Checks of the arrows (`<=`, `←`, `⟵`); no output from `lake env lean` means they pass |
+| [docs/ALBURHAN_SYNTAX.md](ALBURHAN_SYNTAX.md) | This reference |
+| [.vscode/settings.json](../.vscode/settings.json) | `*.brhn` → `lean4`, plus the `\from` / `\mf` abbreviations |
+| [tools/vscode-dad-rtl/](../tools/vscode-dad-rtl/) | "ضاد" VS Code extension: RTL preview panel |
+| [assets/logo/](../assets/logo/) | The logo: SVG, PDF, PNG and favicons |
 
 ## 5. Smallest complete example
 

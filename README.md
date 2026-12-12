@@ -4,7 +4,22 @@ An Arabic programming language built on Lean 4 macros.
 
 لغة برمجة عربية مبنية على ماكروهات Lean 4.
 
-See [ALBURHAN_SYNTAX.md](ALBURHAN_SYNTAX.md) for the syntax reference.
+See [docs/ALBURHAN_SYNTAX.md](docs/ALBURHAN_SYNTAX.md) for the syntax reference.
+
+## Contents / المحتويات
+
+| Folder | |
+|---|---|
+| [AlBurhan.lean](AlBurhan.lean), [AlBurhan/](AlBurhan/) | The library: Arabic names, keywords, types and functions / المكتبة |
+| [examples/](examples/) | Example programs and proofs / أمثلة |
+| [tests/](tests/) | Checks run with Lean / اختبارات |
+| [docs/](docs/) | The syntax reference / مرجع الصيغة |
+| [assets/logo/](assets/logo/) | The logo / الشعار |
+| [tools/vscode-dad-rtl/](tools/vscode-dad-rtl/) | A right-to-left preview for VS Code / عرض من اليمين إلى اليسار في VS Code |
+
+Build the library with `lake build`, then check a file with
+`lake env lean examples/Examples.brhn`. In Katib (كاتب) open the folder:
+Katib builds the library and checks every `.brhn` file as you type.
 
 ## License / الرخصة
 

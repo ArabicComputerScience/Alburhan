@@ -1,6 +1,7 @@
 import AlBurhan
--- Checks for the arrows: `<=` in functions and cases, and `ب ← أ` = `ب ⟵ أ` = `أ → ب`.
--- Run: lake env lean Tests/Arrows.brhn   (no output means every check passed)
+-- Checks for the signs that read right to left: `<=` in functions and cases,
+-- `ب ← أ` = `ب ⟵ أ` = `أ → ب`, and `=:` = `:=`.
+-- Run: lake env lean tests/Arrows.brhn   (no output means every check passed)
 
 -- `<=` in a function and a λ, and the older `=>` and `↤`
 عرف مضاعف := دالة (س : عدد) <= 2 * س
@@ -56,3 +57,16 @@ def readNums : IO Nat := do
   let y ← pure 3
   return x + y + (← pure 4)
 example (a b : Nat) (h : a = b) : b + 0 = a := by rw [← h]; rfl
+
+-- `=:` is `:=` read right to left: in عرف, ليكن (term and do) and متغير
+عرف ثلاثة =: 3
+عرف ثلاثة_أضعاف (س : عدد) : عدد =: س * 3
+example : ثلاثة = 3 ∧ ثلاثة_أضعاف 2 = 6 := ⟨rfl, rfl⟩
+example : (ليكن س =: 5 ؛ س + 1) = 6 := rfl
+example : (ليكن س : عدد =: 5 ؛ س) = 5 := rfl
+def doSigns : Nat := Id.run (افعل
+  متغير م =: 1
+  ليكن ن =: 2
+  ليكن ك : عدد := 3
+  ارجع م + ن + ك)
+example : doSigns = 6 := rfl
