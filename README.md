@@ -4,7 +4,7 @@ An Arabic programming language built on Lean 4 macros.
 
 لغة برمجة عربية مبنية على ماكروهات Lean 4.
 
-**دليل الاستعمال بالعربية، بالأمثلة:** [docs/GUIDE_AR.md](docs/GUIDE_AR.md)
+**دليل الاستعمال بالعربية، بالأمثلة:** [docs/GUIDE_AR.md](docs/GUIDE_AR.md)، أو صفحة ويب تُفتح في المتصفح: [docs/GUIDE_AR.html](docs/GUIDE_AR.html) (تُولَّد مع GUIDE_AR.md من [docs/GUIDE_AR.source.md](docs/GUIDE_AR.source.md))
 
 See [docs/ALBURHAN_SYNTAX.md](docs/ALBURHAN_SYNTAX.md) for the syntax reference.
 
