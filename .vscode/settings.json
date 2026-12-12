@@ -1,0 +1,9 @@
+{
+  "files.associations": {
+    "*.brhn": "lean4"
+  },
+  "lean4.input.customTranslations": {
+    "from": "⟵",
+    "mf": "↤"
+  }
+}

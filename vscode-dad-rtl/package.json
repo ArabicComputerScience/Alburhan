@@ -1,0 +1,27 @@
+{
+  "name": "dad-rtl",
+  "displayName": "ضاد: عرض من اليمين إلى اليسار",
+  "description": "يعرض ملفات Lean المكتوبة بالعربية من اليمين إلى اليسار مع النتائج",
+  "publisher": "local",
+  "version": "0.0.1",
+  "engines": { "vscode": "^1.70.0" },
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:lean4"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "dad.rtlPreview",
+        "title": "ضاد: عرض من اليمين إلى اليسار",
+        "icon": "$(arrow-left)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "dad.rtlPreview", "when": "resourceLangId == lean4", "group": "navigation" }
+      ]
+    },
+    "keybindings": [
+      { "command": "dad.rtlPreview", "key": "ctrl+alt+r", "when": "editorLangId == lean4" }
+    ]
+  }
+}
