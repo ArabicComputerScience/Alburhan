@@ -75,10 +75,14 @@ syntax (name := arIf) ("إذا " <|> "اذا ") term (" فإن " <|> " فان ")
 @[macro arIf] def expandArIf : Macro := fun stx =>
   `(if $(⟨stx[1]⟩) then $(⟨stx[3]⟩) else $(⟨stx[5]⟩))
 
-/-- `دالة س ص => س + ص` أو `دالة (س : عدد) => س * س` (أو `↤` بدل `=>`) -/
-syntax:lead (name := arFun) "دالة " arBinder+ (" => " <|> " ↤ ") term : term
-/-- `λ س => س * س` : الرمز λ (اكتب `\la` أو `\fun` في المحرر) مع أسماء عربية. -/
-syntax:lead (name := arLam) (priority := low) "λ" arBinder+ (" => " <|> " ↤ ") term : term
+/-- The arrow of a function or of a case. `<=` points from the arguments to the
+result when the line is read right to left; `=>` and `↤` are still accepted. -/
+syntax arFunArrow := " <= " <|> " => " <|> " ↤ "
+
+/-- `دالة س ص <= س + ص` أو `دالة (س : عدد) <= س * س` -/
+syntax:lead (name := arFun) "دالة " arBinder+ arFunArrow term : term
+/-- `λ س <= س * س` : الرمز λ (اكتب `\la` أو `\fun` في المحرر) مع أسماء عربية. -/
+syntax:lead (name := arLam) (priority := low) "λ" arBinder+ arFunArrow term : term
 
 @[macro arFun, macro arLam] def expandArFun : Macro := fun stx => do
   let bs : Array (TSyntax `arBinder) := stx[1].getArgs.map (⟨·⟩)
@@ -92,10 +96,20 @@ syntax:max (name := arCall) term:max noWs "(" sepBy1(term, "، ", ("،" <|> ",")
   let args : Array Term := stx[2].getSepArgs.map (⟨·⟩)
   `($f $args*)
 
-/-- `دالة | 0 => ... | ن + 1 => ...` -/
-syntax:lead (name := arFunAlts) "دالة" (" | " term,+ " => " term)+ : term
-macro_rules (kind := arFunAlts)
-  | `(دالة $[| $ps,* => $rs]*) => `(fun $[| $ps,* => $rs]*)
+/-- One case: `| 0 <= 1` or `| ن + 1، م <= ...`. A pattern is read at precedence 51,
+so it stops before `<=` (which means `≤` inside a term). -/
+syntax arAlt := " | " sepBy1(term:51, "، ", ("،" <|> ",")) arFunArrow term
+
+/-- The patterns and the results of the cases, read by position so that every
+arrow spelling works (see `expandArIf`). -/
+def splitAlts (alts : Syntax) : Array (Syntax.TSepArray `term ",") × Array Term :=
+  (alts.getArgs.map fun a => ⟨a[1].getArgs⟩, alts.getArgs.map fun a => ⟨a[3]⟩)
+
+/-- `دالة | 0 <= ... | ن + 1 <= ...` -/
+syntax:lead (name := arFunAlts) "دالة" arAlt+ : term
+@[macro arFunAlts] def expandArFunAlts : Macro := fun stx => do
+  let (ps, rs) := splitAlts stx[1]
+  `(fun $[| $ps,* => $rs]*)
 
 /-- `ليكن س := 5 ؛ س + 1` -/
 syntax:lead (name := arLet) "ليكن " Burhan.arIdent (" : " term)? " := " term (" ؛ " <|> "; ") term : term
@@ -105,11 +119,12 @@ syntax:lead (name := arLet) "ليكن " Burhan.arIdent (" : " term)? " := " term
   if stx[2].isNone then `(let $x := $v; $b)
   else `(let $x : $(⟨stx[2][1]⟩) := $v; $b)
 
-/-- `حسب س مع | 0 => "صفر" | _ => "غير ذلك"` -/
-syntax:lead (name := arMatch) "حسب " term,+ " مع" (" | " term,+ " => " term)+ : term
-macro_rules (kind := arMatch)
-  | `(حسب $ts,* مع $[| $ps,* => $rs]*) => do
-    let ds ← ts.getElems.mapM fun t => `(Lean.Parser.Term.matchDiscr| $t:term)
+/-- `حسب س مع | 0 <= "صفر" | _ <= "غير ذلك"` -/
+syntax:lead (name := arMatch) "حسب " term,+ " مع" arAlt+ : term
+@[macro arMatch] def expandArMatch : Macro := fun stx => do
+    let ts : Array Term := stx[1].getSepArgs.map (⟨·⟩)
+    let (ps, rs) := splitAlts stx[3]
+    let ds ← ts.mapM fun t => `(Lean.Parser.Term.matchDiscr| $t:term)
     `(match $[$ds:matchDiscr],* with $[| $ps,* => $rs]*)
 
 
@@ -188,11 +203,13 @@ macro_rules (kind := arDef)
   | `(عرف $n $bs* := $v) => do
     `(def $(toId n.raw):ident $(← toDeclBinders bs)* := $v)
 
-/-- `عرف مضروب : عدد ⟵ عدد | 0 => 1 | ن + 1 => (ن + 1) * مضروب ن` -/
-syntax (name := arDefAlts) "عرف " Burhan.arIdent arBinder* " : " term (" | " term,+ " => " term)+ : command
-macro_rules (kind := arDefAlts)
-  | `(عرف $n $bs* : $t $[| $ps,* => $rs]*) => do
-    `(def $(toId n.raw):ident $(← toDeclBinders bs)* : $t := fun $[| $ps,* => $rs]*)
+/-- `عرف مضروب : عدد ⟵ عدد | 0 <= 1 | ن + 1 <= (ن + 1) * مضروب ن` -/
+syntax (name := arDefAlts) "عرف " Burhan.arIdent arBinder* " : " term arAlt+ : command
+@[macro arDefAlts] def expandArDefAlts : Macro := fun stx => do
+    let n := stx[1]; let t : Term := ⟨stx[4]⟩
+    let bs : Array (TSyntax `arBinder) := stx[2].getArgs.map (⟨·⟩)
+    let (ps, rs) := splitAlts stx[5]
+    `(def $(toId n):ident $(← toDeclBinders bs)* : $t := fun $[| $ps,* => $rs]*)
 
 /-- `احسب 2 + 3` (أو `أحسب 2 + 3`) يعرض النتيجة (= `#eval`). -/
 syntax (name := arEval) ("احسب " <|> "أحسب ") term : command

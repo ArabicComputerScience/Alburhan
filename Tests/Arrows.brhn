@@ -1,0 +1,54 @@
+import Burhan
+-- Checks for the arrows: `<=` in functions and cases, and `ب ← أ` = `أ → ب`.
+-- Run: lake env lean Tests/Arrows.brhn   (no output means every check passed)
+
+-- `<=` in a function and a λ, and the older `=>` and `↤`
+عرف مضاعف := دالة (س : عدد) <= 2 * س
+example : مضاعف 4 = 8 := rfl
+example : (λ س <= س + 1) 4 = 5 := rfl
+example : (دالة (س ص : عدد) <= س * ص) 6 7 = 42 := rfl
+example : (دالة (س : عدد) => س + 2) 1 = 3 := rfl
+example : (دالة (س : عدد) ↤ س + 3) 1 = 4 := rfl
+-- a body that itself compares with <=
+example : (دالة (س : عدد) <= decide (س <= 3)) 2 = true := rfl
+
+-- cases with `<=`
+عرف مضروب : عدد ⟵ عدد
+  | 0 <= 1
+  | ن + 1 <= (ن + 1) * مضروب ن
+example : مضروب 5 = 120 := rfl
+
+عرف وصف (ن : عدد) : نص := حسب ن مع
+  | 0 <= "صفر"
+  | 1 => "واحد"
+  | _ <= "كثير"
+example : وصف 0 = "صفر" ∧ وصف 1 = "واحد" ∧ وصف 9 = "كثير" := ⟨rfl, rfl, rfl⟩
+
+عرف صغير_جدا : عدد ⟵ منطقي := دالة
+  | ن <= decide (ن <= 3)
+example : صغير_جدا 2 = true ∧ صغير_جدا 7 = false := ⟨rfl, rfl⟩
+
+-- two patterns, separated by `،` or `,`, and the old `=>` among them
+عرف أصغر : عدد ⟵ عدد ⟵ عدد
+  | 0، _ <= 0
+  | _, 0 => 0
+  | ن + 1، م + 1 <= أصغر ن م + 1
+example : أصغر 3 5 = 3 := rfl
+
+-- `ب ← أ` is `أ → ب`, and `ج ← ب ← أ` is `أ → ب → ج`
+example : (عدد ← نص) = (نص → عدد) := rfl
+example : (نص ← منطقي ← عدد) = (عدد → منطقي → نص) := rfl
+مبرهنة رجوع : لكل أ ب : عبارة ، (أ ← ب) ← (ب → أ) البرهان
+  ليكن أ ب ح
+  بالضبط ح
+مبرهنة وثب (أ ب ج : عبارة) : (ج ← أ) ← (ب → ج) ← (أ → ب) البرهان
+  ليكن ف ع س
+  بالضبط ع (ف س)
+
+-- Lean's own ← is unchanged: binding in do, (← e) and rw [← h]
+def readNums : IO Nat := do
+  let mut x ← pure 1
+  x ← pure (x + 1)
+  let y ← pure 3
+  return x + y + (← pure 4)
+example (a b : Nat) (h : a = b) : b + 0 = a := by rw [← h]; rfl

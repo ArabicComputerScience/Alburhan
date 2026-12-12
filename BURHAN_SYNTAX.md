@@ -29,25 +29,28 @@ The parser for Eastern Arabic digits (`arNumFn`, which turns `١٢٣` into `123`
 - **Input abbreviations** (from `.vscode/settings.json`):
   - `\from` gives `⟵`
   - `\mf` gives `↤`
+  - Lean's `\l` gives `←` and `\r` gives `→`
   - Lean's standard `\la` gives `λ`
 - **Arabic punctuation is part of the syntax:**
   - `،` (U+060C) separates arguments and comes after `لكل` / `يوجد` binders. The ASCII `,` is also accepted.
   - `؛` (U+061B) separates `ليكن` from its body. `;` is also accepted.
 - **Hamza variants:** several keywords accept both spellings: `احسب`/`أحسب`, `إذا`/`اذا`, `فإن`/`فان`, `وإلا`/`والا`, `أو`/`او`, `أرجع`/`ارجع`. Every spelling works the same: these macros read their parts by position (`stx[i]`), because a quotation pattern only matches the spelling written in it, and before this fix the second spelling of `إذا`, `ليكن ... ;`, `لكل ... ,`, `أرجع` and `احسب` failed with "elaboration function ... has not been implemented".
+- **Arrows read right to left:** a function or a case is written `دالة س <= س + 1` and `| 0 <= 1`. `<=` points from the arguments to the result. `=>` and `↤` still work. A pattern stops before `<=` (it is read at precedence 51), so a result may itself compare with `<=`. In Katib `<=` is shown as typed; without its own left-to-right isolate the browser would mirror it into `=>`.
+- **Reverse implication:** `ب ← أ` is `أ → ب` (left-associative, so `ج ← ب ← أ` is `أ → ب → ج`). Inside `do`, `x ← e` still assigns to a `let mut` variable, and `(← e)` and `rw [← h]` are unchanged. Note that `⟵` (the long arrow, `\from`) keeps its older meaning: `أ ⟵ ب` is `أ → ب`.
 - **The same word in several contexts:** `ليكن`, `لكل`, `إذا` and `افعل` mean different things in a term, in a `do` block, and in a tactic block (see the tables below).
 - **Output arabizing:** `افحص` rewrites Lean's output. `→` becomes `⟵`, `«»` are removed, and `Prop` becomes `عبارة`.
 - **Existing RTL viewer:** [vscode-dad-rtl/extension.js](vscode-dad-rtl/extension.js) is a VS Code extension ("ضاد") that shows a `.brhn` file right-to-left in a side panel, with results and errors beside each line. Its `KEYWORDS`, `TYPES` and `CONSTS` sets can be reused for highlighting.
 
 ## 2. Keywords
 
-All of these are in [Burhan/Syntax.lean](Burhan/Syntax.lean), except the `⟵` arrow, which is in [Burhan/Prelude.lean](Burhan/Prelude.lean).
+All of these are in [Burhan/Syntax.lean](Burhan/Syntax.lean), except the `⟵` and `←` arrows, which are in [Burhan/Prelude.lean](Burhan/Prelude.lean).
 
 ### Commands (top level)
 
 | Burhan | Lean | Example |
 |---|---|---|
 | `عرف` *name binders* `: T := v` | `def` | `عرف مربع (س : عدد) : عدد := س * س` |
-| `عرف` *name* `: T \| p => r \| ...` | `def ... := fun \| p => r ...` (definition by cases) | `عرف مضروب : عدد ⟵ عدد \| 0 => 1 \| ن + 1 => (ن + 1) * مضروب ن` |
+| `عرف` *name* `: T \| p <= r \| ...` | `def ... := fun \| p => r ...` (definition by cases; patterns separated by `،` or `,`) | `عرف مضروب : عدد ⟵ عدد \| 0 <= 1 \| ن + 1 <= (ن + 1) * مضروب ن` |
 | `احسب` (or `أحسب`) *t* | `#eval t` | `احسب مربع 5` |
 | `افحص` *t* | `#check t`, with arabized output (custom `elab`) | `افحص مربع` gives `مربع (س : عدد) : عدد` |
 | `نفذ` *do-block* | `#eval (do ... : IO Unit)` | `نفذ` followed by indented lines |
@@ -69,17 +72,18 @@ Binders (`arBinder`) can be written as `س`, `(س ص : T)`, `{ن : T}` or `{ن}`
 | *a* `أو` / `او` *b* | `a \|\| b` (precedence 30) |
 | `ليس` *b* | `!b` |
 | `إذا` / `اذا` *c* `فإن` / `فان` *a* `وإلا` / `والا` *b* | `if c then a else b` |
-| `دالة` *binders* `=>` / `↤` *body* | `fun binders => body` |
-| `λ` *binders* `=>` / `↤` *body* | `fun` (λ that accepts Arabic names) |
-| `دالة \| p => r \| ...` | `fun \| p => r \| ...` |
+| `دالة` *binders* `<=` (or `=>` / `↤`) *body* | `fun binders => body` |
+| `λ` *binders* `<=` (or `=>` / `↤`) *body* | `fun` (λ that accepts Arabic names) |
+| `دالة \| p <= r \| ...` | `fun \| p => r \| ...` |
 | *f*`(a، b)` (no space before `(`) | `f a b` (math-style call) |
 | `ليكن` *x* `(: T)? :=` *v* `؛` *b* | `let x := v; b` |
-| `حسب` *t* `مع \| p => r ...` | `match t with \| p => r ...` |
+| `حسب` *t* `مع \| p <= r ...` | `match t with \| p => r ...` |
 | `اطبع` *t* | `IO.println (toString t)` |
 | `لكل` *x ...* `(: T)? ،` *P* | `∀ x ..., P` |
 | `يوجد` *x ...* `(: T)? ،` *P* | `∃ x ..., P` |
 | `افعل` *do-seq* | `do ...` |
 | *A* `⟵` *B* | `A → B`. The glyph points left because the line reads right-to-left. It is right-associative, precedence 25. (`Prelude.lean`) |
+| *B* `←` *A* | `A → B` (reverse implication, `\l`). Left-associative, precedence 25. `x ← e` inside `do` is still an assignment. (`Prelude.lean`) |
 
 ### Inside a do block (`افعل` / `نفذ`)
 
@@ -162,7 +166,7 @@ These are names, not keywords. A highlighter may color the types differently.
 | [Burhan.lean](Burhan.lean) | Library root: imports `Parser`, `Syntax`, `Prelude` |
 | [Burhan/Parser.lean](Burhan/Parser.lean) | Arabic identifier and digit parsers, `arSym`, `.name` dot-identifiers, formatters |
 | [Burhan/Syntax.lean](Burhan/Syntax.lean) | All the keywords: commands, terms, do-elements, tactics |
-| [Burhan/Prelude.lean](Burhan/Prelude.lean) | Arabic type names, library functions, the `⟵` arrow |
+| [Burhan/Prelude.lean](Burhan/Prelude.lean) | Arabic type names, library functions, the `⟵` and `←` arrows |
 | [Examples.brhn](Examples.brhn) | Full tour with Arabic names (compiles) |
 | [Examples2.brhn](Examples2.brhn) | The same tour with Latin names (compiles) |
 | [Arabic.lean](Arabic.lean) | Early standalone prototype that does not use the library. Names need `«»`, and it covers only a subset of the keywords. It is not built by `lake build`. |
