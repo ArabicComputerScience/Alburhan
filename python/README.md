@@ -11,7 +11,9 @@ cd "C:\Users\me\Desktop\My AlBurhan files"
 katib alburhan
 ```
 
-`katib alburhan` works like `jupyter lab`. It asks where Katib should open:
+`katib alburhan` works like `jupyter lab`. It opens a small page in your
+browser, in Arabic, that asks where Katib should open; click one of the two
+choices:
 
 1. **On this computer**, like a Jupyter notebook. This needs no internet,
    so it suits a developer working offline. Katib's page comes from the
@@ -22,17 +24,17 @@ katib alburhan
    with AlBurhan, in the folder, and the page connects to it. Chrome and Edge
    ask once to allow "local network access"; choose Allow.
 
-Press Enter for the default: 1 when `alkatib` is installed, otherwise 2.
-`--local` and `--online` choose without asking. Either way, your files and
-Lean stay on your computer, and the link contains a secret token, so keep it
-private. Stop with Ctrl+C.
+The page asks in the browser rather than the terminal, because a terminal
+cannot show Arabic right to left. `--local` and `--online` choose without
+the page. Either way, your files and Lean stay on your computer, and the
+links contain a secret token, so keep them private. Stop with Ctrl+C.
 
 ## Options
 
 * `katib alburhan path/to/folder` or `katib alburhan file.brhn` opens that
   folder, or the folder that holds the file.
 * `--local` opens Katib on this computer, `--online` on GitHub Pages, without
-  asking.
+  the choice page.
 * `--port 9000` sets the first port to try.
 * `--no-browser` only prints the link.
 * `--yes` installs Lean without asking, if it is missing.

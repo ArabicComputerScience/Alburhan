@@ -1,6 +1,6 @@
 """`katib alburhan`: open Katib, the AlBurhan editor, on this folder.
 
-    katib alburhan [folder or file]   asks where Katib opens (default: this folder):
+    katib alburhan [folder or file]   a page in the browser asks where Katib opens:
                                       1) on this computer, like Jupyter, no internet
                                          needed (pip install alkatib), or
                                       2) on GitHub Pages, with a bridge to Lean here
@@ -114,31 +114,6 @@ def katib_package():
         return None
 
 
-def choose_local(local: bool, online: bool, have_katib: bool) -> bool:
-    """Where Katib opens: on this computer (alkatib, like a Jupyter notebook,
-    no internet needed) or on GitHub Pages. --local / --online decide; else
-    the user is asked. Without a terminal to ask, or on Enter: on this
-    computer when alkatib is installed, else online."""
-    if local or online:
-        return local
-    default = "1" if have_katib else "2"
-    if not sys.stdin or not sys.stdin.isatty():
-        return default == "1"
-    print("How should Katib open? / كيف يُفتح كاتب؟")
-    print("  1) On this computer, like Jupyter: no internet needed (pip install alkatib)"
-          + ("" if have_katib else ", not installed yet"))
-    print("     على هذا الحاسوب، دون إنترنت")
-    print(f"  2) Online: {PAGES_URL}")
-    print("     على الإنترنت")
-    while True:
-        try:
-            answer = input(f"1 or 2 [{default}]: ").strip().translate(str.maketrans("١٢", "12")) or default
-        except EOFError:
-            answer = default
-        if answer in ("1", "2"):
-            return answer == "1"
-
-
 def main(argv: list[str] | None = None) -> int:
     """The `katib` command. `katib alburhan …` is this package's; anything
     else (`katib [folder]`, `katib example`) goes to Katib's own package when
@@ -159,13 +134,14 @@ def main(argv: list[str] | None = None) -> int:
         print("For `katib [folder]` with the editor on this computer (offline): pip install alkatib")
         return 0 if argv[:1] in (["-h"], ["--help"]) else 2
     ap = argparse.ArgumentParser(prog="katib alburhan",
-                                 description="Open Katib, the AlBurhan editor, with Lean on this computer: "
-                                             "on this computer (alkatib, no internet needed) or on GitHub Pages.")
+                                 description="Open Katib, the AlBurhan editor, with Lean on this computer. "
+                                             "A page in the browser asks where: on this computer (alkatib, "
+                                             "no internet needed) or on GitHub Pages.")
     ap.add_argument("path", nargs="?", default=".", help="a folder, or a .brhn / .lean file in it (default: this folder)")
     where = ap.add_mutually_exclusive_group()
     where.add_argument("--local", action="store_true",
-                       help="Katib on this computer, like Jupyter (pip install alkatib; works without internet)")
-    where.add_argument("--online", action="store_true", help=f"Katib on GitHub Pages ({PAGES_URL})")
+                       help="Katib on this computer, like Jupyter (pip install alkatib; works without internet), without asking")
+    where.add_argument("--online", action="store_true", help=f"Katib on GitHub Pages ({PAGES_URL}), without asking")
     ap.add_argument("--port", type=int, default=None, help="first port to try")
     ap.add_argument("--no-browser", action="store_true", help="do not open the browser, only print the link")
     ap.add_argument("--yes", action="store_true", help="install Lean without asking if it is missing")
@@ -179,8 +155,7 @@ def main(argv: list[str] | None = None) -> int:
         except Exception:
             pass
 
-    local = choose_local(a.local, a.online, katib is not None)
-    if local:
+    if a.local:
         if not katib:
             print("Katib on this computer comes with `pip install alkatib` (once, with internet).")
             print("Or open it online: katib alburhan --online")
@@ -188,8 +163,7 @@ def main(argv: list[str] | None = None) -> int:
         rest = [a.path] + (["--port", str(a.port)] if a.port else []) \
             + (["--no-browser"] if a.no_browser else []) + (["--yes"] if a.yes else [])
         return katib[0].main(rest)
-    if a.port is None:
-        a.port = 8891
+
     path = Path(a.path).expanduser()
     if not path.exists():
         print(f"Not found: {path}")
@@ -198,15 +172,27 @@ def main(argv: list[str] | None = None) -> int:
     if not (LIB / "AlBurhan.olean").is_file():
         print("This copy of alburhan has no built library (alburhan/lib). Build the package with python/build.sh.")
         return 1
+    file = None
+    if path.is_file():
+        try:
+            file = path.resolve().relative_to(start).as_posix()
+        except ValueError:
+            pass
 
     lsp_env = os.environ.get("KATIB_LSP_CMD") or os.environ.get("ALBURHAN_LSP_CMD")
     lsp_cmd = lsp_env.split() if lsp_env else None
     if not lsp_cmd:
         ensure_alburhan_lean(start, a.yes)
 
+    if a.online:
+        return run_online(start, lsp_cmd, a)
+    return run_chooser(start, file, lsp_cmd, katib, a)
+
+
+def run_online(start: Path, lsp_cmd, a) -> int:
     origins = set((os.environ.get("KATIB_PAGES_ORIGINS") or PAGES_ORIGIN).split())
     token = os.environ.get("KATIB_TOKEN") or secrets.token_hex(24)
-    port = free_port(a.port)
+    port = free_port(a.port or 8891)
     link = katib_link(port, token)
 
     def ready(_srv):
@@ -220,6 +206,36 @@ def main(argv: list[str] | None = None) -> int:
     bridge = Bridge(start, token, port, lsp_cmd, origins)
     try:
         asyncio.run(serve(bridge, ready))
+    except KeyboardInterrupt:
+        print("\nStopped.")
+    return 0
+
+
+def run_chooser(start: Path, file, lsp_cmd, katib, a) -> int:
+    """A page in the browser asks where Katib opens (a terminal cannot show
+    Arabic right to left)."""
+    from .chooser import Chooser, run
+    if katib:
+        from katib.server import STATIC
+        if not (STATIC / "index.html").is_file():
+            katib = None  # a copy of Katib without its page
+    token = secrets.token_hex(24)
+    port = free_port(a.port or 8892)
+    url = f"http://127.0.0.1:{port}/?token={token}"
+    chooser = Chooser(start, file, token, port, lsp_cmd, katib)
+
+    def ready(_srv):
+        print(f"AlBurhan {__version__} (Lean {LEAN_VERSION}): {start}")
+        print("Choose where Katib opens, on this page (it is only for you, keep it private):")
+        print(f"    {url}")
+        print("  1) on this computer, no internet needed" + ("" if katib else " (needs: pip install alkatib)"))
+        print("  2) online, on GitHub Pages")
+        print("Next time: katib alburhan --local, or --online. Press Ctrl+C to stop.")
+        if not a.no_browser:
+            open_browser(url)
+
+    try:
+        asyncio.run(run(chooser, ready))
     except KeyboardInterrupt:
         print("\nStopped.")
     return 0

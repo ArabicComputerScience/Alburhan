@@ -131,34 +131,75 @@ class WhoMayConnect(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.status(upgrade=False), 200)
 
 
-class WhereKatibOpens(unittest.TestCase):
-    """`katib alburhan` asks: 1) on this computer (alkatib), 2) on GitHub Pages."""
 
-    def ask(self, answers, have_katib, tty=True):
-        from unittest import mock
-        from alburhan.cli import choose_local
-        stdin = mock.Mock(isatty=lambda: tty)
-        with mock.patch("sys.stdin", stdin), mock.patch("builtins.input", side_effect=answers), \
-                mock.patch("builtins.print"):
-            return choose_local(False, False, have_katib)
+class WhereKatibOpens(unittest.IsolatedAsyncioTestCase):
+    """`katib alburhan` opens a page that asks: 1) on this computer (alkatib),
+    2) on GitHub Pages. A click starts that server once and goes there."""
 
-    def test_flags_decide_without_asking(self):
-        from alburhan.cli import choose_local
-        self.assertTrue(choose_local(True, False, False))
-        self.assertFalse(choose_local(False, True, True))
+    async def asyncSetUp(self):
+        from alburhan.chooser import Chooser
+        self.tmp = tempfile.TemporaryDirectory()
+        with socket.socket() as s:
+            s.bind(("127.0.0.1", 0))
+            self.port = s.getsockname()[1]
+        self.started = []
+        self.chooser = Chooser(Path(self.tmp.name), None, "s3cret", self.port, None, katib=object(), say=lambda _: None)
 
-    def test_answers(self):
-        self.assertTrue(self.ask(["1"], True))
-        self.assertFalse(self.ask(["2"], True))
-        self.assertTrue(self.ask(["١"], False))  # Arabic digit
-        self.assertFalse(self.ask(["x", "٢"], True))  # asks again
+        async def fake(name):
+            self.started.append(name)
+            return f"http://127.0.0.1:1/{name}"
+        self.chooser.open_local = lambda: fake("local")
+        self.chooser.open_online = lambda: fake("online")
+        self.srv = await asyncio.start_server(self.chooser.handle, "127.0.0.1", self.port)
 
-    def test_enter_and_no_terminal_take_the_default(self):
-        self.assertTrue(self.ask([""], True))
-        self.assertFalse(self.ask([""], False))
-        self.assertTrue(self.ask([], True, tty=False))
-        self.assertFalse(self.ask([], False, tty=False))
+    async def asyncTearDown(self):
+        self.srv.close()
+        await self.srv.wait_closed()
+        self.tmp.cleanup()
 
+    async def get(self, target, host=None):
+        reader, writer = await asyncio.open_connection("127.0.0.1", self.port)
+        writer.write(f"GET {target} HTTP/1.1\r\nHost: {host or f'127.0.0.1:{self.port}'}\r\n\r\n".encode())
+        await writer.drain()
+        raw = await reader.read()
+        writer.close()
+        head, _, body = raw.partition(b"\r\n\r\n")
+        lines = head.decode().split("\r\n")
+        headers = {k.lower(): v.strip() for k, _, v in (l.partition(":") for l in lines[1:])}
+        return int(lines[0].split()[1]), headers, body.decode("utf-8")
+
+    async def test_the_page_offers_both(self):
+        status, headers, body = await self.get("/?token=s3cret")
+        self.assertEqual(status, 200)
+        self.assertIn('dir="rtl"', body)
+        self.assertIn("على هذا الحاسوب", body)
+        self.assertIn("على الإنترنت", body)
+        self.assertIn('href="/open?to=local&amp;token=s3cret"', body)
+        self.assertIn('href="/open?to=online&amp;token=s3cret"', body)
+
+    async def test_a_click_starts_the_server_once(self):
+        for _ in range(2):
+            status, headers, _ = await self.get("/open?to=local&token=s3cret")
+            self.assertEqual((status, headers["location"]), (303, "http://127.0.0.1:1/local"))
+        status, headers, _ = await self.get("/open?to=online&token=s3cret")
+        self.assertEqual(headers["location"], "http://127.0.0.1:1/online")
+        self.assertEqual(self.started, ["local", "online"])
+
+    async def test_token_and_host_needed(self):
+        self.assertEqual((await self.get("/"))[0], 403)
+        self.assertEqual((await self.get("/open?to=online&token=nope"))[0], 403)
+        self.assertEqual((await self.get("/?token=s3cret", host="evil.example"))[0], 403)
+        self.assertEqual(self.started, [])
+
+    async def test_without_alkatib_local_is_not_offered(self):
+        self.chooser.katib = None
+        _, _, body = await self.get("/?token=s3cret")
+        self.assertNotIn("to=local", body)
+        self.assertIn("pip install alkatib", body)
+        self.assertEqual((await self.get("/open?to=local&token=s3cret"))[0], 400)
+
+
+class LocalFlag(unittest.TestCase):
     def test_local_goes_to_katib_with_the_options(self):
         from unittest import mock
         seen = []
