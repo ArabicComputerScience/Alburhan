@@ -1,0 +1,8 @@
+# Lean / Lake build output
+.lake/
+build/
+
+# Editor autosave / backup files
+\#*\#
+.#*
+*~
