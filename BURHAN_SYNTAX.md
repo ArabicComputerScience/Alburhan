@@ -7,7 +7,7 @@ Burhan is an Arabic front end for Lean 4. This file describes how it is built an
 - **Standard Lean, not a modified Lean.** Burhan is an ordinary Lake library. The Lean compiler is unchanged. Every Arabic word is a `macro`, `syntax` plus `macro_rules`, `notation`, an `elab`, or a custom `@[term_parser]`, and each one expands to normal Lean 4 code.
 - **Lean version:** `leanprover/lean4:v4.36.0` (see [lean-toolchain](lean-toolchain)). Verified on 2026-12-12: `lake build` succeeds, and `Examples.brhn` and `Examples2.brhn` compile with no errors.
 - **No Mathlib.** The package has no dependencies (`lake-manifest.json` has `"packages": []`). It imports only `Lean` (in `Burhan/Parser.lean`). Proofs use core tactics only (`rfl`, `simp_all`, `omega`, `decide`, ...).
-- **Source files** are `.brhn`. They are Lean files: they start with `import Burhan` and are checked by the Lean server. `.vscode/settings.json` maps `*.brhn` to the `lean4` language. To check one from the command line, run `lake env lean Examples.brhn`.
+- **Source files** are `.brhn`. They are Lean files: they start with `import Burhan` and are checked by the Lean server. `.vscode/settings.json` maps `*.brhn` to the `lean4` language. To check one from the command line, run `lake env lean Examples.brhn`. In Katib a `.brhn` file may leave out `import Burhan`: Katib adds it for Lean and hides it (VS Code and `lake env lean` still need the line).
 
 ### Arabic identifiers (the one non-obvious part)
 
@@ -33,7 +33,7 @@ The parser for Eastern Arabic digits (`arNumFn`, which turns `١٢٣` into `123`
 - **Arabic punctuation is part of the syntax:**
   - `،` (U+060C) separates arguments and comes after `لكل` / `يوجد` binders. The ASCII `,` is also accepted.
   - `؛` (U+061B) separates `ليكن` from its body. `;` is also accepted.
-- **Hamza variants:** several keywords accept both spellings: `إذا`/`اذا`, `فإن`/`فان`, `وإلا`/`والا`, `أو`/`او`, `أرجع`/`ارجع`.
+- **Hamza variants:** several keywords accept both spellings: `احسب`/`أحسب`, `إذا`/`اذا`, `فإن`/`فان`, `وإلا`/`والا`, `أو`/`او`, `أرجع`/`ارجع`. Every spelling works the same: these macros read their parts by position (`stx[i]`), because a quotation pattern only matches the spelling written in it, and before this fix the second spelling of `إذا`, `ليكن ... ;`, `لكل ... ,`, `أرجع` and `احسب` failed with "elaboration function ... has not been implemented".
 - **The same word in several contexts:** `ليكن`, `لكل`, `إذا` and `افعل` mean different things in a term, in a `do` block, and in a tactic block (see the tables below).
 - **Output arabizing:** `افحص` rewrites Lean's output. `→` becomes `⟵`, `«»` are removed, and `Prop` becomes `عبارة`.
 - **Existing RTL viewer:** [vscode-dad-rtl/extension.js](vscode-dad-rtl/extension.js) is a VS Code extension ("ضاد") that shows a `.brhn` file right-to-left in a side panel, with results and errors beside each line. Its `KEYWORDS`, `TYPES` and `CONSTS` sets can be reused for highlighting.
@@ -48,7 +48,7 @@ All of these are in [Burhan/Syntax.lean](Burhan/Syntax.lean), except the `⟵` a
 |---|---|---|
 | `عرف` *name binders* `: T := v` | `def` | `عرف مربع (س : عدد) : عدد := س * س` |
 | `عرف` *name* `: T \| p => r \| ...` | `def ... := fun \| p => r ...` (definition by cases) | `عرف مضروب : عدد ⟵ عدد \| 0 => 1 \| ن + 1 => (ن + 1) * مضروب ن` |
-| `احسب` *t* | `#eval t` | `احسب مربع 5` |
+| `احسب` (or `أحسب`) *t* | `#eval t` | `احسب مربع 5` |
 | `افحص` *t* | `#check t`, with arabized output (custom `elab`) | `افحص مربع` gives `مربع (س : عدد) : عدد` |
 | `نفذ` *do-block* | `#eval (do ... : IO Unit)` | `نفذ` followed by indented lines |
 | `نوع` *N* `\| c1 \| c2 binders ...` | `inductive N where \| c1 \| c2 ... deriving Repr, BEq` | `نوع لون \| أحمر \| أخضر \| أزرق` |

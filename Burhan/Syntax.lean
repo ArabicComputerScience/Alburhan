@@ -70,7 +70,10 @@ macro:max "ليس " b:term:40 : term => `(!$b)
 /-- `إذا شرط فإن أ وإلا ب` -/
 syntax (name := arIf) ("إذا " <|> "اذا ") term (" فإن " <|> " فان ") term
   (" وإلا " <|> " والا ") term : term
-macro_rules (kind := arIf) | `(إذا $c فإن $a وإلا $b) => `(if $c then $a else $b)
+-- The parts are read by position: a pattern such as `(إذا $c فإن ...) matches only
+-- the spelling written in it, so `اذا ... فان ... والا` would not expand.
+@[macro arIf] def expandArIf : Macro := fun stx =>
+  `(if $(⟨stx[1]⟩) then $(⟨stx[3]⟩) else $(⟨stx[5]⟩))
 
 /-- `دالة س ص => س + ص` أو `دالة (س : عدد) => س * س` (أو `↤` بدل `=>`) -/
 syntax:lead (name := arFun) "دالة " arBinder+ (" => " <|> " ↤ ") term : term
@@ -96,9 +99,11 @@ macro_rules (kind := arFunAlts)
 
 /-- `ليكن س := 5 ؛ س + 1` -/
 syntax:lead (name := arLet) "ليكن " Burhan.arIdent (" : " term)? " := " term (" ؛ " <|> "; ") term : term
-macro_rules (kind := arLet)
-  | `(ليكن $x : $t := $v ؛ $b) => `(let $(toId x.raw) : $t := $v; $b)
-  | `(ليكن $x := $v ؛ $b) => `(let $(toId x.raw) := $v; $b)
+@[macro arLet] def expandArLet : Macro := fun stx => do
+  -- `؛` or `;`: read by position (see `expandArIf`).
+  let x := toId stx[1]; let v : Term := ⟨stx[4]⟩; let b : Term := ⟨stx[6]⟩
+  if stx[2].isNone then `(let $x := $v; $b)
+  else `(let $x : $(⟨stx[2][1]⟩) := $v; $b)
 
 /-- `حسب س مع | 0 => "صفر" | _ => "غير ذلك"` -/
 syntax:lead (name := arMatch) "حسب " term,+ " مع" (" | " term,+ " => " term)+ : term
@@ -113,17 +118,21 @@ macro:lead "اطبع " t:term : term => `(IO.println (toString $t))
 
 /-- `لكل س : عدد ، س + 0 = س` -/
 syntax:lead (name := arForall) "لكل " Burhan.arIdent+ (" : " term)? (" ، " <|> ", ") term : term
-macro_rules (kind := arForall)
-  | `(لكل $xs* : $t ، $p) => `(∀ $(xs.map (toId ·.raw))* : $t, $p)
-  | `(لكل $xs* ، $p) => `(∀ $(xs.map (toId ·.raw))*, $p)
+@[macro arForall] def expandArForall : Macro := fun stx => do
+  -- `،` or `,`: read by position (see `expandArIf`).
+  let xs := stx[1].getArgs.map toId; let p : Term := ⟨stx[4]⟩
+  if stx[2].isNone then `(∀ $xs*, $p)
+  else `(∀ $xs* : $(⟨stx[2][1]⟩), $p)
 
 /-- `يوجد س : عدد ، س > 3` -/
 syntax:lead (name := arExists) "يوجد " Burhan.arIdent+ (" : " term)? (" ، " <|> ", ") term : term
-macro_rules (kind := arExists)
-  | `(يوجد $xs* : $t ، $p) => do
-    let r ← xs.foldrM (β := Term) (fun x acc => `(∃ $(toId x.raw):ident : $t, $acc)) p; pure r
-  | `(يوجد $xs* ، $p) => do
-    let r ← xs.foldrM (β := Term) (fun x acc => `(∃ $(toId x.raw):ident, $acc)) p; pure r
+@[macro arExists] def expandArExists : Macro := fun stx => do
+  -- `،` or `,`: read by position (see `expandArIf`).
+  let xs := stx[1].getArgs.map toId; let p : Term := ⟨stx[4]⟩
+  if stx[2].isNone then xs.foldrM (β := Term) (fun x acc => `(∃ $x:ident, $acc)) p
+  else
+    let t : Term := ⟨stx[2][1]⟩
+    xs.foldrM (β := Term) (fun x acc => `(∃ $x:ident : $t, $acc)) p
 
 /-! ## كتلة الأوامر: `افعل` (= `do`) -/
 
@@ -151,17 +160,23 @@ macro_rules (kind := doArMut)
 @[macro doArAdd] def expandAdd : Macro := fun stx => do
   let x := toId stx[0]; let v : Term := ⟨stx[2]⟩
   `(doElem| $x:ident := $x + $v)
-macro_rules (kind := doArRet)
-  | `(doElem| أرجع $t) => `(doElem| return $t)
+@[macro doArRet] def expandDoArRet : Macro := fun stx =>
+  -- `أرجع` or `ارجع`: read by position (see `expandArIf`).
+  `(doElem| return $(⟨stx[1]⟩):term)
 macro_rules (kind := doArFor)
   | `(doElem| لكل $x في $l افعل $s) => `(doElem| for $(toId x.raw) in $l do $s)
 macro_rules (kind := doArWhile)
   | `(doElem| بينما $c افعل $s) => `(doElem| while $c do $s)
 macro_rules (kind := doArRepeat)
   | `(doElem| كرر $n مرات افعل $s) => `(doElem| for _ in [0:$n] do $s)
-macro_rules (kind := doArIf)
-  | `(doElem| إذا $c فإن $a وإلا $b) => `(doElem| if $c then $a else $b)
-  | `(doElem| إذا $c فإن $a) => `(doElem| if $c then $a)
+@[macro doArIf] def expandDoArIf : Macro := fun stx => do
+  -- Any spelling of `إذا` / `فإن` / `وإلا`: read by position (see `expandArIf`).
+  let c : Term := ⟨stx[1]⟩
+  let a : TSyntax ``Lean.Parser.Term.doSeq := ⟨stx[3]⟩
+  if stx[4].isNone then `(doElem| if $c then $a)
+  else
+    let b : TSyntax ``Lean.Parser.Term.doSeq := ⟨stx[4][1]⟩
+    `(doElem| if $c then $a else $b)
 
 /-! ## الأوامر (commands) -/
 
@@ -179,8 +194,11 @@ macro_rules (kind := arDefAlts)
   | `(عرف $n $bs* : $t $[| $ps,* => $rs]*) => do
     `(def $(toId n.raw):ident $(← toDeclBinders bs)* : $t := fun $[| $ps,* => $rs]*)
 
-/-- `احسب 2 + 3` يعرض النتيجة (= `#eval`). -/
-macro "احسب " t:term : command => `(#eval $t)
+/-- `احسب 2 + 3` (أو `أحسب 2 + 3`) يعرض النتيجة (= `#eval`). -/
+syntax (name := arEval) ("احسب " <|> "أحسب ") term : command
+@[macro arEval] def expandArEval : Macro := fun stx =>
+  -- `احسب` or `أحسب`: read by position (see `expandArIf`).
+  `(#eval $(⟨stx[1]⟩))
 
 /-- يجعل مخرجات Lean تُقرأ من اليمين: `→` تصبح `⟵`، وتُحذف «» من الأسماء العربية. -/
 def arabizeOutput (s : String) : String :=
