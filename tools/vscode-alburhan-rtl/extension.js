@@ -1,4 +1,4 @@
-// ضاد: عرض ملفات Lean من اليمين إلى اليسار.
+// البرهان: عرض ملفات Lean من اليمين إلى اليسار.
 // محرر VS Code يرتب كل سطر من اليسار إلى اليمين، ولا يمكن تغيير ذلك؛
 // لذا نفتح لوحة جانبية تعرض الملف نفسه باتجاه RTL، تتحدث مع كل تعديل،
 // وتعرض نتائج `احسب` والأخطاء بجانب كل سطر. النقر على سطر ينقل المؤشر إليه.
@@ -100,12 +100,12 @@ function activate(context) {
     timer = setTimeout(() => { if (panel && doc) panel.webview.html = render(doc); }, 150);
   };
 
-  context.subscriptions.push(vscode.commands.registerCommand('dad.rtlPreview', () => {
+  context.subscriptions.push(vscode.commands.registerCommand('alburhan.rtlPreview', () => {
     const editor = vscode.window.activeTextEditor;
     if (!editor) return;
     doc = editor.document;
     if (!panel) {
-      panel = vscode.window.createWebviewPanel('dadRtl', 'البرهان ←', vscode.ViewColumn.Beside,
+      panel = vscode.window.createWebviewPanel('alburhanRtl', 'البرهان ←', vscode.ViewColumn.Beside,
         { enableScripts: true });
       panel.onDidDispose(() => { panel = null; });
       panel.webview.onDidReceiveMessage(async m => {
@@ -115,7 +115,7 @@ function activate(context) {
         ed.revealRange(new vscode.Range(pos, pos), vscode.TextEditorRevealType.InCenter);
       });
     }
-    panel.title = 'ضاد ← ' + doc.fileName.split(/[\\/]/).pop();
+    panel.title = 'البرهان ← ' + doc.fileName.split(/[\\/]/).pop();
     refresh();
   }));
 
@@ -126,7 +126,7 @@ function activate(context) {
     }),
     vscode.window.onDidChangeActiveTextEditor(ed => {
       if (panel && ed && ed.document.languageId === 'lean4' && ed.document !== doc) {
-        doc = ed.document; panel.title = 'ضاد ← ' + doc.fileName.split(/[\\/]/).pop(); refresh();
+        doc = ed.document; panel.title = 'البرهان ← ' + doc.fileName.split(/[\\/]/).pop(); refresh();
       }
     }),
     vscode.window.onDidChangeTextEditorSelection(e => {

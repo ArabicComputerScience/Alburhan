@@ -17,7 +17,7 @@ See [docs/ALBURHAN_SYNTAX.md](docs/ALBURHAN_SYNTAX.md) for the syntax reference.
 | [tests/](tests/) | Checks run with Lean / اختبارات |
 | [docs/](docs/) | The Arabic guide and the syntax reference / الدليل ومرجع الصيغة |
 | [assets/logo/](assets/logo/) | The logo / الشعار |
-| [tools/vscode-dad-rtl/](tools/vscode-dad-rtl/) | A right-to-left preview for VS Code / عرض من اليمين إلى اليسار في VS Code |
+| [tools/vscode-alburhan-rtl/](tools/vscode-alburhan-rtl/) | A right-to-left preview for VS Code / عرض من اليمين إلى اليسار في VS Code |
 
 Build the library with `lake build`, then check a file with
 `lake env lean examples/Examples.brhn`. In Katib (كاتب) open the folder:

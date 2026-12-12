@@ -40,7 +40,7 @@ The parser for Eastern Arabic digits (`arNumFn`, which turns `١٢٣` into `123`
 - **Reverse implication:** `ب ← أ` is `أ → ب` (left-associative, so `ج ← ب ← أ` is `أ → ب → ج`). Inside `do`, `x ← e` still assigns to a `let mut` variable, and `(← e)` and `rw [← h]` are unchanged. The long arrow `⟵` (`\from`) follows the same rule: `ب ⟵ أ` is `أ → ب`, so a function from `عدد` to `نص` has type `نص ⟵ عدد`. (Before this change `أ ⟵ ب` meant `أ → ب`.)
 - **The same word in several contexts:** `ليكن`, `لكل`, `إذا` and `افعل` mean different things in a term, in a `do` block, and in a tactic block (see the tables below).
 - **Output arabizing:** `افحص` rewrites Lean's output: `«»` are removed and `Prop` becomes `عبارة`. The arrow stays Lean's `→` (`عدد → نص`), because writing it as `⟵` would mean swapping its two sides.
-- **Existing RTL viewer:** [tools/vscode-dad-rtl/extension.js](../tools/vscode-dad-rtl/extension.js) is a VS Code extension ("ضاد") that shows a `.brhn` file right-to-left in a side panel, with results and errors beside each line. Its `KEYWORDS`, `TYPES` and `CONSTS` sets can be reused for highlighting.
+- **Existing RTL viewer:** [tools/vscode-alburhan-rtl/extension.js](../tools/vscode-alburhan-rtl/extension.js) is a VS Code extension ("البرهان") that shows a `.brhn` file right-to-left in a side panel, with results and errors beside each line. Its `KEYWORDS`, `TYPES` and `CONSTS` sets can be reused for highlighting.
 
 ## 2. Keywords
 
@@ -173,7 +173,7 @@ These are names, not keywords. A highlighter may color the types differently.
 | [tests/Arrows.brhn](../tests/Arrows.brhn) | Checks of the arrows (`<=`, `←`, `⟵`); no output from `lake env lean` means they pass |
 | [docs/ALBURHAN_SYNTAX.md](ALBURHAN_SYNTAX.md) | This reference |
 | [.vscode/settings.json](../.vscode/settings.json) | `*.brhn` → `lean4`, plus the `\from` / `\mf` abbreviations |
-| [tools/vscode-dad-rtl/](../tools/vscode-dad-rtl/) | "ضاد" VS Code extension: RTL preview panel |
+| [tools/vscode-alburhan-rtl/](../tools/vscode-alburhan-rtl/) | "البرهان" VS Code extension: RTL preview panel |
 | [assets/logo/](../assets/logo/) | The logo: SVG, PDF, PNG and favicons |
 
 ## 5. Smallest complete example
