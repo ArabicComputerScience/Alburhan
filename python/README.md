@@ -2,44 +2,52 @@
 
 AlBurhan is an Arabic programming language and proof language built on
 Lean 4. This package holds the AlBurhan library, built for one Lean version,
-and the command that opens Katib, AlBurhan's editor, on a folder of your
-computer.
+and the `katib` command that opens Katib, AlBurhan's editor, on a folder of
+your computer.
 
 ```
-pip install alburhan
+pip install alkatib      # Katib on this computer, with this package (or: pip install alburhan)
 cd "C:\Users\me\Desktop\My AlBurhan files"
 katib alburhan
 ```
 
-`katib alburhan` works like `jupyter lab`:
-1. It starts a small bridge on this computer only (127.0.0.1). The bridge
-   runs Lean, with AlBurhan, in the folder.
-2. It opens [Katib on GitHub Pages](https://arabiccomputerscience.github.io/Katib/)
-   in your browser, connected to the bridge. The link contains a secret
-   token, so keep it private.
+`katib alburhan` works like `jupyter lab`. It asks where Katib should open:
 
-Katib itself is that web page, so nothing of Katib is installed. Your files
-and Lean stay on your computer. Stop the bridge with Ctrl+C.
+1. **On this computer**, like a Jupyter notebook. This needs no internet,
+   so it suits a developer working offline. Katib's page comes from the
+   `alkatib` package, so install that once (`pip install alkatib`, which
+   also installs this package).
+2. **Online**, at [Katib on GitHub Pages](https://arabiccomputerscience.github.io/Katib/).
+   This needs only this package: a small bridge on this computer runs Lean,
+   with AlBurhan, in the folder, and the page connects to it. Chrome and Edge
+   ask once to allow "local network access"; choose Allow.
+
+Press Enter for the default: 1 when `alkatib` is installed, otherwise 2.
+`--local` and `--online` choose without asking. Either way, your files and
+Lean stay on your computer, and the link contains a secret token, so keep it
+private. Stop with Ctrl+C.
 
 ## Options
 
 * `katib alburhan path/to/folder` or `katib alburhan file.brhn` opens that
   folder, or the folder that holds the file.
-* `--port 9000` sets the first port to try (default 8891).
+* `--local` opens Katib on this computer, `--online` on GitHub Pages, without
+  asking.
+* `--port 9000` sets the first port to try.
 * `--no-browser` only prints the link.
 * `--yes` installs Lean without asking, if it is missing.
 * `katib --version` prints the version of this package and of Lean.
 
-## With the editor on your computer: `pip install alkatib`
+## Katib on your computer: `pip install alkatib`
 
-`pip install alkatib` installs Katib with its page, so it also works offline
+`pip install alkatib` installs Katib with its page, so it works offline
 (and in Safari), and brings this package with it. The same `katib` command
-then also opens a folder the Katib way, on a local page:
+then also opens a folder directly:
 
 ```
 pip install alkatib
 katib "C:\Users\me\Desktop\My AlBurhan files"   # Katib on this computer
-katib alburhan                                   # Katib on GitHub Pages
+katib alburhan                                   # asks: this computer or online
 ```
 
 ## Lean

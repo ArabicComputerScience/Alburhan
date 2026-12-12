@@ -129,3 +129,45 @@ class WhoMayConnect(unittest.IsolatedAsyncioTestCase):
 
     async def test_plain_visit_explains(self):
         self.assertEqual(await self.status(upgrade=False), 200)
+
+
+class WhereKatibOpens(unittest.TestCase):
+    """`katib alburhan` asks: 1) on this computer (alkatib), 2) on GitHub Pages."""
+
+    def ask(self, answers, have_katib, tty=True):
+        from unittest import mock
+        from alburhan.cli import choose_local
+        stdin = mock.Mock(isatty=lambda: tty)
+        with mock.patch("sys.stdin", stdin), mock.patch("builtins.input", side_effect=answers), \
+                mock.patch("builtins.print"):
+            return choose_local(False, False, have_katib)
+
+    def test_flags_decide_without_asking(self):
+        from alburhan.cli import choose_local
+        self.assertTrue(choose_local(True, False, False))
+        self.assertFalse(choose_local(False, True, True))
+
+    def test_answers(self):
+        self.assertTrue(self.ask(["1"], True))
+        self.assertFalse(self.ask(["2"], True))
+        self.assertTrue(self.ask(["١"], False))  # Arabic digit
+        self.assertFalse(self.ask(["x", "٢"], True))  # asks again
+
+    def test_enter_and_no_terminal_take_the_default(self):
+        self.assertTrue(self.ask([""], True))
+        self.assertFalse(self.ask([""], False))
+        self.assertTrue(self.ask([], True, tty=False))
+        self.assertFalse(self.ask([], False, tty=False))
+
+    def test_local_goes_to_katib_with_the_options(self):
+        from unittest import mock
+        seen = []
+        fake = mock.Mock(main=lambda argv: seen.append(argv) or 0)
+        with mock.patch("alburhan.cli.katib_package", return_value=(fake, "0.3.2")):
+            self.assertEqual(main(["alburhan", "--local", "some/folder", "--port", "9000", "--no-browser"]), 0)
+        self.assertEqual(seen, [["some/folder", "--port", "9000", "--no-browser"]])
+
+    def test_local_without_alkatib_says_how(self):
+        from unittest import mock
+        with mock.patch("alburhan.cli.katib_package", return_value=None), mock.patch("builtins.print"):
+            self.assertEqual(main(["alburhan", "--local"]), 1)
