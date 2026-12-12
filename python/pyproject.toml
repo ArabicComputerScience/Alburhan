@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "alburhan"
+version = "0.1.0"
+description = "AlBurhan (البرهان): Arabic programming and proofs on Lean 4. `katib alburhan` opens Katib, its editor, with Lean on your computer."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.9"
+dependencies = []
+keywords = ["lean", "lean4", "arabic", "alburhan", "theorem-prover", "programming-language"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Natural Language :: Arabic",
+  "Topic :: Scientific/Engineering :: Mathematics",
+  "Topic :: Software Development :: Compilers",
+]
+
+[project.urls]
+Homepage = "https://github.com/ArabicComputerScience/Burahan"
+Documentation = "https://arabiccomputerscience.github.io/Burahan/"
+Editor = "https://arabiccomputerscience.github.io/Katib/"
+
+[project.scripts]
+katib = "alburhan.cli:main"
+
+[tool.setuptools]
+packages = ["alburhan"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+alburhan = ["lib/*", "lib/**/*"]

@@ -1,0 +1,62 @@
+# AlBurhan (البرهان)
+
+AlBurhan is an Arabic programming language and proof language built on
+Lean 4. This package holds the AlBurhan library, built for one Lean version,
+and the command that opens Katib, AlBurhan's editor, on a folder of your
+computer.
+
+```
+pip install alburhan
+cd "C:\Users\me\Desktop\My AlBurhan files"
+katib alburhan
+```
+
+`katib alburhan` works like `jupyter lab`:
+1. It starts a small bridge on this computer only (127.0.0.1). The bridge
+   runs Lean, with AlBurhan, in the folder.
+2. It opens [Katib on GitHub Pages](https://arabiccomputerscience.github.io/Katib/)
+   in your browser, connected to the bridge. The link contains a secret
+   token, so keep it private.
+
+Katib itself is that web page, so nothing of Katib is installed. Your files
+and Lean stay on your computer. Stop the bridge with Ctrl+C.
+
+## Options
+
+* `katib alburhan path/to/folder` or `katib alburhan file.brhn` opens that
+  folder, or the folder that holds the file.
+* `--port 9000` sets the first port to try (default 8891).
+* `--no-browser` only prints the link.
+* `--yes` installs Lean without asking, if it is missing.
+* `katib --version` prints the version of this package and of Lean.
+
+## Lean
+
+AlBurhan is built for Lean `v4.36.0`, and Lean only reads libraries built
+with its own version. Which Lean is used depends on the folder:
+
+* **A folder of `.brhn` files with no `lean-toolchain`:** `v4.36.0` is used,
+  whatever your default Lean is.
+* **Without Lean:** `katib alburhan` offers to install elan, Lean's installer,
+  and then `v4.36.0`.
+* **A Lake project:** it keeps its own `lean-toolchain`. It must name
+  `v4.36.0` to use this package's AlBurhan; if it does not, the bridge says so.
+* **A project that has AlBurhan as a Lake package, or AlBurhan itself:** it
+  uses its own copy.
+
+## Browsers
+
+Chrome, Edge and Firefox work. Recent Chrome may ask once for access to the
+local network. Safari does not let a web site connect to your computer.
+
+## Security
+
+The bridge answers only this computer, only Katib's page (or programs that
+are not browsers), and only with the token. Lean code can run programs, so
+nobody else should reach it.
+
+## Building the package
+
+Run `bash python/build.sh` in the AlBurhan repository. It needs Lean and
+Python's `build` package, and writes the wheel and the source package to
+`python/dist/`.

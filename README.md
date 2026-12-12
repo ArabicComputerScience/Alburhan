@@ -16,12 +16,28 @@ The documentation is written in Verso, in [docs/](docs/): the Arabic guide ([doc
 | [examples/](examples/) | Example programs and proofs / أمثلة |
 | [tests/](tests/) | Checks run with Lean / اختبارات |
 | [docs/](docs/) | The documentation in Verso: the Arabic guide and the syntax reference / التوثيق بـ Verso: الدليل ومرجع الصيغة |
+| [python/](python/) | The pip package: `pip install alburhan`, then `katib alburhan` / حزمة pip |
 | [assets/logo/](assets/logo/) | The logo / الشعار |
 | [tools/vscode-alburhan-rtl/](tools/vscode-alburhan-rtl/) | A right-to-left preview for VS Code / عرض من اليمين إلى اليسار في VS Code |
 
 Build the library with `lake build`, then check a file with
 `lake env lean examples/Examples.brhn`. In Katib (كاتب) open the folder:
 Katib builds the library and checks every `.brhn` file as you type.
+
+## Install with pip / التثبيت بـ pip
+
+```
+pip install alburhan
+cd "C:\Users\me\Desktop\My AlBurhan files"
+katib alburhan
+```
+
+Like `jupyter lab`, `katib alburhan` starts a bridge to Lean, with AlBurhan, in
+the current folder, and opens [Katib on GitHub Pages](https://arabiccomputerscience.github.io/Katib/)
+connected to it. The package holds the built AlBurhan library (for Lean
+`v4.36.0`) and the bridge, not the editor. See [python/README.md](python/README.md).
+(Until the package is on PyPI, install the wheel that CI builds, or build it with
+`bash python/build.sh`.)
 
 ## License / الرخصة
 
