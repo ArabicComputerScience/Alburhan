@@ -1,0 +1,22 @@
+# Builds the AlBurhan library with the Lean version in lean-toolchain, then
+# checks the examples and tests with real Lean. Any error fails the run.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the library
+        uses: leanprover/lean-action@v1
+      - name: Check the examples and tests
+        run: |
+          for f in examples/Examples.brhn examples/Examples2.brhn tests/Arrows.brhn; do
+            echo "== $f"
+            lake env lean "$f"
+          done

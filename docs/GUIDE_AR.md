@@ -10,7 +10,7 @@
 ## المحتويات
 
 1. [البداية](#1-البداية)
-2. [الحساب: `احسب`](#2-الحساب-احسب)
+2. [الحساب: `قيم`](#2-الحساب-قيم)
 3. [التعريف: `عرف`](#3-التعريف-عرف)
 4. [الدوال](#4-الدوال)
 5. [الشروط والمنطق](#5-الشروط-والمنطق)
@@ -45,8 +45,8 @@
 تُقرأ <code>عرف جمع (س ص : عدد) : عدد <span dir="ltr">:=</span></code> من اليمين، ثم <code><span dir="ltr"><span dir="rtl">س</span> + <span dir="rtl">ص</span></span></code> من اليسار: `س` على اليسار و`ص` على اليمين. وكذلك <code><span dir="ltr"><span dir="rtl">العدد</span> &gt; 3</span></code> و<code><span dir="ltr">(<span dir="rtl">ن</span> + 1) * <span dir="rtl">مضروب</span> <span dir="rtl">ن</span></span></code>.
 
 - **عملية:** أسماء وأعداد وأقواس بينها إشارة حساب أو مقارنة أو منطق (<code>+ <span dir="ltr">- * / % ^ = ≠ &lt; &gt; &lt;= &gt;= ∧ ∨ …</span></code>).
-- **ما يفصل بين العمليات:** الكلمات (`عرف`، `احسب`، `إذا`، `فإن`…)، و`:`، و<code><span dir="ltr">:=</span></code>، والأسهم (<code>⟵ ← → <span dir="ltr">=&gt;</span> ↤</code>)، والفواصل، و`|`. لذلك يبقى السهم في <code><span dir="ltr"><span dir="rtl">أ</span> = <span dir="rtl">ب</span></span> ⟵ <span dir="ltr"><span dir="rtl">ب</span> = <span dir="rtl">أ</span></span></code> في الوسط، وكل جهة منه تُقرأ من اليسار.
-- **معاملات بلا إشارة** تبقى بترتيب السطر: في `احسب جمع 10 20` يكون `10` على اليمين.
+- **ما يفصل بين العمليات:** الكلمات (`عرف`، `قيم`، `إذا`، `فإن`…)، و`:`، و<code><span dir="ltr">:=</span></code>، والأسهم (<code>⟵ ← → <span dir="ltr">=&gt;</span> ↤</code>)، والفواصل، و`|`. لذلك يبقى السهم في <code><span dir="ltr"><span dir="rtl">أ</span> = <span dir="rtl">ب</span></span> ⟵ <span dir="ltr"><span dir="rtl">ب</span> = <span dir="rtl">أ</span></span></code> في الوسط، وكل جهة منه تُقرأ من اليسار.
+- **معاملات بلا إشارة** تبقى بترتيب السطر: في `قيم جمع 10 20` يكون `10` على اليمين.
 - **التعليق** يبقى في آخر السطر.
 
 هذا في العرض فقط: الملف نفسه لا يتغير، ويكتب المؤشر في المكان الذي تراه.
@@ -80,17 +80,17 @@ lake env lean examples/Examples.brhn
 <span dir="auto">/- تعليق</span>
 <span dir="auto">   في عدة أسطر -/</span></code></pre>
 
-## 2. الحساب: `احسب`
+## 2. الحساب: `قيم`
 
-`احسب` (أو `أحسب`، الكتابتان صحيحتان) تحسب قيمة وتعرضها:
+`قيم` تحسب قيمة الحد وتعرضها:
 
-<pre dir="rtl"><code>احسب <span dir="ltr">2 + 3</span>          <span dir="ltr">-- 5</span>
-احسب <span dir="ltr">10 - 4</span>         <span dir="ltr">-- 6</span>
-احسب <span dir="ltr">6 * 7</span>          <span dir="ltr">-- 42</span>
-احسب <span dir="ltr">17 / 5</span>         <span dir="ltr">-- 3</span>
-احسب <span dir="ltr">17 % 5</span>         <span dir="ltr">-- 2</span>
-احسب <span dir="ltr">2 ^ 10</span>         <span dir="ltr">-- 1024</span>
-أحسب <span dir="auto">"مرحبا"</span>        <span dir="auto">-- "مرحبا"</span></code></pre>
+<pre dir="rtl"><code>قيم <span dir="ltr">2 + 3</span>          <span dir="ltr">-- 5</span>
+قيم <span dir="ltr">10 - 4</span>         <span dir="ltr">-- 6</span>
+قيم <span dir="ltr">6 * 7</span>          <span dir="ltr">-- 42</span>
+قيم <span dir="ltr">17 / 5</span>         <span dir="ltr">-- 3</span>
+قيم <span dir="ltr">17 % 5</span>         <span dir="ltr">-- 2</span>
+قيم <span dir="ltr">2 ^ 10</span>         <span dir="ltr">-- 1024</span>
+قيم <span dir="auto">"مرحبا"</span>        <span dir="auto">-- "مرحبا"</span></code></pre>
 
 الأعداد هنا طبيعية (`عدد`): لا كسور ولا أعداد سالبة، فالقسمة `/` تعطي حاصل القسمة الصحيح، و`%` الباقي، و<code><span dir="ltr">3 - 5</span></code> تعطي `0`.
 
@@ -110,8 +110,8 @@ lake env lean examples/Examples.brhn
 | `إجراء` | برنامج يطبع أو يقرأ | `إجراء وحدة` |
 | `عبارة` | قضية رياضية تُبرهن | <code><span dir="ltr">2 + 2 = 4</span></code> |
 
-<pre dir="rtl"><code>احسب (<span dir="ltr">-3</span> : عدد_صحيح) + 1   <span dir="ltr">-- -2</span>
-احسب <span dir="ltr">2.5 * 2</span>              <span dir="ltr">-- 5.000000</span></code></pre>
+<pre dir="rtl"><code>قيم (<span dir="ltr">-3</span> : عدد_صحيح) + 1   <span dir="ltr">-- -2</span>
+قيم <span dir="ltr">2.5 * 2</span>              <span dir="ltr">-- 5.000000</span></code></pre>
 
 ### معرفة النوع: `افحص`
 
@@ -127,13 +127,13 @@ lake env lean examples/Examples.brhn
 
 <pre dir="rtl"><code>عرف العدد <span dir="ltr">:=</span> 5
 عرف التحية : نص <span dir="ltr">:=</span> <span dir="auto">"السلام عليكم"</span>
-احسب <span dir="ltr"><span dir="rtl">العدد</span> + 2</span>     <span dir="ltr">-- 7</span>
-احسب التحية        <span dir="auto">-- "السلام عليكم"</span></code></pre>
+قيم <span dir="ltr"><span dir="rtl">العدد</span> + 2</span>     <span dir="ltr">-- 7</span>
+قيم التحية        <span dir="auto">-- "السلام عليكم"</span></code></pre>
 
 إشارة التعريف تُكتب <code><span dir="ltr">:=</span></code> أو <code><span dir="ltr">=:</span></code>، المعنى واحد:
 
 <pre dir="rtl"><code>عرف ثلاثة <span dir="ltr">=:</span> 3
-احسب <span dir="ltr"><span dir="rtl">ثلاثة</span> * 2</span>     <span dir="ltr">-- 6</span></code></pre>
+قيم <span dir="ltr"><span dir="rtl">ثلاثة</span> * 2</span>     <span dir="ltr">-- 6</span></code></pre>
 
 ### دالة لها معاملات
 
@@ -141,15 +141,15 @@ lake env lean examples/Examples.brhn
 
 <pre dir="rtl"><code>عرف مربع (س : عدد) : عدد <span dir="ltr">:=</span> <span dir="ltr"><span dir="rtl">س</span> * <span dir="rtl">س</span></span>
 عرف جمع (س ص : عدد) : عدد <span dir="ltr">:=</span> <span dir="ltr"><span dir="rtl">س</span> + <span dir="rtl">ص</span></span>
-احسب مربع 5        <span dir="ltr">-- 25</span>
-احسب جمع 10 20     <span dir="ltr">-- 30</span>
+قيم مربع 5        <span dir="ltr">-- 25</span>
+قيم جمع 10 20     <span dir="ltr">-- 30</span>
 افحص مربع          <span dir="auto">-- مربع (س : عدد) : عدد</span></code></pre>
 
 تستدعي الدالة باسمها ثم معاملاتها مفصولة بمسافات: `جمع 10 20`. ويمكنك أيضًا الكتابة بأسلوب الرياضيات، بلا مسافة قبل القوس وبفاصلة عربية:
 
-<pre dir="rtl"><code>احسب مربع(5)              <span dir="ltr">-- 25</span>
-احسب جمع(10، 20)          <span dir="ltr">-- 30</span>
-احسب جمع(3، مربع(2))      <span dir="ltr">-- 7</span></code></pre>
+<pre dir="rtl"><code>قيم مربع(5)              <span dir="ltr">-- 25</span>
+قيم جمع(10، 20)          <span dir="ltr">-- 30</span>
+قيم جمع(3، مربع(2))      <span dir="ltr">-- 7</span></code></pre>
 
 الأقواس تجمع ما بداخلها: <code><span dir="ltr"><span dir="rtl">مربع</span> (2 + 3)</span></code> هي `25`، أما <code><span dir="ltr"><span dir="rtl">مربع</span> 2 + 3</span></code> فهي `7`.
 
@@ -158,7 +158,7 @@ lake env lean examples/Examples.brhn
 الأسماء العربية واللاتينية كلاهما مقبول، ويمكن الخلط بينهما:
 
 <pre dir="rtl"><code>عرف القوة (<span dir="ltr">x n</span> : عدد) : عدد <span dir="ltr">:=</span> <span dir="ltr">x ^ n</span>
-احسب القوة 2 10    <span dir="ltr">-- 1024</span></code></pre>
+قيم القوة 2 10    <span dir="ltr">-- 1024</span></code></pre>
 
 ## 4. الدوال
 
@@ -167,20 +167,20 @@ lake env lean examples/Examples.brhn
 `دالة` تكتب دالة بلا اسم. السهم <code><span dir="ltr">&lt;=</span></code> يشير من المعاملات إلى النتيجة:
 
 <pre dir="rtl"><code>عرف مضاعف <span dir="ltr">:=</span> دالة (س : عدد) <span dir="ltr">&lt;=</span> <span dir="ltr">2 * <span dir="rtl">س</span></span>
-احسب مضاعف 21                         <span dir="ltr">-- 42</span>
-احسب (دالة (س ص : عدد) <span dir="ltr">&lt;=</span> <span dir="ltr"><span dir="rtl">س</span> * <span dir="rtl">ص</span></span>) 6 7   <span dir="ltr">-- 42</span></code></pre>
+قيم مضاعف 21                         <span dir="ltr">-- 42</span>
+قيم (دالة (س ص : عدد) <span dir="ltr">&lt;=</span> <span dir="ltr"><span dir="rtl">س</span> * <span dir="rtl">ص</span></span>) 6 7   <span dir="ltr">-- 42</span></code></pre>
 
 <code><span dir="ltr">&lt;=</span></code> بعد `دالة` أو <code><span dir="ltr">λ</span></code> أو `|` سهم الدالة. وفي غير ذلك هي المقارنة «أصغر أو يساوي» (<code>إذا <span dir="ltr"><span dir="rtl">س</span> &lt;= 5</span> فإن …</code>).
 
 ويمكنك كتابة <code><span dir="ltr">λ</span></code> بدل `دالة`، و<code><span dir="ltr">=&gt;</span></code> أو `↤` بدل <code><span dir="ltr">&lt;=</span></code>:
 
-<pre dir="rtl"><code>احسب (<span dir="ltr">λ</span> س <span dir="ltr">&lt;=</span> <span dir="ltr"><span dir="rtl">س</span> + 1</span>) 4            <span dir="ltr">-- 5</span>
-احسب (<span dir="ltr">λ</span> (س ص : عدد) ↤ <span dir="ltr"><span dir="rtl">س</span> * <span dir="rtl">ص</span></span>) 6 7   <span dir="ltr">-- 42</span></code></pre>
+<pre dir="rtl"><code>قيم (<span dir="ltr">λ</span> س <span dir="ltr">&lt;=</span> <span dir="ltr"><span dir="rtl">س</span> + 1</span>) 4            <span dir="ltr">-- 5</span>
+قيم (<span dir="ltr">λ</span> (س ص : عدد) ↤ <span dir="ltr"><span dir="rtl">س</span> * <span dir="rtl">ص</span></span>) 6 7   <span dir="ltr">-- 42</span></code></pre>
 
 ### دالة تأخذ دالة
 
 <pre dir="rtl"><code>عرف طبق_مرتين (د : عدد ⟵ عدد) (س : عدد) : عدد <span dir="ltr">:=</span> د (د س)
-احسب طبق_مرتين مضاعف 3     <span dir="ltr">-- 12</span></code></pre>
+قيم طبق_مرتين مضاعف 3     <span dir="ltr">-- 12</span></code></pre>
 
 النوع `عدد ⟵ عدد` يعني «دالة تأخذ عددًا وتعطي عددًا» (انظر [الأسهم](#9-الأسهم-وأنواع-الدوال)).
 
@@ -188,18 +188,18 @@ lake env lean examples/Examples.brhn
 
 `ليكن` تعطي اسمًا يُستعمل في ما بعد الفاصلة المنقوطة `؛` فقط:
 
-<pre dir="rtl"><code>احسب ليكن س <span dir="ltr">:=</span> 3 ؛ <span dir="ltr"><span dir="rtl">س</span> * <span dir="rtl">س</span> + 1</span>       <span dir="ltr">-- 10</span>
-احسب ليكن س <span dir="ltr">=:</span> 4 ؛ ليكن ص <span dir="ltr">:=</span> <span dir="ltr"><span dir="rtl">س</span> + 1</span> ؛ <span dir="ltr"><span dir="rtl">س</span> * <span dir="rtl">ص</span></span>   <span dir="ltr">-- 20</span></code></pre>
+<pre dir="rtl"><code>قيم ليكن س <span dir="ltr">:=</span> 3 ؛ <span dir="ltr"><span dir="rtl">س</span> * <span dir="rtl">س</span> + 1</span>       <span dir="ltr">-- 10</span>
+قيم ليكن س <span dir="ltr">=:</span> 4 ؛ ليكن ص <span dir="ltr">:=</span> <span dir="ltr"><span dir="rtl">س</span> + 1</span> ؛ <span dir="ltr"><span dir="rtl">س</span> * <span dir="rtl">ص</span></span>   <span dir="ltr">-- 20</span></code></pre>
 
 ## 5. الشروط والمنطق
 
 ### `إذا … فإن … وإلا …`
 
-<pre dir="rtl"><code>احسب إذا <span dir="ltr"><span dir="rtl">العدد</span> &gt; 3</span> فإن <span dir="auto">"كبير"</span> وإلا <span dir="auto">"صغير"</span>     <span dir="auto">-- "كبير"</span>
+<pre dir="rtl"><code>قيم إذا <span dir="ltr"><span dir="rtl">العدد</span> &gt; 3</span> فإن <span dir="auto">"كبير"</span> وإلا <span dir="auto">"صغير"</span>     <span dir="auto">-- "كبير"</span>
 
 عرف القيمة_المطلقة (س : عدد_صحيح) : عدد_صحيح <span dir="ltr">:=</span>
   إذا <span dir="ltr"><span dir="rtl">س</span> &lt; 0</span> فإن <span dir="ltr">-<span dir="rtl">س</span></span> وإلا س
-احسب <span dir="ltr"><span dir="rtl">القيمة_المطلقة</span> (-7)</span>                       <span dir="ltr">-- 7</span></code></pre>
+قيم <span dir="ltr"><span dir="rtl">القيمة_المطلقة</span> (-7)</span>                       <span dir="ltr">-- 7</span></code></pre>
 
 الكتابة بلا همزة مقبولة أيضًا: `اذا … فان … والا …`.
 
@@ -216,9 +216,9 @@ lake env lean examples/Examples.brhn
 
 ### `و` و`أو` و`ليس`
 
-<pre dir="rtl"><code>احسب صحيح و ليس خطأ     <span dir="ltr">-- true</span>
-احسب خطأ أو صحيح        <span dir="ltr">-- true</span>
-احسب <span dir="ltr">3 &gt; 2 <span dir="rtl">و</span> 5 &gt; 9</span>      <span dir="ltr">-- false</span></code></pre>
+<pre dir="rtl"><code>قيم صحيح و ليس خطأ     <span dir="ltr">-- true</span>
+قيم خطأ أو صحيح        <span dir="ltr">-- true</span>
+قيم <span dir="ltr">3 &gt; 2 <span dir="rtl">و</span> 5 &gt; 9</span>      <span dir="ltr">-- false</span></code></pre>
 
 النتيجة تُعرض بلغة Lean: <code><span dir="ltr">true</span></code> هي `صحيح`، و<code><span dir="ltr">false</span></code> هي `خطأ`. وتُكتب `أو` أيضًا `او`.
 
@@ -226,17 +226,17 @@ lake env lean examples/Examples.brhn
 
 القائمة تُكتب بين معقوفين، وعناصرها مفصولة بفواصل:
 
-<pre dir="rtl"><code>احسب [1, 2, 3]                   <span dir="ltr">-- [1, 2, 3]</span>
-احسب من_إلى 1 5                  <span dir="ltr">-- [1, 2, 3, 4, 5]</span>
-احسب طول [5, 6, 7]               <span dir="ltr">-- 3</span>
-احسب مجموع (من_إلى 1 100)        <span dir="ltr">-- 5050</span>
-احسب جداء [1, 2, 3, 4]           <span dir="ltr">-- 24</span>
-احسب اعكس [1, 2, 3]              <span dir="ltr">-- [3, 2, 1]</span>
-احسب رتب [3, 1, 2]               <span dir="ltr">-- [1, 2, 3]</span>
-احسب أكبر [4, 9, 2]              <span dir="ltr">-- 9</span>
-احسب حول مضاعف [1, 2, 3]         <span dir="ltr">-- [2, 4, 6]</span>
-احسب صف زوجي (من_إلى 1 10)        <span dir="ltr">-- [2, 4, 6, 8, 10]</span>
-احسب اطو (دالة (م ع : عدد) <span dir="ltr">&lt;=</span> <span dir="ltr"><span dir="rtl">م</span> + <span dir="rtl">ع</span></span>) 0 [1, 2, 3]   <span dir="ltr">-- 6</span></code></pre>
+<pre dir="rtl"><code>قيم [1, 2, 3]                   <span dir="ltr">-- [1, 2, 3]</span>
+قيم من_إلى 1 5                  <span dir="ltr">-- [1, 2, 3, 4, 5]</span>
+قيم طول [5, 6, 7]               <span dir="ltr">-- 3</span>
+قيم مجموع (من_إلى 1 100)        <span dir="ltr">-- 5050</span>
+قيم جداء [1, 2, 3, 4]           <span dir="ltr">-- 24</span>
+قيم اعكس [1, 2, 3]              <span dir="ltr">-- [3, 2, 1]</span>
+قيم رتب [3, 1, 2]               <span dir="ltr">-- [1, 2, 3]</span>
+قيم أكبر [4, 9, 2]              <span dir="ltr">-- 9</span>
+قيم حول مضاعف [1, 2, 3]         <span dir="ltr">-- [2, 4, 6]</span>
+قيم صف زوجي (من_إلى 1 10)        <span dir="ltr">-- [2, 4, 6, 8, 10]</span>
+قيم اطو (دالة (م ع : عدد) <span dir="ltr">&lt;=</span> <span dir="ltr"><span dir="rtl">م</span> + <span dir="rtl">ع</span></span>) 0 [1, 2, 3]   <span dir="ltr">-- 6</span></code></pre>
 
 | الدالة | ما تفعله |
 |---|---|
@@ -254,7 +254,7 @@ lake env lean examples/Examples.brhn
 | `نص_من س` | القيمة نصًّا |
 | `بالأرقام_العربية ن` | العدد مكتوبًا بالأرقام العربية المشرقية |
 
-<pre dir="rtl"><code>احسب بالأرقام_العربية 2026       <span dir="auto">-- "٢٠٢٦"</span></code></pre>
+<pre dir="rtl"><code>قيم بالأرقام_العربية 2026       <span dir="auto">-- "٢٠٢٦"</span></code></pre>
 
 ## 7. التعريف بالحالات والعودية
 
@@ -264,7 +264,7 @@ lake env lean examples/Examples.brhn
   | 0 <span dir="ltr">&lt;=</span> 1
   | <span dir="ltr"><span dir="rtl">ن</span> + 1</span> <span dir="ltr">&lt;=</span> <span dir="ltr">(<span dir="rtl">ن</span> + 1) * <span dir="rtl">مضروب</span> <span dir="rtl">ن</span></span>
 
-احسب مضروب 5       <span dir="ltr">-- 120</span></code></pre>
+قيم مضروب 5       <span dir="ltr">-- 120</span></code></pre>
 
 اقرأها هكذا: مضروب 0 هو 1، ومضروب (ن + 1) هو (ن + 1) مضروبًا في مضروب ن.
 
@@ -273,7 +273,7 @@ lake env lean examples/Examples.brhn
   | 1 <span dir="ltr">&lt;=</span> 1
   | <span dir="ltr"><span dir="rtl">ن</span> + 2</span> <span dir="ltr">&lt;=</span> <span dir="ltr"><span dir="rtl">فيبوناتشي</span> <span dir="rtl">ن</span> + <span dir="rtl">فيبوناتشي</span> (<span dir="rtl">ن</span> + 1)</span>
 
-احسب حول فيبوناتشي (من_إلى 0 10)   <span dir="ltr">-- [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]</span></code></pre>
+قيم حول فيبوناتشي (من_إلى 0 10)   <span dir="ltr">-- [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55]</span></code></pre>
 
 الحالة `_` تعني «أي قيمة أخرى». ولدالة بمعاملين، افصل بين الأنماط بفاصلة:
 
@@ -282,7 +282,7 @@ lake env lean examples/Examples.brhn
   | _، 0 <span dir="ltr">&lt;=</span> 0
   | <span dir="ltr"><span dir="rtl">ن</span> + 1</span>، <span dir="ltr"><span dir="rtl">م</span> + 1</span> <span dir="ltr">&lt;=</span> <span dir="ltr"><span dir="rtl">الأصغر</span> <span dir="rtl">ن</span> <span dir="rtl">م</span> + 1</span>
 
-احسب الأصغر 3 8    <span dir="ltr">-- 3</span></code></pre>
+قيم الأصغر 3 8    <span dir="ltr">-- 3</span></code></pre>
 
 ### `حسب … مع`
 
@@ -294,8 +294,8 @@ lake env lean examples/Examples.brhn
   | 1 <span dir="ltr">&lt;=</span> <span dir="auto">"واحد"</span>
   | _ <span dir="ltr">&lt;=</span> <span dir="auto">"كثير"</span>
 
-احسب وصف 1     <span dir="auto">-- "واحد"</span>
-احسب وصف 7     <span dir="auto">-- "كثير"</span></code></pre>
+قيم وصف 1     <span dir="auto">-- "واحد"</span>
+قيم وصف 7     <span dir="auto">-- "كثير"</span></code></pre>
 
 ## 8. أنواع جديدة: `نوع` و`بنية`
 
@@ -308,7 +308,7 @@ lake env lean examples/Examples.brhn
   | .أخضر <span dir="ltr">&lt;=</span> <span dir="auto">"أخضر"</span>
   | .أزرق <span dir="ltr">&lt;=</span> <span dir="auto">"أزرق"</span>
 
-احسب اسم_اللون لون.أخضر     <span dir="auto">-- "أخضر"</span></code></pre>
+قيم اسم_اللون لون.أخضر     <span dir="auto">-- "أخضر"</span></code></pre>
 
 النقطة في `.أحمر` تعني «القيمة `أحمر` من النوع المنتظر».
 
@@ -320,15 +320,15 @@ lake env lean examples/Examples.brhn
   | .ورقة <span dir="ltr">&lt;=</span> 0
   | .فرع ي ق م <span dir="ltr">&lt;=</span> <span dir="ltr"><span dir="rtl">مجموع_الشجرة</span> <span dir="rtl">ي</span> + <span dir="rtl">ق</span> + <span dir="rtl">مجموع_الشجرة</span> <span dir="rtl">م</span></span>
 
-احسب مجموع_الشجرة (.فرع (.فرع .ورقة 1 .ورقة) 2 (.فرع .ورقة 3 .ورقة))   <span dir="ltr">-- 6</span></code></pre>
+قيم مجموع_الشجرة (.فرع (.فرع .ورقة 1 .ورقة) 2 (.فرع .ورقة 3 .ورقة))   <span dir="ltr">-- 6</span></code></pre>
 
 ### `بنية`: سجل له حقول
 
 <pre dir="rtl"><code>بنية نقطة حيث (س ص : عدد)
 
 عرف مسافة_مانهاتن (أ : نقطة) : عدد <span dir="ltr">:=</span> <span dir="ltr"><span dir="rtl">أ.س</span> + <span dir="rtl">أ.ص</span></span>
-احسب مسافة_مانهاتن ⟨3, 4⟩      <span dir="ltr">-- 7</span>
-احسب (⟨1, 2⟩ : نقطة)           <span dir="auto">-- { س := 1, ص := 2 }</span></code></pre>
+قيم مسافة_مانهاتن ⟨3, 4⟩      <span dir="ltr">-- 7</span>
+قيم (⟨1, 2⟩ : نقطة)           <span dir="auto">-- { س := 1, ص := 2 }</span></code></pre>
 
 تُبنى القيمة بـ `⟨…⟩` (اكتبها <code><span dir="ltr">\&lt;</span></code> و<code><span dir="ltr">\&gt;</span></code>)، ويُقرأ الحقل بنقطة: `أ.س`.
 
@@ -395,7 +395,7 @@ lake env lean examples/Examples.brhn
   كرر 2 مرات افعل
     اطبع <span dir="auto">"تكرار"</span>
 
-احسب رئيسي</code></pre>
+قيم رئيسي</code></pre>
 
 الناتج:
 
@@ -435,7 +435,7 @@ lake env lean examples/Examples.brhn
     <span dir="ltr"><span dir="rtl">م</span> += <span dir="rtl">ع</span> * <span dir="rtl">ع</span></span>
   أرجع م)
 
-احسب مجموع_المربعات 3    <span dir="ltr">-- 14</span></code></pre>
+قيم مجموع_المربعات 3    <span dir="ltr">-- 14</span></code></pre>
 
 <code><span dir="ltr">Id.run</span></code> تشغّل البرنامج الذي لا يطبع شيئًا وتعطي قيمته.
 
@@ -539,7 +539,7 @@ lake env lean examples/Examples.brhn
 - **الأرقام العربية المشرقية في الشيفرة:** اكتب الأعداد بالأرقام <code><span dir="ltr">0-9</span></code>. الأرقام <code><span dir="ltr"><span dir="rtl">٠</span>-<span dir="rtl">٩</span></span></code> تأتي في النتائج فقط، بـ `بالأرقام_العربية`.
 - **مسافة قبل القوس في أسلوب الرياضيات:** `مربع(5)` بلا مسافة. أما `مربع (5)` فاستدعاء عادي، وهو صحيح أيضًا.
 - **نسيان الإزاحة:** أوامر `افعل` و`نفذ` و`البرهان` تُكتب في أسطر مزاحة بالمسافات، وكلها بالإزاحة نفسها.
-- **الهمزة:** `أحسب`/`احسب`، `إذا`/`اذا`، `فإن`/`فان`، `وإلا`/`والا`، `أو`/`او`، `أرجع`/`ارجع` كلها مقبولة. أما أسماؤك أنت فتُكتب دائمًا بالطريقة نفسها: `أصغر` و`اصغر` اسمان مختلفان، وينبّهك كاتب إن خلطت بينهما.
+- **الهمزة:** `إذا`/`اذا`، `فإن`/`فان`، `وإلا`/`والا`، `أو`/`او`، `أرجع`/`ارجع` كلها مقبولة. أما أسماؤك أنت فتُكتب دائمًا بالطريقة نفسها: `أصغر` و`اصغر` اسمان مختلفان، وينبّهك كاتب إن خلطت بينهما.
 - **`و` في البراهين:** انظر [«و» و«أو» في العبارات](#و-وأو-في-العبارات).
 - **الأعداد الطبيعية لا تنزل تحت الصفر:** <code><span dir="ltr">3 - 5</span></code> في `عدد` تساوي `0`. استعمل `عدد_صحيح` للسالب.
 - **<code><span dir="ltr">import AlBurhan</span></code>:** ضروري خارج كاتب.
@@ -549,7 +549,7 @@ lake env lean examples/Examples.brhn
 
 | الكلمة | المعنى | في Lean |
 |---|---|---|
-| `احسب` / `أحسب` | احسب واعرض | <code><span dir="ltr">#eval</span></code> |
+| `قيم` | قيّم الحد واعرض نتيجته | <code><span dir="ltr">#eval</span></code> |
 | `افحص` | اعرض النوع | <code><span dir="ltr">#check</span></code> |
 | `عرف` | عرّف | <code><span dir="ltr">def</span></code> |
 | `دالة` / <code><span dir="ltr">λ</span></code> | دالة مجهولة | <code><span dir="ltr">fun</span></code> |

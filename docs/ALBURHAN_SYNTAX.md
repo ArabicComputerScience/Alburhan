@@ -34,7 +34,7 @@ The parser for Eastern Arabic digits (`arNumFn`, which turns `١٢٣` into `123`
 - **Arabic punctuation is part of the syntax:**
   - `،` (U+060C) separates arguments and comes after `لكل` / `يوجد` binders. The ASCII `,` is also accepted.
   - `؛` (U+061B) separates `ليكن` from its body. `;` is also accepted.
-- **Hamza variants:** several keywords accept both spellings: `احسب`/`أحسب`, `إذا`/`اذا`, `فإن`/`فان`, `وإلا`/`والا`, `أو`/`او`, `أرجع`/`ارجع`. Every spelling works the same: these macros read their parts by position (`stx[i]`), because a quotation pattern only matches the spelling written in it, and before this fix the second spelling of `إذا`, `ليكن ... ;`, `لكل ... ,`, `أرجع` and `احسب` failed with "elaboration function ... has not been implemented".
+- **Hamza variants:** several keywords accept both spellings: `إذا`/`اذا`, `فإن`/`فان`, `وإلا`/`والا`, `أو`/`او`, `أرجع`/`ارجع`. Every spelling works the same: these macros read their parts by position (`stx[i]`), because a quotation pattern only matches the spelling written in it, and before this fix the second spelling of `إذا`, `ليكن ... ;`, `لكل ... ,` and `أرجع` failed with "elaboration function ... has not been implemented".
 - **Arrows read right to left:** a function or a case is written `دالة س <= س + 1` and `| 0 <= 1`. `<=` points from the arguments to the result. `=>` and `↤` still work. A pattern stops before `<=` (it is read at precedence 51), so a result may itself compare with `<=`. In Katib `<=` is shown as typed; without its own left-to-right isolate the browser would mirror it into `=>`.
 - **`=:` is `:=`:** the sign of a definition may be written either way, `عرف ثلاثة =: 3` or `عرف ثلاثة := 3`, in `عرف`, `ليكن` (in a term and in a `do` block) and `متغير`.
 - **Reverse implication:** `ب ← أ` is `أ → ب` (left-associative, so `ج ← ب ← أ` is `أ → ب → ج`). Inside `do`, `x ← e` still assigns to a `let mut` variable, and `(← e)` and `rw [← h]` are unchanged. The long arrow `⟵` (`\from`) follows the same rule: `ب ⟵ أ` is `أ → ب`, so a function from `عدد` to `نص` has type `نص ⟵ عدد`. (Before this change `أ ⟵ ب` meant `أ → ب`.)
@@ -52,7 +52,7 @@ All of these are in [AlBurhan/Syntax.lean](../AlBurhan/Syntax.lean), except the 
 |---|---|---|
 | `عرف` *name binders* `: T := v` | `def` | `عرف مربع (س : عدد) : عدد := س * س` |
 | `عرف` *name* `: T \| p <= r \| ...` | `def ... := fun \| p => r ...` (definition by cases; patterns separated by `،` or `,`) | `عرف مضروب : عدد ⟵ عدد \| 0 <= 1 \| ن + 1 <= (ن + 1) * مضروب ن` |
-| `احسب` (or `أحسب`) *t* | `#eval t` | `احسب مربع 5` |
+| `قيم` *t* | `#eval t` | `قيم مربع 5` |
 | `افحص` *t* | `#check t`, with arabized output (custom `elab`) | `افحص مربع` gives `مربع (س : عدد) : عدد` |
 | `نفذ` *do-block* | `#eval (do ... : IO Unit)` | `نفذ` followed by indented lines |
 | `نوع` *N* `\| c1 \| c2 binders ...` | `inductive N where \| c1 \| c2 ... deriving Repr, BEq` | `نوع لون \| أحمر \| أخضر \| أزرق` |
@@ -182,7 +182,7 @@ These are names, not keywords. A highlighter may color the types differently.
 import AlBurhan
 
 عرف مربع (س : عدد) : عدد := س * س
-احسب مربع(7)                                   -- 49
+قيم مربع(7)                                   -- 49
 
 مبرهنة صفر_زائد : لكل ن : عدد ، 0 + ن = ن البرهان
   ليكن ن

@@ -219,10 +219,9 @@ syntax (name := arDefAlts) "عرف " AlBurhan.arIdent arBinder* " : " term arAlt
     let (ps, rs) := splitAlts stx[5]
     `(def $(toId n):ident $(← toDeclBinders bs)* : $t := fun $[| $ps,* => $rs]*)
 
-/-- `احسب 2 + 3` (أو `أحسب 2 + 3`) يعرض النتيجة (= `#eval`). -/
-syntax (name := arEval) ("احسب " <|> "أحسب ") term : command
+/-- `قيم 2 + 3` يقيّم الحد ويعرض النتيجة (= `#eval`). -/
+syntax (name := arEval) "قيم " term : command
 @[macro arEval] def expandArEval : Macro := fun stx =>
-  -- `احسب` or `أحسب`: read by position (see `expandArIf`).
   `(#eval $(⟨stx[1]⟩))
 
 /-- يجعل مخرجات Lean أقرب إلى البرهان: تُحذف «» من الأسماء العربية و`Prop` تصبح `عبارة`.
