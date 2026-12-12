@@ -217,13 +217,15 @@ syntax (name := arEval) ("احسب " <|> "أحسب ") term : command
   -- `احسب` or `أحسب`: read by position (see `expandArIf`).
   `(#eval $(⟨stx[1]⟩))
 
-/-- يجعل مخرجات Lean تُقرأ من اليمين: `→` تصبح `⟵`، وتُحذف «» من الأسماء العربية. -/
+/-- يجعل مخرجات Lean أقرب إلى برهان: تُحذف «» من الأسماء العربية و`Prop` تصبح `عبارة`.
+The arrow `→` is kept: `أ → ب` would be `ب ⟵ أ`, and swapping the two sides
+cannot be done safely on text. -/
 def arabizeOutput (s : String) : String :=
-  (((s.replace "→" "⟵").replace "«" "").replace "»" "").replace "Prop" "عبارة"
+  ((s.replace "«" "").replace "»" "").replace "Prop" "عبارة"
 
 open Elab Command Meta in
-/-- `افحص مربع` يعرض نوع الحد (= `#check`)، بأسهم من اليمين إلى اليسار:
-`مربع : عدد ⟵ عدد`. -/
+/-- `افحص مربع` يعرض نوع الحد (= `#check`)، مثل
+`مربع (س : عدد) : عدد`. -/
 elab tk:"افحص " t:term : command => liftTermElabM do
   -- اسم ثابت معرّف: نعرض توقيعه الكامل (المعاملات بأسمائها) كما يفعل `#check`.
   if let `($id:ident) := t then

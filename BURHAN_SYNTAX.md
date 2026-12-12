@@ -36,9 +36,9 @@ The parser for Eastern Arabic digits (`arNumFn`, which turns `١٢٣` into `123`
   - `؛` (U+061B) separates `ليكن` from its body. `;` is also accepted.
 - **Hamza variants:** several keywords accept both spellings: `احسب`/`أحسب`, `إذا`/`اذا`, `فإن`/`فان`, `وإلا`/`والا`, `أو`/`او`, `أرجع`/`ارجع`. Every spelling works the same: these macros read their parts by position (`stx[i]`), because a quotation pattern only matches the spelling written in it, and before this fix the second spelling of `إذا`, `ليكن ... ;`, `لكل ... ,`, `أرجع` and `احسب` failed with "elaboration function ... has not been implemented".
 - **Arrows read right to left:** a function or a case is written `دالة س <= س + 1` and `| 0 <= 1`. `<=` points from the arguments to the result. `=>` and `↤` still work. A pattern stops before `<=` (it is read at precedence 51), so a result may itself compare with `<=`. In Katib `<=` is shown as typed; without its own left-to-right isolate the browser would mirror it into `=>`.
-- **Reverse implication:** `ب ← أ` is `أ → ب` (left-associative, so `ج ← ب ← أ` is `أ → ب → ج`). Inside `do`, `x ← e` still assigns to a `let mut` variable, and `(← e)` and `rw [← h]` are unchanged. Note that `⟵` (the long arrow, `\from`) keeps its older meaning: `أ ⟵ ب` is `أ → ب`.
+- **Reverse implication:** `ب ← أ` is `أ → ب` (left-associative, so `ج ← ب ← أ` is `أ → ب → ج`). Inside `do`, `x ← e` still assigns to a `let mut` variable, and `(← e)` and `rw [← h]` are unchanged. The long arrow `⟵` (`\from`) follows the same rule: `ب ⟵ أ` is `أ → ب`, so a function from `عدد` to `نص` has type `نص ⟵ عدد`. (Before this change `أ ⟵ ب` meant `أ → ب`.)
 - **The same word in several contexts:** `ليكن`, `لكل`, `إذا` and `افعل` mean different things in a term, in a `do` block, and in a tactic block (see the tables below).
-- **Output arabizing:** `افحص` rewrites Lean's output. `→` becomes `⟵`, `«»` are removed, and `Prop` becomes `عبارة`.
+- **Output arabizing:** `افحص` rewrites Lean's output: `«»` are removed and `Prop` becomes `عبارة`. The arrow stays Lean's `→` (`عدد → نص`), because writing it as `⟵` would mean swapping its two sides.
 - **Existing RTL viewer:** [vscode-dad-rtl/extension.js](vscode-dad-rtl/extension.js) is a VS Code extension ("ضاد") that shows a `.brhn` file right-to-left in a side panel, with results and errors beside each line. Its `KEYWORDS`, `TYPES` and `CONSTS` sets can be reused for highlighting.
 
 ## 2. Keywords
@@ -82,7 +82,7 @@ Binders (`arBinder`) can be written as `س`, `(س ص : T)`, `{ن : T}` or `{ن}`
 | `لكل` *x ...* `(: T)? ،` *P* | `∀ x ..., P` |
 | `يوجد` *x ...* `(: T)? ،` *P* | `∃ x ..., P` |
 | `افعل` *do-seq* | `do ...` |
-| *A* `⟵` *B* | `A → B`. The glyph points left because the line reads right-to-left. It is right-associative, precedence 25. (`Prelude.lean`) |
+| *B* `⟵` *A* | `A → B`, the same as `←` (`\from`). Left-associative, precedence 25: `نص ⟵ منطقي ⟵ عدد` is `عدد → منطقي → نص`. (`Prelude.lean`) |
 | *B* `←` *A* | `A → B` (reverse implication, `\l`). Left-associative, precedence 25. `x ← e` inside `do` is still an assignment. (`Prelude.lean`) |
 
 ### Inside a do block (`افعل` / `نفذ`)

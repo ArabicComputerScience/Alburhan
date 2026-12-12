@@ -1,5 +1,5 @@
 import Burhan
--- Checks for the arrows: `<=` in functions and cases, and `ب ← أ` = `أ → ب`.
+-- Checks for the arrows: `<=` in functions and cases, and `ب ← أ` = `ب ⟵ أ` = `أ → ب`.
 -- Run: lake env lean Tests/Arrows.brhn   (no output means every check passed)
 
 -- `<=` in a function and a λ, and the older `=>` and `↤`
@@ -24,7 +24,7 @@ example : مضروب 5 = 120 := rfl
   | _ <= "كثير"
 example : وصف 0 = "صفر" ∧ وصف 1 = "واحد" ∧ وصف 9 = "كثير" := ⟨rfl, rfl, rfl⟩
 
-عرف صغير_جدا : عدد ⟵ منطقي := دالة
+عرف صغير_جدا : منطقي ⟵ عدد := دالة
   | ن <= decide (ن <= 3)
 example : صغير_جدا 2 = true ∧ صغير_جدا 7 = false := ⟨rfl, rfl⟩
 
@@ -38,6 +38,10 @@ example : أصغر 3 5 = 3 := rfl
 -- `ب ← أ` is `أ → ب`, and `ج ← ب ← أ` is `أ → ب → ج`
 example : (عدد ← نص) = (نص → عدد) := rfl
 example : (نص ← منطقي ← عدد) = (عدد → منطقي → نص) := rfl
+-- `⟵` follows the same rule: `ب ⟵ أ` is `أ → ب`
+example : (عدد ⟵ نص) = (نص → عدد) := rfl
+example : (نص ⟵ منطقي ⟵ عدد) = (عدد → منطقي → نص) := rfl
+example : (نص ⟵ عدد) = (نص ← عدد) := rfl
 مبرهنة رجوع : لكل أ ب : عبارة ، (أ ← ب) ← (ب → أ) البرهان
   ليكن أ ب ح
   بالضبط ح

@@ -45,7 +45,7 @@ import Burhan
 احسب factorial 10                   -- 3628800
 
 -- ========== افحص: عرض النوع (= #check) ==========
-افحص factorial                      -- factorial : عدد ⟵ عدد
+افحص factorial                      -- factorial : عدد → عدد
 افحص square                         -- square (x : عدد) : عدد
 افحص square 3                       -- square 3 : عدد
 افحص [1, 2, 3]                      -- [1, 2, 3] : قائمة عدد
@@ -68,7 +68,7 @@ import Burhan
 -- ========== أنواع جديدة ==========
 نوع Color | red | green | blue
 
-عرف colorName : Color ⟵ نص
+عرف colorName : نص ⟵ Color
   | .red <= "أحمر"
   | .green <= "أخضر"
   | .blue <= "أزرق"
@@ -77,7 +77,7 @@ import Burhan
 
 نوع Tree | leaf | node (left : Tree) (value : عدد) (right : Tree)
 
-عرف treeSum : Tree ⟵ عدد
+عرف treeSum : عدد ⟵ Tree
   | .leaf <= 0
   | .node l v r <= treeSum l + v + treeSum r
 
@@ -115,12 +115,12 @@ import Burhan
 مبرهنة simpleAdd : 2 + 2 = 4 البرهان
   بالانعكاس
 
-مبرهنة implication : لكل A B : عبارة ، (A ⟵ B) ⟵ A ⟵ B البرهان
+مبرهنة implication : لكل A B : عبارة ، B ⟵ A ⟵ (B ⟵ A) البرهان
   ليكن A B h a
   طبق h
   بالضبط a
 
-مبرهنة symmetry (a b : عدد) : a = b ⟵ b = a البرهان
+مبرهنة symmetry (a b : عدد) : b = a ⟵ a = b البرهان
   ليكن h
   عوض [h]
 

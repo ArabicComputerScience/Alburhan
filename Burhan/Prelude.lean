@@ -52,10 +52,12 @@ def «اقرأ_سطرا» : IO String := do
 
 /-! ## الأسهم من اليمين إلى اليسار -/
 
-/-- `عدد ⟵ نص` : دالة من `عدد` إلى `نص` (تُقرأ من اليمين، = `Nat → String`).
+/-- `نص ⟵ عدد` : دالة من `عدد` إلى `نص` (= `Nat → String`)، مثل `نص ← عدد`.
+القاعدة نفسها لكل سهم إلى اليسار: `ب ⟵ أ` هو `أ → ب`.
 تكتب `⟵` في المحرر بـ `\from` أو `\<--`. -/
-syntax:25 (name := arArrow) term:26 " ⟵ " term:25 : term
-macro_rules (kind := arArrow) | `($a ⟵ $b) => `($a → $b)
+syntax:25 (name := arArrow) term:25 " ⟵ " term:26 : term
+@[macro arArrow] def expandArArrow : Lean.Macro := fun stx =>
+  `($(⟨stx[2]⟩) → $(⟨stx[0]⟩))
 
 /-- `ب ← أ` : الاستلزام العكسي، `ب ← أ` هو `أ → ب` (اكتب `\l` لـ `←` و`\r` لـ `→`).
 It associates to the left, so `ج ← ب ← أ` is `أ → ب → ج`, the mirror of `→`.
