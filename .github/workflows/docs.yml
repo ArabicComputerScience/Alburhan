@@ -1,5 +1,5 @@
 # Builds the documentation (docs/, written in Verso) and publishes it to
-# GitHub Pages. Every ```lean example in it is AlBurhan code that Lean checks
+# GitHub Pages. Every ```brhn example in it is AlBurhan code that Lean checks
 # during the build, so a wrong example stops the site from being published.
 name: Docs
 

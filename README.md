@@ -1,20 +1,20 @@
 # AlBurhan / البرهان
 
-An Arabic programming language built on Lean 4 macros.
+An Arabic programming and proof language built on Lean 4. Everything that can be written in Lean can be written in it, in Arabic words.
 
-لغة برمجة عربية مبنية على ماكروهات Lean 4.
+لغة برمجة وبرهنة عربية مبنية على Lean 4: كل ما يُكتب في Lean يُكتب فيها بكلمات عربية.
 
 **التوثيق / Documentation:** [arabiccomputerscience.github.io/Burahan](https://arabiccomputerscience.github.io/Burahan/): دليل البرهان بالعربية، بالأمثلة، ومرجع الصيغة. مكتوب بـ [Verso](https://github.com/leanprover/verso)، ويتحقق Lean من كل مثال فيه عند بنائه.
 
-The documentation is written in Verso, in [docs/](docs/): the Arabic guide ([docs/AlBurhanDocs/Guide.lean](docs/AlBurhanDocs/Guide.lean)) and the syntax reference ([docs/AlBurhanDocs/Syntax.lean](docs/AlBurhanDocs/Syntax.lean)). Every example is checked by Lean when the site is built; to build it yourself, run `lake build` and then `lake exe alburhan-docs --output _out` in `docs/` (the site is in `docs/_out/html-multi`). GitHub Actions publishes it to GitHub Pages on every push to `main`.
+The documentation is written in Verso, in [docs/](docs/): the Arabic guide ([docs/AlBurhanDocs/Guide.lean](docs/AlBurhanDocs/Guide.lean)), one chapter per chapter of the Lean reference with the tables of all the words ([docs/AlBurhanDocs/Lean.lean](docs/AlBurhanDocs/Lean.lean)), and the syntax reference ([docs/AlBurhanDocs/Syntax.lean](docs/AlBurhanDocs/Syntax.lean)). Every example is checked by Lean when the site is built; to build it yourself, run `lake build` and then `lake exe alburhan-docs --output _out` in `docs/` (the site is in `docs/_out/html-multi`). GitHub Actions publishes it to GitHub Pages on every push to `main`.
 
 ## Contents / المحتويات
 
 | Folder | |
 |---|---|
 | [AlBurhan.lean](AlBurhan.lean), [AlBurhan/](AlBurhan/) | The library: Arabic names, keywords, types and functions / المكتبة |
-| [examples/](examples/) | Example programs and proofs / أمثلة |
-| [tests/](tests/) | Checks run with Lean / اختبارات |
+| [examples/](examples/) | Example programs and proofs; [examples/Lean/](examples/Lean/) has one file per chapter of the Lean reference / أمثلة، وفي examples/Lean ملف لكل فصل من مرجع Lean |
+| [tests/](tests/) | Checks run with Lean; [Coverage.lean](tests/Coverage.lean) and [RoundTrip.lean](tests/RoundTrip.lean) compare AlBurhan with Lean's own grammar, and [Examples.lean](tests/Examples.lean) checks that every word has an example / اختبارات، ومنها مقارنة البرهان بقواعد Lean |
 | [docs/](docs/) | The documentation in Verso: the Arabic guide and the syntax reference / التوثيق بـ Verso: الدليل ومرجع الصيغة |
 | [python/](python/) | The pip package: `pip install alburhan`, then `katib alburhan` / حزمة pip |
 | [assets/logo/](assets/logo/) | The logo / الشعار |

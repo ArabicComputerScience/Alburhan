@@ -168,7 +168,7 @@ class Chooser:
 <body>
 <header>كاتب <small dir="ltr">Katib · AlBurhan {escape(__version__)}</small></header>
 <main>
-  <h1>أين تريد أن تفتح كاتب؟</h1>
+  <h1>أين تريد أن تفتح الكاتب؟</h1>
   <p class="en" dir="ltr" lang="en">Where should Katib open?</p>
   <p class="folder">المجلد: <code dir="ltr">{escape(str(self.start))}</code></p>
   <div class="choices">

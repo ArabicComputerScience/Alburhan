@@ -1,5 +1,6 @@
 import VersoManual
 import AlBurhanDocs.Guide
+import AlBurhanDocs.Lean
 import AlBurhanDocs.Syntax
 
 open Verso.Genre Manual
@@ -14,10 +15,13 @@ shortTitle := "البرهان"
 كل مثال في هذا الموقع شيفرة برهان حقيقية: يتحقق منها Lean عند بناء الموقع، فلا يُنشر مثال فيه خطأ.
 
 * {ref "guide"}[دليل البرهان]: اللغة خطوة خطوة، بالأمثلة.
+* {ref "lean"}[كل قدرات Lean بالعربية]: الأصناف والتكتيكات والماكرو وكل ما في Lean، فصلًا فصلًا بالأمثلة، وجدول كل الكلمات.
 * {ref "syntax"}[Syntax reference]: كل كلمة عربية وما تقابله في Lean (بالإنجليزية).
 * الشيفرة: [github.com/ArabicComputerScience/Burahan](https://github.com/ArabicComputerScience/Burahan)
 * المحرر «كاتب»: [github.com/ArabicComputerScience/Katib](https://github.com/ArabicComputerScience/Katib)
 
 {include 1 AlBurhanDocs.Guide}
+
+{include 1 AlBurhanDocs.Lean}
 
 {include 1 AlBurhanDocs.Syntax}
