@@ -59,6 +59,10 @@ header #search-wrapper { margin-inline: 0.75rem 1rem; }
   .header-title { margin-left: 0; margin-right: calc(var(--verso-burger-width) + 1.5rem); }
 }
 
+/* Verso writes "← previous" and "next →" for pages read left to right. On an
+   Arabic page the next page is to the left, so the arrows are mirrored. */
+html[lang="ar"] .prev-next-buttons .arrow { transform: scaleX(-1); }
+
 /* The full logo at the top of the first page. */
 main img[src$="alburhan-logo.svg"] { display: block; width: min(24rem, 100%); height: auto; margin: 0 auto 1rem; }
 
