@@ -3,7 +3,7 @@
 // A page written in Arabic is right to left, and so is its code. Arithmetic
 // reads left to right, as in mathematics: `10 - 4`, `(ن + 1) * مضروب ن`, with
 // each call (`مضروب ن`) right to left inside. A number and a Latin word
-// (`Nat`) keep their order. `:=`, `=:` and the arrow `<=` keep their shape; `<` and `>`
+// (`Nat`) keep their order. `:=`, `=:`, `=>` and `<=` keep their shape; `<` and `>`
 // are mirrored, as in Arabic mathematics. A line of English Lean
 // (`theorem t (n : Nat) …`) stays left to right. This is the rule of Katib's
 // src/editor/bidi.ts.
@@ -68,10 +68,11 @@
     "def theorem lemma example by fun if then else match with do let mut for in while " +
     "return import open namespace section end where structure inductive instance class " +
     "deriving have show from at intro apply exact rw simp omega decide rfl induction cases").split(" "));
-  var FUN_START = new Set(["دالة", "λ", "fun", "|"]);
   /** A calculation with numbers in a comment: `-3`, `10 - 4`. */
   var CALCULATION = /(^|[^\p{L}\p{N}_)\]])(-?[0-9]+(?:\.[0-9]+)?(?: *[-+*\/%^] *-?[0-9]+(?:\.[0-9]+)?)*)/gu;
   var OPEN = "([{⟨⦃", CLOSE = ")]}⟩⦄";
+  /** Signs with `<` or `>` that keep their shape: mirrored, `<=` would look like `=>`. */
+  var ARROWS = new Set(["=>", "<="]);
   var ARITHMETIC = new Set(["+", "-", "*", "/", "%", "^", "÷"]);
   /** Signs that belong to an operand: `.أحمر`, `$س`, `@ف`, `· + 1`. */
   var INSIDE = new Set([".", "$", "@", "!", "?", "#", "·"]);
@@ -159,14 +160,9 @@
       return;
     }
     var add = function (from, to, mark) { out.push([from, to, mark]); };
-    // The function arrows `<=`, and the closing bracket of each opening one.
-    var arrows = new Set(), closes = new Map(), open = [];
-    var expectArrow = false;
+    // The closing bracket of each opening one.
+    var closes = new Map(), open = [];
     toks.forEach(function (t, k) {
-      var arrow = t.text === "=>" || t.text === "<=" && expectArrow;
-      if (arrow) arrows.add(k);
-      if (FUN_START.has(t.text)) expectArrow = true;
-      else if (arrow || t.text === "↤") expectArrow = false;
       if (OPEN.includes(t.text)) open.push(k);
       else if (CLOSE.includes(t.text) && open.length) closes.set(open.pop(), k);
     });
@@ -184,8 +180,8 @@
       var t = toks[k];
       if (t.kind === "string" && ARABIC.test(t.text)) add(t.from, t.to, FSI);
       else if (t.kind === "number" || strongLtr(t)) add(t.from, t.to, LRI);
-      // A sign keeps its shape, except a comparison, which is mirrored like `<`.
-      else if (isSign(t) && t.to - t.from > 1 && (arrows.has(k) || !/[<>]/.test(t.text))) add(t.from, t.to, LRI);
+      // A sign keeps its shape, except a comparison such as `>=`, which is mirrored like `>`.
+      else if (isSign(t) && t.to - t.from > 1 && (ARROWS.has(t.text) || !/[<>]/.test(t.text))) add(t.from, t.to, LRI);
     };
     /** Tokens lo to hi in a right-to-left context, split into operands
      *  ([from, to]: one token, or a bracket with its contents). */

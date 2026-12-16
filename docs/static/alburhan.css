@@ -145,3 +145,19 @@ header { color: var(--verso-text-color); }
   html[data-theme="dark"] #logo img { content: url("logo/favicon-dark.svg"); }
   html[data-theme="dark"] main img[src$="alburhan-logo.svg"] { content: url("logo/alburhan-logo-dark.svg"); }
 }
+
+/* How to type the symbol under the mouse (symbol-hints.js). */
+#symbol-hint {
+  position: fixed; z-index: 10000; pointer-events: none; width: max-content; max-width: calc(100vw - 8px);
+  padding: 0.25rem 0.6rem; border: 1px solid var(--alburhan-wordmark-color, #0C8F6C); border-radius: 0.4rem;
+  background: var(--verso-background-color, white); color: var(--verso-text-color, black);
+  font: 0.9rem/1.6 var(--verso-text-font-family); box-shadow: 0 2px 8px #0003;
+}
+#symbol-hint[hidden] { display: none; }
+#symbol-hint code { font-family: var(--verso-code-font-family); font-weight: bold; unicode-bidi: isolate; }
+@media print { #symbol-hint { display: none; } }
+
+/* No wavy line under code whose only message is a result (`قيم`, `افحص`): it
+   looks like a mistake. The result still opens under the mouse, and warnings
+   and errors keep their line. */
+html .hl.lean .has-info.information { --verso--region-indicator-color: transparent; }
