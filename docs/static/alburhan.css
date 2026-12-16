@@ -30,3 +30,37 @@ code.block[dir="ltr"], pre > code[dir="ltr"] { text-align: left; }
 .hl.lean .comment { color: var(--ab-com); font-style: italic; }
 .hl.lean .punctuation.operator { color: var(--ab-op); }
 .hl.lean .punctuation.bracket, .hl.lean .punctuation.separator { color: var(--ab-br); }
+
+/* The logo in the header (Verso's header: logo, title, then the search box).
+   Each keeps its own space, so the logo never lies under the search box: the
+   logo and the search box do not shrink, and a long title is cut instead. */
+.header-logo-wrapper { flex-shrink: 0; display: flex; align-items: center; }
+#logo img { height: calc(var(--verso-header-height) - 0.5rem); width: auto; }
+.header-title-wrapper { min-width: 0; overflow: hidden; }
+.header-title h1 { overflow: hidden; text-overflow: ellipsis; }
+header #search-wrapper { flex-shrink: 0; margin-inline: 1rem 0.75rem; position: relative; z-index: 1; }
+
+/* The table of contents on the right, as in an Arabic book. The header is
+   mirrored to match: the logo on the right above the table of contents, the
+   title next to it, the search box on the left. */
+header { flex-direction: row-reverse; }
+.header-logo-wrapper { padding-left: 0; padding-right: .5rem; justify-content: flex-end; }
+header #search-wrapper { margin-inline: 0.75rem 1rem; }
+.with-toc #toc { left: auto; right: 0; }
+.with-toc > main { margin-left: 0; margin-right: var(--verso-toc-effective-width); }
+.toc-resize-handle { left: auto; right: var(--verso-toc-effective-width); }
+.toc-resize-handle::after { left: auto; right: 0; }
+@media screen and (max-width: 700px) {
+  .with-toc > main { margin-right: 0; }
+  .header-logo-wrapper { display: none; }
+  .with-toc #toc { right: auto; left: 100%; }
+  .with-toc #toc:has(#toggle-toc:checked) { transform: translateX(calc(-1 * var(--verso-toc-width))); }
+  #toggle-toc-click { left: auto; right: 0; }
+  .header-title { margin-left: 0; margin-right: calc(var(--verso-burger-width) + 1.5rem); }
+}
+
+/* The full logo at the top of the first page. */
+main img[src$="alburhan-logo.svg"] { display: block; width: min(24rem, 100%); height: auto; margin: 0 auto 1rem; }
+
+/* On a medium screen a narrower search box leaves room for the title. */
+@media screen and (700px < width <= 1000px) { :root { --search-bar-width: 14rem; } }

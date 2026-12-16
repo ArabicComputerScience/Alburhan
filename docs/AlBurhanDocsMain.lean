@@ -18,4 +18,13 @@ def main (args : List String) : IO UInt32 := do
     sourceLink := some "https://github.com/ArabicComputerScience/Burahan"
     issueLink := some "https://github.com/ArabicComputerScience/Burahan/issues"
     emitTeX := false
+    -- The logo's mark (⊢ب) left of the title, as the Lean logo in
+    -- Functional Programming in Lean, and as the site's icon.
+    -- The full logo is shown at the top of the first page (AlBurhanDocs.lean).
+    extraFiles := [("../assets/logo/favicon", "logo"),
+      ("../assets/logo/svg/alburhan-logo.svg", "logo/alburhan-logo.svg")]
+    logo := some "logo/favicon.svg"
+    extraHead := #[
+      .element "link" #[("rel", "icon"), ("href", "logo/favicon.svg"), ("type", "image/svg+xml")] .empty,
+      .element "link" #[("rel", "apple-touch-icon"), ("href", "logo/apple-touch-icon-180.png")] .empty]
   })

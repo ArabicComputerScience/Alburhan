@@ -195,9 +195,9 @@
     document.documentElement.setAttribute("lang", rtl ? "ar" : "en");
     var main = document.querySelector("main");
     if (main) main.setAttribute("dir", rtl ? "rtl" : "ltr");
-    // Verso's own heading for the list of sections, in Arabic on an Arabic page.
-    if (rtl) document.querySelectorAll("main h2, main h3").forEach(function (h) {
-      if (h.textContent.trim() === "Contents") h.textContent = "المحتويات";
+    // Verso's own heading for the list of sections, in Arabic: فهرست.
+    document.querySelectorAll("main h2, main h3").forEach(function (h) {
+      if (h.textContent.trim() === "Contents") h.textContent = "فهرست";
     });
   }
 
@@ -214,8 +214,56 @@
     });
   }
 
+  /** The table of contents, in Arabic: its labels, and Verso's links under it. */
+  function translateToc() {
+    var words = { "Source Code": "الشيفرة المصدرية", "Report Issues": "الإبلاغ عن مشكلة" };
+    document.querySelectorAll("#meta-links a").forEach(function (a) {
+      var t = a.textContent.trim();
+      if (words[t]) a.textContent = words[t];
+    });
+    // The heading above the sections ("Table of Contents"), a link or plain text.
+    document.querySelectorAll("#toc .title, #toc .title *").forEach(function (el) {
+      if (!el.children.length && el.textContent.trim() === "Table of Contents") el.textContent = "فهرست";
+    });
+    var nav = document.getElementById("toc");
+    if (nav) nav.setAttribute("aria-label", "فهرست");
+    var handle = document.querySelector(".toc-resize-handle");
+    if (handle) handle.setAttribute("aria-label", "تغيير عرض الفهرست");
+  }
+
+  /** The table of contents is on the right (alburhan.css), so its width grows
+   *  when its left edge is dragged to the left. Verso's toc-resize.js counts
+   *  the other way; these listeners run first and do the moving. */
+  function resizeFromLeft() {
+    var handle = document.querySelector(".toc-resize-handle");
+    var toc = document.getElementById("toc");
+    if (!handle || !toc) return;
+    var startX = 0, startWidth = 0;
+    var setWidth = function (w, keep) {
+      w = Math.round(Math.max(160, Math.min(800, w)));
+      document.documentElement.style.setProperty("--verso-toc-user-width", w + "px");
+      if (keep) try { localStorage.setItem("verso-toc-width", String(w)); } catch (_) {}
+    };
+    handle.addEventListener("pointerdown", function (e) {
+      startX = e.clientX; startWidth = toc.getBoundingClientRect().width;
+    }, true);
+    document.addEventListener("pointermove", function (e) {
+      if (e.target !== handle || !handle.classList.contains("dragging")) return;
+      e.stopPropagation();
+      setWidth(startWidth - (e.clientX - startX), false);
+    }, true);
+    document.addEventListener("keydown", function (e) {
+      if (e.target !== handle || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+      e.stopPropagation(); e.preventDefault();
+      var step = e.shiftKey ? 64 : 16;
+      setWidth(toc.getBoundingClientRect().width + (e.key === "ArrowLeft" ? step : -step), true);
+    }, true);
+  }
+
   function run() {
     setDirection();
+    translateToc();
+    resizeFromLeft();
     document.querySelectorAll("code.hl.lean").forEach(tidyTokens);
     // An Arabic title in the table of contents, which is laid out left to right.
     document.querySelectorAll("#toc a").forEach(function (link) {
