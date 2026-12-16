@@ -1,10 +1,12 @@
 // AlBurhan code laid out as in the Katib editor, for the Verso site.
 //
-// A page written in Arabic is right to left. In its code the statement reads
-// right to left, but each operation (`س + ص`, `العدد > 3`) reads left to
-// right as in English, Latin stretches (`(n : Nat) : n + 0 = n`) stay left
-// to right, a sign such as `:=` or `<=` keeps its shape, and a comment stays
-// at the end of its line. This is the rule of Katib's src/editor/bidi.ts.
+// A page written in Arabic is right to left, and so is all of its code:
+// `س + ص` starts with `س` on the right. Only what is itself written from left
+// to right keeps its order: the digits of a number (`123`, `-3`) and a Latin
+// word (`Nat`). `:=`, `=:` and the arrow `<=` keep their shape; `<` and `>`
+// are mirrored, as in Arabic mathematics. A line of English Lean
+// (`theorem t (n : Nat) …`) stays left to right. This is the rule of Katib's
+// src/editor/bidi.ts.
 //
 // The browser's own bidi algorithm does the layout: this script only adds
 // Unicode isolates (LRI, RLI, FSI ... PDI) around those stretches. They work
@@ -17,17 +19,16 @@
   var ARABIC = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
   var LETTER = /\p{L}/u;
 
-  // AlBurhan's words (AlBurhan/Syntax.lean) and Lean's, which end an operation.
+  // AlBurhan's words (AlBurhan/Syntax.lean) and Lean's, which are coloured as keywords.
   var KEYWORDS = new Set(("قيم افحص عرف دالة ليكن إذا اذا فإن فان وإلا والا حسب مع نوع بنية حيث " +
     "مبرهنة البرهان افعل نفذ اطبع متغير لكل في بينما كرر مرات أرجع ارجع يوجد خذ " +
     "بالانعكاس بالضبط طبق عوض بسط بالحساب قرر بالاستقراء ليس و أو او " +
     "def theorem lemma example by fun if then else match with do let mut for in while " +
     "return import open namespace section end where structure inductive instance class " +
     "deriving have show from at intro apply exact rw simp omega decide rfl induction cases").split(" "));
-  var SEP = new Set([":", ":=", "=:", "=>", "↤", "↦", "→", "←", "⟵", "⟶", "|", ";", "."]);
   var FUN_START = new Set(["دالة", "λ", "fun", "|"]);
-  var UNARY = new Set(["-", "¬", "!"]);
-  var OPEN = "([{⟨⦃", CLOSE = ")]}⟩⦄";
+  var NEGATIVE = /(^|[^\p{L}\p{N}_)\]])(-[0-9]+(?:\.[0-9]+)?)/gu;
+  var OPEN = "([{⟨⦃";
 
   // A small tokenizer with the token kinds of Katib's grammar.
   var TOKEN = new RegExp([
@@ -57,92 +58,17 @@
     return out;
   }
   var isSign = function (t) { return t.kind === "op" || t.kind === "math" || t.kind === "punct"; };
-  var isOp = function (t) { return (t.kind === "op" || t.kind === "math") && !SEP.has(t.text); };
-  var arabicSide = function (t) { return t.kind === "keyword" && ARABIC.test(t.text) || ARABIC.test(t.text); };
   var strongLtr = function (t) {
     if (ARABIC.test(t.text)) return false;
     if (t.kind === "string") return true;
     return LETTER.test(t.text);
   };
 
-  /** [lo, hi] of the Latin stretch in a run (indices), widened to its brackets. */
-  function ltrCore(run) {
-    var lo = run.findIndex(strongLtr);
-    if (lo < 0) return null;
-    var hi = run.length - 1;
-    while (!strongLtr(run[hi])) hi--;
-    for (var changed = true; changed;) {
-      changed = false;
-      for (var k = lo; k <= hi; k++) {
-        var d = 0, j;
-        if (OPEN.includes(run[k].text)) {
-          for (j = k; j < run.length; j++) {
-            if (OPEN.includes(run[j].text)) d++;
-            else if (CLOSE.includes(run[j].text) && --d === 0) break;
-          }
-          if (j < run.length && j > hi) { hi = j; changed = true; }
-        } else if (CLOSE.includes(run[k].text)) {
-          for (j = k; j >= 0; j--) {
-            if (CLOSE.includes(run[j].text)) d++;
-            else if (OPEN.includes(run[j].text) && --d === 0) break;
-          }
-          if (j >= 0 && j < lo) { lo = j; changed = true; }
-        }
-      }
-    }
-    return [lo, hi];
-  }
-
-  /** Operations in one line's tokens (null marks a comment): index ranges. */
-  function operations(toks) {
-    var out = [], seg = [];
-    function piece(ix) {
-      var a = 0, b = ix.length - 1;
-      while (a <= b && isOp(toks[ix[a]]) && !UNARY.has(toks[ix[a]].text)) a++;
-      while (b >= a && isOp(toks[ix[b]])) b--;
-      if (b > a && ix.slice(a, b + 1).some(function (k) { return isOp(toks[k]); })) out.push([ix[a], ix[b]]);
-    }
-    function end() {
-      var stack = [], bad = new Set();
-      seg.forEach(function (k, n) {
-        var t = toks[k].text;
-        if (OPEN.includes(t)) stack.push(n);
-        else if (CLOSE.includes(t)) { if (stack.length) stack.pop(); else bad.add(n); }
-      });
-      stack.forEach(function (n) { bad.add(n); });
-      var cur = [];
-      seg.forEach(function (k, n) { if (bad.has(n)) { piece(cur); cur = []; } else cur.push(k); });
-      piece(cur);
-      seg = [];
-    }
-    var expectArrow = false;
-    toks.forEach(function (t, k) {
-      if (!t) { end(); return; }
-      var arrow = t.text === "<=" && expectArrow;
-      if (FUN_START.has(t.text)) expectArrow = true;
-      else if (arrow || t.text === "=>" || t.text === "↤") expectArrow = false;
-      if (arrow || t.kind === "keyword" || t.kind === "punct" || (isSign(t) && SEP.has(t.text))) end();
-      else seg.push(k);
-    });
-    end();
-    return out;
-  }
-
   /** The isolates for a piece of code: [from, to, opening mark]. */
   function isolates(text, keywordAt) {
-    var out = [];
-    var all = tokenize(text, keywordAt);
-    var lineStart = 0;
-    var lines = text.split("\n");
-    var i = 0;
-    for (var ln = 0; ln < lines.length; ln++) {
-      var lineEnd = lineStart + lines[ln].length;
-      var toks = [], ltr = [], run = [];
-      var flush = function () {
-        var core = run.length ? ltrCore(run) : null;
-        if (core) ltr.push([run[core[0]].from, run[core[1]].to]);
-        run = [];
-      };
+    var out = [], all = tokenize(text, keywordAt), lineStart = 0, i = 0;
+    text.split("\n").forEach(function (line) {
+      var lineEnd = lineStart + line.length, toks = [];
       while (i < all.length && all[i].from < lineEnd) {
         var t = all[i];
         if (t.to > lineEnd) { // a token over several lines (a block comment): this line's part
@@ -150,36 +76,58 @@
           all[i] = { from: lineEnd + 1, to: all[i].to, text: text.slice(lineEnd + 1, all[i].to), kind: all[i].kind };
         } else i++;
         if (t.from < lineStart) continue;
-        if (t.kind === "comment") {
-          flush(); toks.push(null);
-          out.push([t.from, t.to, ARABIC.test(t.text) ? FSI : LRI]);
-        } else if (t.kind === "string" && ARABIC.test(t.text)) {
-          flush(); toks.push(t); out.push([t.from, t.to, FSI]);
-        } else if (arabicSide(t)) {
-          flush(); toks.push(t);
-        } else {
-          toks.push(t); run.push(t);
+        if (t.kind !== "comment") { toks.push(t); continue; }
+        // A comment follows its own letters, or the line when it has none (`-- 6`).
+        // After Arabic code `-- true` starts on the right too, and only its text is English.
+        var after = /^--\s*/.exec(t.text);
+        if (after && !ARABIC.test(t.text) && LETTER.test(t.text) &&
+            toks.some(function (u) { return ARABIC.test(u.text); })) {
+          out.push([t.from, t.to, RLI], [t.from + after[0].length, t.to, LRI]);
+          continue;
+        }
+        out.push([t.from, t.to, ARABIC.test(t.text) ? FSI : LETTER.test(t.text) ? LRI : RLI]);
+        if (ARABIC.test(t.text) || !LETTER.test(t.text)) {
+          NEGATIVE.lastIndex = 0;
+          for (var m; (m = NEGATIVE.exec(t.text));)
+            out.push([t.from + m.index + m[1].length, t.from + m.index + m[0].length, LRI]);
         }
       }
-      flush();
-      operations(toks).forEach(function (r) { ltr.push([toks[r[0]].from, toks[r[1]].to]); });
-      ltr.sort(function (x, y) { return x[0] - y[0] || y[1] - x[1]; });
-      var merged = [];
-      ltr.forEach(function (r) {
-        var last = merged[merged.length - 1];
-        if (last && r[0] < last[1]) last[1] = Math.max(last[1], r[1]);
-        else merged.push([r[0], r[1]]);
-      });
-      var inside = function (t) { return merged.some(function (m) { return t.from >= m[0] && t.to <= m[1]; }); };
-      merged.forEach(function (m) { out.push([m[0], m[1], LRI]); });
-      toks.forEach(function (t) {
-        if (!t) return;
-        if (t.kind !== "string" && ARABIC.test(t.text) && inside(t)) out.push([t.from, t.to, RLI]);
-        else if (t.to - t.from > 1 && isSign(t) && !inside(t)) out.push([t.from, t.to, LRI]);
-      });
+      codeLine(toks, out);
       lineStart = lineEnd + 1;
-    }
+    });
     return out;
+  }
+
+  /** The isolates of one line of code (its tokens, without comments). */
+  function codeLine(toks, out) {
+    if (!toks.length) return;
+    var first = toks[0];
+    var arabic = toks.some(function (t) { return ARABIC.test(t.text); });
+    var english = first.text !== "|" && toks.some(strongLtr) &&
+      (!arabic || first.kind === "keyword" && strongLtr(first));
+    if (english) {
+      out.push([first.from, toks[toks.length - 1].to, LRI]);
+      toks.forEach(function (t) {
+        if (ARABIC.test(t.text)) out.push([t.from, t.to, t.kind === "string" ? FSI : RLI]);
+      });
+      return;
+    }
+    var expectArrow = false;
+    toks.forEach(function (t, k) {
+      var arrow = t.text === "=>" || t.text === "<=" && expectArrow;
+      if (FUN_START.has(t.text)) expectArrow = true;
+      else if (arrow || t.text === "↤") expectArrow = false;
+      if (t.kind === "number") {
+        // `-3` is one number: a minus right before it, with nothing to subtract from.
+        var minus = toks[k - 1], before = toks[k - 2];
+        var negative = minus && minus.text === "-" && minus.to === t.from &&
+          (!before || before.kind === "keyword" || isSign(before) || OPEN.includes(before.text));
+        out.push([negative ? minus.from : t.from, t.to, LRI]);
+      } else if (t.kind === "string" && ARABIC.test(t.text)) out.push([t.from, t.to, FSI]);
+      else if (strongLtr(t)) out.push([t.from, t.to, LRI]);
+      // A sign keeps its shape, except a comparison, which is mirrored like `<`.
+      else if (isSign(t) && t.to - t.from > 1 && (arrow || !/[<>]/.test(t.text))) out.push([t.from, t.to, LRI]);
+    });
   }
 
   /** Where Lean's own highlighting has a keyword: every word of AlBurhan's
@@ -199,10 +147,12 @@
   function apply(el) {
     var text = el.textContent;
     if (!ARABIC.test(text)) {
-      // Code with no Arabic in it is left to right as a whole (`3 - 5`).
-      if (el.closest("[dir=rtl]")) el.setAttribute("dir", "ltr");
-      return;
+      // Code with no Arabic in it is left to right as a whole, except a
+      // calculation with numbers (`3 - 5`), which follows the Arabic page.
+      if (!el.closest("[dir=rtl]")) return;
+      if (LETTER.test(text) || !/[0-9]/.test(text)) { el.setAttribute("dir", "ltr"); return; }
     }
+    el.setAttribute("dir", "rtl");
     var marks = [];
     isolates(text, keywordStarts(el)).forEach(function (r) {
       marks.push({ at: r[0], mark: r[2], len: r[1] - r[0], open: true });
@@ -267,11 +217,15 @@
   function run() {
     setDirection();
     document.querySelectorAll("code.hl.lean").forEach(tidyTokens);
+    // An Arabic title in the table of contents, which is laid out left to right.
+    document.querySelectorAll("#toc a").forEach(function (link) {
+      if (ARABIC.test(link.textContent)) link.setAttribute("dir", "rtl");
+    });
     document.querySelectorAll("code").forEach(function (el) {
       if (el.closest(".alburhan-bidi")) return;
       apply(el);
       if (el.parentElement && el.parentElement.tagName === "PRE" || el.classList.contains("block")) {
-        el.setAttribute("dir", ARABIC.test(el.textContent) ? "rtl" : "ltr");
+        if (!el.hasAttribute("dir")) el.setAttribute("dir", "ltr");
       }
     });
   }
