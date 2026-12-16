@@ -3,6 +3,21 @@
 @font-face { font-family: "AlBurhan Naskh"; font-weight: 400; src: url("-verso-data/NotoNaskhArabic-Regular.ttf") format("truetype"); }
 @font-face { font-family: "AlBurhan Naskh"; font-weight: 700; src: url("-verso-data/NotoNaskhArabic-Bold.ttf") format("truetype"); }
 
+/* The wordmark: the language's name, ⊢البرهان or ⊢Al-Burhan, written {alburhan}[] and
+   {alburhan +latin}[] in the pages (AlBurhanDocs/Wordmark.lean). Its font and
+   colour are set only here. The font is the Kufi of the logo, which has no ⊢
+   and no Latin letters: those are in the second file, cut from Noto Sans Mono. */
+@font-face { font-family: "AlBurhan Wordmark"; font-weight: 700; src: url("-verso-data/NotoKufiArabic-Bold.ttf") format("truetype"); unicode-range: U+0600-06FF, U+0750-077F, U+FB50-FDFF, U+FE70-FEFF; }
+@font-face { font-family: "AlBurhan Wordmark"; font-weight: 700; src: url("-verso-data/NotoSansMono-Bold-Wordmark.ttf") format("truetype"); unicode-range: U+0020-007E, U+22A2-22A3; }
+:root {
+  --alburhan-wordmark-font: "AlBurhan Wordmark", "Noto Kufi Arabic", sans-serif;
+  --alburhan-wordmark-color: #0C8F6C;
+}
+.alburhan-wordmark {
+  font-family: var(--alburhan-wordmark-font); font-weight: 700; font-style: normal;
+  color: var(--alburhan-wordmark-color); white-space: nowrap; line-height: 1;
+}
+
 /* Verso's font variables, with an Arabic font before the generic family, so
    Arabic letters always join (in the text, the headings and the code). */
 :root {

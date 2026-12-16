@@ -1,4 +1,4 @@
-AlBurhan / البرهان: final logo, option 3 "Code & Turnstile" (⊢ before ب)
+AlBurhan / لغة البرهان: final logo, option 3 "Code & Turnstile" (⊢ before ب)
 Exported 2026-12-12
 
 svg/   (vector masters, edit or scale these)

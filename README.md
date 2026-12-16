@@ -1,4 +1,4 @@
-# AlBurhan / البرهان
+# AlBurhan / لغة البرهان
 
 An Arabic programming and proof language built on Lean 4. Everything that can be written in Lean can be written in it, in Arabic words.
 

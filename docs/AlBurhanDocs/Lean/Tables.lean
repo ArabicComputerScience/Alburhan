@@ -1,4 +1,5 @@
 import VersoManual
+import AlBurhanDocs.Wordmark
 import AlBurhan
 
 /-!
@@ -26,7 +27,7 @@ def wordTables (table : String) : Block Manual :=
   .concat <| (groups table).flatMap fun (title, es) =>
     let cell (i : Inline Manual) : ListItem (Block Manual) := ⟨#[.para #[i]]⟩
     let cells := es.flatMap fun (a, w) => #[cell (.code a), cell (.code w)]
-    let head := #[cell (.text "البرهان"), cell (.text "Lean")]
+    let head := #[cell wordmark, cell (.text "Lean")]
     #[.para #[.bold #[.text title]],
       .other (Block.table 2 true none none) #[.ul (head ++ cells)]]
 

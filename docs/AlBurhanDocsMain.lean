@@ -10,7 +10,8 @@ def main (args : List String) : IO UInt32 := do
   let js ← IO.FS.readFile "static/alburhan-rtl.js"
   let font (file : String) : IO DataFile := do
     return { filename := file, contents := ← IO.FS.readBinFile s!"static/fonts/{file}" }
-  let fonts := [← font "NotoNaskhArabic-Regular.ttf", ← font "NotoNaskhArabic-Bold.ttf"]
+  let fonts := [← font "NotoNaskhArabic-Regular.ttf", ← font "NotoNaskhArabic-Bold.ttf",
+    ← font "NotoKufiArabic-Bold.ttf", ← font "NotoSansMono-Bold-Wordmark.ttf"]
   manualMain (%doc AlBurhanDocs) (options := args) (config := {
     extraCss := (∅ : Std.HashSet CSS).insert ⟨css⟩
     extraJs := (∅ : Std.HashSet JS).insert ⟨js⟩

@@ -1,4 +1,4 @@
-# AlBurhan (البرهان)
+# AlBurhan (لغة البرهان)
 
 AlBurhan is an Arabic programming language and proof language built on
 Lean 4. This package holds the AlBurhan library, built for one Lean version,

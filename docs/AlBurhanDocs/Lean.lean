@@ -1,4 +1,5 @@
 import VersoManual
+import AlBurhanDocs.Wordmark
 import AlBurhan
 import AlBurhanDocs.Code
 import AlBurhanDocs.Lean.Words
@@ -35,16 +36,16 @@ file := "lean"
 shortTitle := "قدرات Lean"
 %%%
 
-كل ما يُكتب في Lean يُكتب في «البرهان» بكلمات عربية: الأصناف والمثيلات، والفضاءات، والأنواع المعتمدة، وكل التكتيكات، والماكرو والبرمجة الفوقية. لكل فصل من [مرجع Lean](https://lean-lang.org/doc/reference/latest/) فصل هنا، ولكل فصل ملف أمثلة في [examples/Lean](https://github.com/ArabicComputerScience/Alburhan/tree/main/examples/Lean) يتحقق منه Lean.
+كل ما يُكتب في Lean يُكتب في {alburhan}[] بكلمات عربية: الأصناف والمثيلات، والفضاءات، والأنواع المعتمدة، وكل التكتيكات، والماكرو والبرمجة الفوقية. لكل فصل من [مرجع Lean](https://lean-lang.org/doc/reference/latest/) فصل هنا، ولكل فصل ملف أمثلة في [examples/Lean](https://github.com/ArabicComputerScience/Alburhan/tree/main/examples/Lean) يتحقق منه Lean.
 
 # كيف يعمل هذا؟
 %%%
 tag := "lean-how"
 %%%
 
-لا توجد نسخة عربية من قواعد Lean. يضع البرهان مكان كل كلمة عربية كلمة Lean التي تقابلها، ثم يقرأ *محلل Lean نفسه* النص، ثم تعود الأسماء والمواضع إلى ما كتبته أنت. لذلك:
+لا توجد نسخة عربية من قواعد Lean. يضع {alburhan}[] مكان كل كلمة عربية كلمة Lean التي تقابلها، ثم يقرأ *محلل Lean نفسه* النص، ثم تعود الأسماء والمواضع إلى ما كتبته أنت. لذلك:
 
-* كل صيغة يعرفها Lean يعرفها البرهان، ومعها الصيغ التي تعرّفها أنت في ملفك.
+* كل صيغة يعرفها Lean يعرفها {alburhan}[]، ومعها الصيغ التي تعرّفها أنت في ملفك.
 * الأخطاء والأهداف تظهر عند كلماتك العربية، في أماكنها.
 * يمكنك خلط الكلمات العربية واللاتينية في السطر الواحد.
 
@@ -71,7 +72,7 @@ tag := "lean-equivalent"
 ثلاثة اختبارات تعمل عند كل تغيير في اللغة:
 
 * [tests/Coverage.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/Coverage.lean) يسرد كل كلمة في قواعد Lean، ويفشل إن بقيت واحدة بلا مقابل عربي. المستثنى منها مكتوب فيه مع سببه: كلمات لا تُستعمل إلا لبناء مكتبة Lean نفسها، وبدايات لغات صغيرة داخل Lean مثل `json%` و`date(` تُكتب كما هي.
-* [tests/RoundTrip.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/RoundTrip.lean) يأخذ أوامر من مكتبة Lean، ويضع الكلمات العربية مكان كلماتها، ثم يتأكد أن البرهان يقرأ منها الشجرة نفسها التي يقرؤها Lean.
+* [tests/RoundTrip.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/RoundTrip.lean) يأخذ أوامر من مكتبة Lean، ويضع الكلمات العربية مكان كلماتها، ثم يتأكد أن {alburhan}[] يقرأ منها الشجرة نفسها التي يقرؤها Lean.
 * [tests/Examples.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/Examples.lean) يتأكد أن لكل كلمة في الجداول مثالًا في `examples/Lean`، وإلا فسبب مكتوب.
 
 # كلمات معناها من مكانها
@@ -92,7 +93,7 @@ tag := "lean-context"
 tag := "lean-english"
 %%%
 
-* سطر `import` في أول الملف: يقرؤه Lean قبل أن يحمّل البرهان. كاتب يضيف `import AlBurhan` وحده.
+* سطر `import` في أول الملف: يقرؤه Lean قبل أن يحمّل {alburhan}[]. كاتب يضيف `import AlBurhan` وحده.
 * أسماء المكتبة التي ليس لها مقابل بعد، مثل `Nat.add_comm`. يمكنك أن تعطيها اسمًا عربيًا: `اختصار جمع_إبدالي := @Nat.add_comm`.
 * أسماء الحالات في الأنواع المعرّفة في Lean، مثل `zero` و`succ` و`inl` بعد `استقراء … مع`.
 * شرح الأخطاء الذي يكتبه Lean.

@@ -1,4 +1,5 @@
 import VersoManual
+import AlBurhanDocs.Wordmark
 import AlBurhan
 import AlBurhanDocs.Code
 
@@ -15,7 +16,7 @@ tag := "lean-type-system"
 file := "lean-type-system"
 %%%
 
-الأنواع في البرهان هي أنواع Lean: أكوان، ودوال معتمدة، وأنواع استقرائية مفهرسة ومتبادلة، وبنى، وأنواع قسمة. الصيغة القصيرة `نوع لون | أحمر | أخضر` تشتق `Repr` و`BEq` وحدها، أما الصيغة الكاملة مع `حيث` فتكتب فيها `اشتق` ما تريد.
+الأنواع في {alburhan}[] هي أنواع Lean: أكوان، ودوال معتمدة، وأنواع استقرائية مفهرسة ومتبادلة، وبنى، وأنواع قسمة. الصيغة القصيرة `نوع لون | أحمر | أخضر` تشتق `Repr` و`BEq` وحدها، أما الصيغة الكاملة مع `حيث` فتكتب فيها `اشتق` ما تريد.
 
 _In the Lean reference: The Type System. The whole file: [examples/Lean/03-TypeSystem.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/03-TypeSystem.brhn)._
 
