@@ -35,7 +35,7 @@ html[lang="ar"] main { line-height: 1.9; }
 code.block[dir="rtl"], pre > code[dir="rtl"] { text-align: right; }
 code.block[dir="ltr"], pre > code[dir="ltr"] { text-align: left; }
 
-/* Katib's code colours (Verso's pages are always light). */
+/* Katib's code colours; the night ones are at the end. */
 .hl.lean { --ab-kw: #7a1fa2; --ab-const: #0b5e8a; --ab-num: #0a7d55; --ab-str: #b3261e;
   --ab-com: #5b6873; --ab-op: #5d4ab1; --ab-br: #55606b; }
 .hl.lean .token.keyword, .hl.lean .token.built-in { color: var(--ab-kw); font-weight: bold; }
@@ -83,3 +83,65 @@ main img[src$="alburhan-logo.svg"] { display: block; width: min(24rem, 100%); he
 
 /* On a medium screen a narrower search box leaves room for the title. */
 @media screen and (700px < width <= 1000px) { :root { --search-bar-width: 14rem; } }
+
+/* The button for night mode, at the left end of the header (alburhan-rtl.js). */
+#theme-toggle {
+  order: 9; flex: none; display: flex; align-items: center; justify-content: center;
+  width: 2.25rem; height: 2.25rem; margin-inline: 0.5rem 0; padding: 0;
+  border: 1px solid transparent; border-radius: 0.4rem; background: none; color: inherit; cursor: pointer;
+}
+#theme-toggle:hover { background: var(--verso-code-hover-bg-color); }
+#theme-toggle:focus-visible { outline: 2px solid var(--alburhan-wordmark-color); }
+#theme-toggle svg { width: 1.25rem; height: 1.25rem; }
+#theme-toggle .sun, html[data-theme="dark"] #theme-toggle .moon { display: none; }
+html[data-theme="dark"] #theme-toggle .sun { display: block; }
+header { color: var(--verso-text-color); }
+
+/* Night mode: the colours of the dark logo, and of Katib at night for code.
+   alburhan-rtl.js sets data-theme; paper is always light. */
+@media screen {
+  html[data-theme="dark"] {
+    color-scheme: dark;
+    --verso-background-color: #0D1117;
+    --verso-surface-color: #161c24;
+    --verso-border-color: #303a45;
+    --verso-text-color: #E6EDF3;
+    --verso-code-color: #E6EDF3;
+    --verso-structure-color: #E6EDF3;
+    --verso-muted-color: #9DA7B3;
+    --verso-link-color: #7cc4ef;
+    --verso-selected-color: #1f3f52;
+    --verso-toc-background-color: #121820;
+    --verso-toc-border-color: #303a45;
+    --verso-burger-toc-visible-shadow-color: #0D1117;
+    --verso-burger-toc-hidden-color: #E6EDF3;
+    --verso-burger-toc-hidden-shadow-color: #0D1117;
+    --verso-code-hover-bg-color: #26313c;
+    --verso-tooltip-color: #E6EDF3;
+    --verso-tooltip-bg-color: #1d2630;
+    --verso-tooltip-border-color: #57606A;
+    --verso-tooltip-separator-color: #3a4652;
+    --verso-code-info-hover-bg-color: #1f3a6b;
+    --verso-code-warning-hover-bg-color: #5c4410;
+    --verso-code-error-hover-bg-color: #6b2320;
+    --verso-info-indicator-color: #7aa2ff;
+    --verso-error-indicator-color: #ff6b61;
+    --verso-message-error-color: #ff8a80;
+    --verso-tactic-state-color: #E6EDF3;
+    --verso-tactic-state-bg-color: #161c24;
+    --verso-tactic-state-border-color: #57606A;
+    --verso-tactic-toggle-color: #57606A;
+    --verso-tactic-toggle-checked-color: #9DA7B3;
+    --alburhan-wordmark-color: #3DDC97;
+    background: var(--verso-background-color);
+  }
+  html[data-theme="dark"] body { background: var(--verso-background-color); color: var(--verso-text-color); }
+  html[data-theme="dark"] header { background: var(--verso-toc-background-color); box-shadow: 0 0 6px #000; }
+  html[data-theme="dark"] :is(.header-title, .prev-next-buttons > *, #toc a, #toc a:hover) { color: var(--verso-text-color); }
+  html[data-theme="dark"] main a:not(.prev-next-buttons > *):not(.permalink-widget > *) { color: var(--verso-link-color); }
+  html[data-theme="dark"] #toc .split-toc label.toggle-split-toc::before { background-color: var(--verso-text-color); }
+  html[data-theme="dark"] .hl.lean { --ab-kw: #d29bf0; --ab-const: #7cc4ef; --ab-num: #6fd6a4; --ab-str: #ff9b8f;
+    --ab-com: #93a3ad; --ab-op: #b3a6ff; --ab-br: #a9b5bd; }
+  html[data-theme="dark"] #logo img { content: url("logo/favicon-dark.svg"); }
+  html[data-theme="dark"] main img[src$="alburhan-logo.svg"] { content: url("logo/alburhan-logo-dark.svg"); }
+}

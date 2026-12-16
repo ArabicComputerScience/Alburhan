@@ -14,6 +14,7 @@ png/   (full logo, 900:734 ratio)
 favicon/   (mark only: ⊢ + ب)
   favicon.ico                16, 32, 48, 64, 128, 256 px
   favicon.svg                vector icon for modern browsers
+  favicon-dark.svg           the same in the dark colours (the docs in night mode)
   favicon-32.png, favicon-512.png   transparent
   apple-touch-icon-180.png   on white
 

@@ -23,7 +23,8 @@ def main (args : List String) : IO UInt32 := do
     -- Functional Programming in Lean, and as the site's icon.
     -- The full logo is shown at the top of the first page (AlBurhanDocs.lean).
     extraFiles := [("../assets/logo/favicon", "logo"),
-      ("../assets/logo/svg/alburhan-logo.svg", "logo/alburhan-logo.svg")]
+      ("../assets/logo/svg/alburhan-logo.svg", "logo/alburhan-logo.svg"),
+      ("../assets/logo/svg/alburhan-logo-dark.svg", "logo/alburhan-logo-dark.svg")]
     logo := some "logo/favicon.svg"
     extraHead := #[
       .element "link" #[("rel", "icon"), ("href", "logo/favicon.svg"), ("type", "image/svg+xml")] .empty,

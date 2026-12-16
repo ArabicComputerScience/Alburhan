@@ -12,6 +12,48 @@
 // Unicode isolates (LRI, RLI, FSI ... PDI) around those stretches. They work
 // across Verso's token <span>s, and are taken out again when code is copied,
 // so copied code is exactly the source.
+// Night mode comes first: the page's colours are set before anything is drawn.
+(function () {
+  "use strict";
+  var KEY = "alburhan-theme", root = document.documentElement;
+  var system = window.matchMedia("(prefers-color-scheme: dark)");
+  /** The reader's choice, "dark" or "light"; null until the button is used. */
+  function chosen() {
+    try { var t = localStorage.getItem(KEY); return t === "dark" || t === "light" ? t : null; }
+    catch (_) { return null; }
+  }
+  function apply(theme) {
+    root.dataset.theme = theme || chosen() || (system.matches ? "dark" : "light");
+    var button = document.getElementById("theme-toggle");
+    if (!button) return;
+    button.title = root.dataset.theme === "dark" ? "الوضع النهاري" : "الوضع الليلي";
+    button.setAttribute("aria-label", button.title);
+  }
+  apply();
+  system.addEventListener("change", function () { apply(); });
+  window.addEventListener("storage", function (e) { if (e.key === KEY) apply(); }); // another tab
+
+  function addButton() {
+    var header = document.querySelector("header");
+    if (!header) return;
+    var button = document.createElement("button");
+    button.id = "theme-toggle";
+    button.type = "button";
+    var svg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="';
+    button.innerHTML = svg + 'moon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>' +
+      svg + 'sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    button.addEventListener("click", function () {
+      var theme = root.dataset.theme === "dark" ? "light" : "dark";
+      try { localStorage.setItem(KEY, theme); } catch (_) {}
+      apply(theme);
+    });
+    header.append(button);
+    apply();
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", addButton);
+  else addButton();
+})();
+
 (function () {
   "use strict";
   var LRI = "⁦", RLI = "⁧", FSI = "⁨", PDI = "⁩";
