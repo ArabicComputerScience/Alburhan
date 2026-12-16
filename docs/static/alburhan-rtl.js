@@ -1,9 +1,9 @@
 // AlBurhan code laid out as in the Katib editor, for the Verso site.
 //
-// A page written in Arabic is right to left, and so is all of its code:
-// `س + ص` starts with `س` on the right. Only what is itself written from left
-// to right keeps its order: the digits of a number (`123`, `-3`) and a Latin
-// word (`Nat`). `:=`, `=:` and the arrow `<=` keep their shape; `<` and `>`
+// A page written in Arabic is right to left, and so is its code. Arithmetic
+// reads left to right, as in mathematics: `10 - 4`, `(ن + 1) * مضروب ن`, with
+// each call (`مضروب ن`) right to left inside. A number and a Latin word
+// (`Nat`) keep their order. `:=`, `=:` and the arrow `<=` keep their shape; `<` and `>`
 // are mirrored, as in Arabic mathematics. A line of English Lean
 // (`theorem t (n : Nat) …`) stays left to right. This is the rule of Katib's
 // src/editor/bidi.ts.
@@ -27,8 +27,12 @@
     "return import open namespace section end where structure inductive instance class " +
     "deriving have show from at intro apply exact rw simp omega decide rfl induction cases").split(" "));
   var FUN_START = new Set(["دالة", "λ", "fun", "|"]);
-  var NEGATIVE = /(^|[^\p{L}\p{N}_)\]])(-[0-9]+(?:\.[0-9]+)?)/gu;
-  var OPEN = "([{⟨⦃";
+  /** A calculation with numbers in a comment: `-3`, `10 - 4`. */
+  var CALCULATION = /(^|[^\p{L}\p{N}_)\]])(-?[0-9]+(?:\.[0-9]+)?(?: *[-+*\/%^] *-?[0-9]+(?:\.[0-9]+)?)*)/gu;
+  var OPEN = "([{⟨⦃", CLOSE = ")]}⟩⦄";
+  var ARITHMETIC = new Set(["+", "-", "*", "/", "%", "^", "÷"]);
+  /** Signs that belong to an operand: `.أحمر`, `$س`, `@ف`, `· + 1`. */
+  var INSIDE = new Set([".", "$", "@", "!", "?", "#", "·"]);
 
   // A small tokenizer with the token kinds of Katib's grammar.
   var TOKEN = new RegExp([
@@ -87,8 +91,8 @@
         }
         out.push([t.from, t.to, ARABIC.test(t.text) ? FSI : LETTER.test(t.text) ? LRI : RLI]);
         if (ARABIC.test(t.text) || !LETTER.test(t.text)) {
-          NEGATIVE.lastIndex = 0;
-          for (var m; (m = NEGATIVE.exec(t.text));)
+          CALCULATION.lastIndex = 0;
+          for (var m; (m = CALCULATION.exec(t.text));)
             out.push([t.from + m.index + m[1].length, t.from + m.index + m[0].length, LRI]);
         }
       }
@@ -112,22 +116,71 @@
       });
       return;
     }
+    var add = function (from, to, mark) { out.push([from, to, mark]); };
+    // The function arrows `<=`, and the closing bracket of each opening one.
+    var arrows = new Set(), closes = new Map(), open = [];
     var expectArrow = false;
     toks.forEach(function (t, k) {
       var arrow = t.text === "=>" || t.text === "<=" && expectArrow;
+      if (arrow) arrows.add(k);
       if (FUN_START.has(t.text)) expectArrow = true;
       else if (arrow || t.text === "↤") expectArrow = false;
-      if (t.kind === "number") {
-        // `-3` is one number: a minus right before it, with nothing to subtract from.
-        var minus = toks[k - 1], before = toks[k - 2];
-        var negative = minus && minus.text === "-" && minus.to === t.from &&
-          (!before || before.kind === "keyword" || isSign(before) || OPEN.includes(before.text));
-        out.push([negative ? minus.from : t.from, t.to, LRI]);
-      } else if (t.kind === "string" && ARABIC.test(t.text)) out.push([t.from, t.to, FSI]);
-      else if (strongLtr(t)) out.push([t.from, t.to, LRI]);
-      // A sign keeps its shape, except a comparison, which is mirrored like `<`.
-      else if (isSign(t) && t.to - t.from > 1 && (arrow || !/[<>]/.test(t.text))) out.push([t.from, t.to, LRI]);
+      if (OPEN.includes(t.text)) open.push(k);
+      else if (CLOSE.includes(t.text) && open.length) closes.set(open.pop(), k);
     });
+
+    var arithmetic = function (k) {
+      var t = toks[k], before = toks[k - 1], after = toks[k + 1];
+      if (!ARITHMETIC.has(t.text)) return false;
+      var gapBefore = !before || before.to < t.from, gapAfter = !after || after.from > t.to;
+      // Repetition in a macro (`$س,*`, `حد* `) and an option (`+سياقيا`) are not arithmetic.
+      return !(!gapBefore && (gapAfter || isSign(after) || CLOSE.includes(after.text))) &&
+        !(t.text === "+" && gapBefore && !gapAfter);
+    };
+    /** One token in a right-to-left context. */
+    var word = function (k) {
+      var t = toks[k];
+      if (t.kind === "string" && ARABIC.test(t.text)) add(t.from, t.to, FSI);
+      else if (t.kind === "number" || strongLtr(t)) add(t.from, t.to, LRI);
+      // A sign keeps its shape, except a comparison, which is mirrored like `<`.
+      else if (isSign(t) && t.to - t.from > 1 && (arrows.has(k) || !/[<>]/.test(t.text))) add(t.from, t.to, LRI);
+    };
+    /** Tokens lo to hi in a right-to-left context, split into operands
+     *  ([from, to]: one token, or a bracket with its contents). */
+    var walk = function (lo, hi) {
+      var run = [];
+      var end = function () { expression(run); run = []; };
+      for (var k = lo; k <= hi; k++) {
+        var t = toks[k], close = closes.get(k);
+        if (close !== undefined && close <= hi) { run.push([k, close]); k = close; }
+        else if (t.kind === "keyword" || OPEN.includes(t.text) || CLOSE.includes(t.text) ||
+          isSign(t) && !INSIDE.has(t.text) && !arithmetic(k)) { end(); word(k); }
+        else run.push([k, k]);
+      }
+      end();
+    };
+    var plain = function (items) {
+      for (var i = 0; i < items.length; i++)
+        if (items[i][0] === items[i][1]) word(items[i][0]); else walk(items[i][0] + 1, items[i][1] - 1);
+    };
+    var expression = function (items) {
+      var op = function (i) { return items[i][0] === items[i][1] && arithmetic(items[i][0]); };
+      var a = 0, b = items.length - 1;
+      while (a <= b && op(a) && toks[items[a][0]].text !== "-") a++;
+      while (b >= a && op(b)) b--;
+      if (!items.slice(a, b + 1).some(function (_, i) { return op(a + i); })) { plain(items); return; }
+      add(toks[items[a][0]].from, toks[items[b][1]].to, LRI);
+      for (var i = a; i <= b; i++) {
+        if (op(i)) continue;
+        var first = i;
+        while (i < b && !op(i + 1)) i++;
+        var operand = items.slice(first, i + 1), x = operand[0][0], y = items[i][1];
+        if (x === y) { // one word or number
+          if (ARABIC.test(toks[x].text)) add(toks[x].from, toks[x].to, toks[x].kind === "string" ? FSI : RLI);
+        } else { add(toks[x].from, toks[y].to, RLI); plain(operand); }
+      }
+    };
+    walk(0, toks.length - 1);
   }
 
   /** Where Lean's own highlighting has a keyword: every word of AlBurhan's
