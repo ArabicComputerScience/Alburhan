@@ -1,4 +1,4 @@
-// البرهان: عرض ملفات Lean من اليمين إلى اليسار.
+// البرهان: عرض ملفات .brhn و .lean من اليمين إلى اليسار.
 // محرر VS Code يرتب كل سطر من اليسار إلى اليمين، ولا يمكن تغيير ذلك؛
 // لذا نفتح لوحة جانبية تعرض الملف نفسه باتجاه RTL، تتحدث مع كل تعديل،
 // وتعرض نتائج `قيم` والأخطاء بجانب كل سطر. النقر على سطر ينقل المؤشر إليه.
@@ -10,6 +10,9 @@ const KEYWORDS = new Set(('عرف قيم نفذ نوع بنية حيث مبره�
   'import open λ').split(/\s+/));
 const TYPES = new Set('عدد عدد_صحيح عشري نص حرف منطقي قائمة اختياري وحدة إجراء عبارة'.split(' '));
 const CONSTS = new Set(['صحيح', 'خطأ']);
+
+// ملف .brhn مقبول حتى لو لم يتعرف عليه VS Code بلغة lean4.
+const isSource = d => d.languageId === 'lean4' || /\.(brhn|lean)$/i.test(d.fileName);
 
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -125,7 +128,7 @@ function activate(context) {
       if (doc && e.uris.some(u => u.toString() === doc.uri.toString())) refresh();
     }),
     vscode.window.onDidChangeActiveTextEditor(ed => {
-      if (panel && ed && ed.document.languageId === 'lean4' && ed.document !== doc) {
+      if (panel && ed && isSource(ed.document) && ed.document !== doc) {
         doc = ed.document; panel.title = 'البرهان ← ' + doc.fileName.split(/[\\/]/).pop(); refresh();
       }
     }),

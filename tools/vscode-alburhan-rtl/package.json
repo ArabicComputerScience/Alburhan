@@ -1,13 +1,16 @@
 {
   "name": "alburhan-rtl",
   "displayName": "البرهان: عرض من اليمين إلى اليسار",
-  "description": "يعرض ملفات Lean المكتوبة بالعربية من اليمين إلى اليسار مع النتائج",
+  "description": "يعرض ملفات البرهان (.brhn) و Lean (.lean) المكتوبة بالعربية من اليمين إلى اليسار مع النتائج",
   "publisher": "local",
   "version": "0.0.1",
   "engines": { "vscode": "^1.70.0" },
   "main": "./extension.js",
-  "activationEvents": ["onLanguage:lean4"],
+  "activationEvents": ["onLanguage:lean4", "onCommand:alburhan.rtlPreview"],
   "contributes": {
+    "languages": [
+      { "id": "lean4", "extensions": [".brhn"] }
+    ],
     "commands": [
       {
         "command": "alburhan.rtlPreview",
@@ -17,11 +20,11 @@
     ],
     "menus": {
       "editor/title": [
-        { "command": "alburhan.rtlPreview", "when": "resourceLangId == lean4", "group": "navigation" }
+        { "command": "alburhan.rtlPreview", "when": "resourceLangId == lean4 || resourceExtname == .brhn", "group": "navigation" }
       ]
     },
     "keybindings": [
-      { "command": "alburhan.rtlPreview", "key": "ctrl+alt+r", "when": "editorLangId == lean4" }
+      { "command": "alburhan.rtlPreview", "key": "ctrl+alt+r", "when": "editorLangId == lean4 || resourceExtname == .brhn" }
     ]
   }
 }
