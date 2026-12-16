@@ -17,7 +17,7 @@ file := "lean-type-classes"
 
 الصنف يصف عمليات يوفرها نوع، والمثيل يوفرها لنوع بعينه، ويبحث Lean عن المثيل المناسب وحده. أسماء الأصناف المعروفة لها مقابل عربي: `صنف_الجمع` هو `Add`، و`تمثيل` هو `Repr`.
 
-_In the Lean reference: Type Classes. The whole file: [examples/Lean/04-TypeClasses.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/04-TypeClasses.brhn)._
+_In the Lean reference: Type Classes. The whole file: [examples/Lean/04-TypeClasses.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/04-TypeClasses.brhn)._
 
 ```brhn -show
 namespace LeanChapter04

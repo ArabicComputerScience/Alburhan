@@ -17,7 +17,7 @@ file := "lean-definitions"
 
 كل صور التعريف في Lean: الدوال بمعاملاتها الصريحة والضمنية، والدوال العودية بأنواعها، وصفات التعريف مثل `خاص` و`جزئي` و`غير_حسابي`.
 
-_In the Lean reference: Definitions. The whole file: [examples/Lean/02-Definitions.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/02-Definitions.brhn)._
+_In the Lean reference: Definitions. The whole file: [examples/Lean/02-Definitions.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/02-Definitions.brhn)._
 
 ```brhn -show
 namespace LeanChapter02

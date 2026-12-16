@@ -18,7 +18,7 @@ file := "lean-terms-in-depth"
 
 صيغ أقل استعمالًا: التوقف عند الخطأ، والتتبع، والنقاط الثابتة، وأوامر الفضاءات، ومطابقة تعابير Lean.
 
-_In the Lean reference: Terms, Definitions. The whole file: [examples/Lean/19-TermsInDepth.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/19-TermsInDepth.brhn)._
+_In the Lean reference: Terms, Definitions. The whole file: [examples/Lean/19-TermsInDepth.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/19-TermsInDepth.brhn)._
 
 ```brhn -show
 namespace LeanChapter19

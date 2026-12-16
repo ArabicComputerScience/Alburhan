@@ -17,7 +17,7 @@ file := "lean-tactics"
 
 بعد `بواسطة` (أو `البرهان`) تكتب خطوات تغير الهدف حتى ينتهي. يظهر الهدف الحالي في كاتب حيث يقف المؤشر. أسماء التكتيكات ليست محجوزة: يمكنك أن تسمي متغيرًا `يمين` أو `حالة`.
 
-_In the Lean reference: Tactic Proofs. The whole file: [examples/Lean/07-Tactics.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/07-Tactics.brhn)._
+_In the Lean reference: Tactic Proofs. The whole file: [examples/Lean/07-Tactics.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/07-Tactics.brhn)._
 
 ```brhn -show
 namespace LeanChapter07

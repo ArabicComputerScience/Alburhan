@@ -18,7 +18,7 @@ file := "lean-extending"
 
 لمن يكتب لغة أو تكتيكًا أو أداة: فئات الصياغة، وقواعد التفصيل، وإجراءات التبسيط، والخيارات والسمات الجديدة. ملفه يحتاج سطر `import Lean`.
 
-_In the Lean reference: Notations and Macros, Elaborators. The whole file: [examples/Lean/20-Extending.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/20-Extending.brhn)._
+_In the Lean reference: Notations and Macros, Elaborators. The whole file: [examples/Lean/20-Extending.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/20-Extending.brhn)._
 
 ```brhn -show
 namespace LeanChapter20

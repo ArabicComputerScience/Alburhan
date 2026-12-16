@@ -18,7 +18,7 @@ file := "lean-attributes-in-depth"
 
 مثال لكل سمة وكل خيار له اسم عربي.
 
-_In the Lean reference: Attributes, Options. The whole file: [examples/Lean/22-AttributesInDepth.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/22-AttributesInDepth.brhn)._
+_In the Lean reference: Attributes, Options. The whole file: [examples/Lean/22-AttributesInDepth.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/22-AttributesInDepth.brhn)._
 
 ```brhn -show
 namespace LeanChapter22

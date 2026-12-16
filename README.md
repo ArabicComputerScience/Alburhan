@@ -4,7 +4,7 @@ An Arabic programming and proof language built on Lean 4. Everything that can be
 
 لغة برمجة وبرهنة عربية مبنية على Lean 4: كل ما يُكتب في Lean يُكتب فيها بكلمات عربية.
 
-**التوثيق / Documentation:** [arabiccomputerscience.github.io/Burahan](https://arabiccomputerscience.github.io/Burahan/): دليل البرهان بالعربية، بالأمثلة، ومرجع الصيغة. مكتوب بـ [Verso](https://github.com/leanprover/verso)، ويتحقق Lean من كل مثال فيه عند بنائه.
+**التوثيق / Documentation:** [arabiccomputerscience.github.io/Alburhan](https://arabiccomputerscience.github.io/Alburhan/): دليل البرهان بالعربية، بالأمثلة، ومرجع الصيغة. مكتوب بـ [Verso](https://github.com/leanprover/verso)، ويتحقق Lean من كل مثال فيه عند بنائه.
 
 The documentation is written in Verso, in [docs/](docs/): the Arabic guide ([docs/AlBurhanDocs/Guide.lean](docs/AlBurhanDocs/Guide.lean)), one chapter per chapter of the Lean reference with the tables of all the words ([docs/AlBurhanDocs/Lean.lean](docs/AlBurhanDocs/Lean.lean)), and the syntax reference ([docs/AlBurhanDocs/Syntax.lean](docs/AlBurhanDocs/Syntax.lean)). Every example is checked by Lean when the site is built; to build it yourself, run `lake build` and then `lake exe alburhan-docs --output _out` in `docs/` (the site is in `docs/_out/html-multi`). GitHub Actions publishes it to GitHub Pages on every push to `main`.
 

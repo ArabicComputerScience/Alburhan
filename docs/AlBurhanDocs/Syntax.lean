@@ -18,15 +18,15 @@ file := "built"
 %%%
 
 * *Standard Lean, not a modified Lean.* AlBurhan is an ordinary Lake library. The Lean compiler is unchanged. Lean's own notation is read by the engine described below. The short forms in this reference are each a `macro`, `syntax` plus `macro_rules`, `notation`, an `elab`, or a custom `@[term_parser]`, and each one expands to normal Lean 4 code.
-* *Lean version:* `leanprover/lean4:v4.36.0` (see [lean-toolchain](https://github.com/ArabicComputerScience/Burahan/blob/main/lean-toolchain)). Verified on 2026-12-15: `lake build` succeeds, and every file in `examples/` and `examples/Lean/` compiles with no errors, as do `tests/Arrows.brhn`, `tests/Coverage.lean`, `tests/Examples.lean` and `tests/RoundTrip.lean`.
+* *Lean version:* `leanprover/lean4:v4.36.0` (see [lean-toolchain](https://github.com/ArabicComputerScience/Alburhan/blob/main/lean-toolchain)). Verified on 2026-12-15: `lake build` succeeds, and every file in `examples/` and `examples/Lean/` compiles with no errors, as do `tests/Arrows.brhn`, `tests/Coverage.lean`, `tests/Examples.lean` and `tests/RoundTrip.lean`.
 * *No Mathlib.* The package has no dependencies (`lake-manifest.json` has `"packages": []`). It imports only `Lean` (in `AlBurhan/Parser.lean`). Proofs use core tactics only (`rfl`, `simp_all`, `omega`, `decide`, ...).
 * *Source files* are `.brhn`. They are Lean files: they start with `import AlBurhan` and are checked by the Lean server. `.vscode/settings.json` maps `*.brhn` to the `lean4` language. To check one from the command line, run `lake env lean examples/Examples.brhn`. In Katib a `.brhn` file may leave out `import AlBurhan`: Katib adds it for Lean and hides it (VS Code and `lake env lean` still need the line).
 
 ## The engine: all of Lean in Arabic words
 
-There is no Arabic copy of Lean's grammar. [AlBurhan/Engine.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Engine.lean) is one command parser, `leanCommand`, which works in three steps:
+There is no Arabic copy of Lean's grammar. [AlBurhan/Engine.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Engine.lean) is one command parser, `leanCommand`, which works in three steps:
 
-1. It splits the command into words and replaces each Arabic word of the tables in [AlBurhan/Words.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Words.lean) by its Lean word, and each Arabic name by a placeholder. Columns are kept, because Lean's layout rules depend on them.
+1. It splits the command into words and replaces each Arabic word of the tables in [AlBurhan/Words.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Words.lean) by its Lean word, and each Arabic name by a placeholder. Columns are kept, because Lean's layout rules depend on them.
 2. Lean's own command parser reads the result, with every notation and macro that is in scope at that point, including the ones the file itself declares.
 3. Names, literals and positions are mapped back to the Arabic text. The syntax tree is an ordinary Lean tree, so elaboration, errors, hovers and goals are Lean's own.
 
@@ -36,15 +36,15 @@ A few words depend on their place: `ليكن` (`let` or `intro`), `لكل` (`for
 
 Three tests hold this to Lean:
 
-* [tests/Coverage.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/tests/Coverage.lean) fails if any word of Lean's grammar has no Arabic word and is not on its list of exceptions: words used only to build Lean's own library, and openings of embedded literals such as `json%` or `date(`.
-* [tests/RoundTrip.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/tests/RoundTrip.lean) rewrites commands of the Lean library with Arabic keywords and fails if AlBurhan does not read the same syntax tree as Lean. `ROUND_TRIP` names the files to read and `ROUND_TRIP_STEP=1` checks every command, not a sample.
-* [tests/Examples.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/tests/Examples.lean) fails if a word of the tables is used in no example, unless it is listed there with the reason.
+* [tests/Coverage.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/Coverage.lean) fails if any word of Lean's grammar has no Arabic word and is not on its list of exceptions: words used only to build Lean's own library, and openings of embedded literals such as `json%` or `date(`.
+* [tests/RoundTrip.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/RoundTrip.lean) rewrites commands of the Lean library with Arabic keywords and fails if AlBurhan does not read the same syntax tree as Lean. `ROUND_TRIP` names the files to read and `ROUND_TRIP_STEP=1` checks every command, not a sample.
+* [tests/Examples.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/Examples.lean) fails if a word of the tables is used in no example, unless it is listed there with the reason.
 
 What stays in English: `import` lines (Lean reads them before AlBurhan is loaded), library names without an Arabic name, constructor names of Lean's own types in `استقراء … مع`, and the text of Lean's messages.
 
 ## Arabic identifiers (the one non-obvious part)
 
-Lean's own tokenizer does not accept Arabic letters in names, so plain Lean would need `«العدد»`. [AlBurhan/Parser.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Parser.lean) works around this without changing Lean:
+Lean's own tokenizer does not accept Arabic letters in names, so plain Lean would need `«العدد»`. [AlBurhan/Parser.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Parser.lean) works around this without changing Lean:
 
 1. Every Arabic letter (U+0621–U+064A, U+0671–U+06D3) and every Arabic digit (U+0660–U+0669, U+06F0–U+06F9) is registered as a token, so the tokenizer does not fail on them.
 2. `arIdentFn` then reads the whole word and produces a normal Lean `ident` node.
@@ -74,7 +74,7 @@ The parser for Eastern Arabic digits (`arNumFn`, which turns `١٢٣` into `123`
 * *Reverse implication:* `ب ← أ` is `أ → ب` (left-associative, so `ج ← ب ← أ` is `أ → ب → ج`). Inside `do`, `x ← e` still assigns to a `let mut` variable, and `(← e)` and `rw [← h]` are unchanged. The long arrow `⟵` (`\from`) follows the same rule: `ب ⟵ أ` is `أ → ب`, so a function from `عدد` to `نص` has type `نص ⟵ عدد`. (Before this change `أ ⟵ ب` meant `أ → ب`.)
 * *The same word in several contexts:* `ليكن`, `لكل`, `إذا` and `افعل` mean different things in a term, in a `do` block, and in a tactic block (see the tables below).
 * *Output arabizing:* `افحص` rewrites Lean's output: `«»` are removed and `Prop` becomes `عبارة`. The arrow stays Lean's `→` (`عدد → نص`), because writing it as `⟵` would mean swapping its two sides.
-* *Existing RTL viewer:* [tools/vscode-alburhan-rtl/extension.js](https://github.com/ArabicComputerScience/Burahan/blob/main/tools/vscode-alburhan-rtl/extension.js) is a VS Code extension ("البرهان") that shows a `.brhn` file right-to-left in a side panel, with results and errors beside each line. Its `KEYWORDS`, `TYPES` and `CONSTS` sets can be reused for highlighting.
+* *Existing RTL viewer:* [tools/vscode-alburhan-rtl/extension.js](https://github.com/ArabicComputerScience/Alburhan/blob/main/tools/vscode-alburhan-rtl/extension.js) is a VS Code extension ("البرهان") that shows a `.brhn` file right-to-left in a side panel, with results and errors beside each line. Its `KEYWORDS`, `TYPES` and `CONSTS` sets can be reused for highlighting.
 
 # Short forms
 %%%
@@ -82,7 +82,7 @@ tag := "keywords"
 file := "keywords"
 %%%
 
-These are the forms AlBurhan adds to Lean's own. All of them are in [AlBurhan/Syntax.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Syntax.lean), except the `⟵` and `←` arrows, which are in [AlBurhan/Prelude.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Prelude.lean).
+These are the forms AlBurhan adds to Lean's own. All of them are in [AlBurhan/Syntax.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Syntax.lean), except the `⟵` and `←` arrows, which are in [AlBurhan/Prelude.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Prelude.lean).
 
 ## Commands (top level)
 
@@ -383,64 +383,64 @@ file := "files"
   * File
   * Role
 *
-  * [lean-toolchain](https://github.com/ArabicComputerScience/Burahan/blob/main/lean-toolchain)
+  * [lean-toolchain](https://github.com/ArabicComputerScience/Alburhan/blob/main/lean-toolchain)
   * Pins Lean `v4.36.0`
 *
-  * [lakefile.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/lakefile.lean)
+  * [lakefile.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/lakefile.lean)
   * Package `alburhan` with one library, `AlBurhan` (default target)
 *
-  * [lake-manifest.json](https://github.com/ArabicComputerScience/Burahan/blob/main/lake-manifest.json)
+  * [lake-manifest.json](https://github.com/ArabicComputerScience/Alburhan/blob/main/lake-manifest.json)
   * No dependencies
 *
-  * [AlBurhan.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan.lean)
+  * [AlBurhan.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan.lean)
   * Library root: imports the files below
 *
-  * [AlBurhan/Words.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Words.lean)
+  * [AlBurhan/Words.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Words.lean)
   * The word tables: the Arabic word of every Lean word
 *
-  * [AlBurhan/Engine.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Engine.lean)
+  * [AlBurhan/Engine.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Engine.lean)
   * Reads all of Lean's notation in Arabic words
 *
-  * [AlBurhan/Names.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Names.lean)
+  * [AlBurhan/Names.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Names.lean)
   * Arabic names of library definitions
 *
-  * [AlBurhan/Parser.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Parser.lean)
+  * [AlBurhan/Parser.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Parser.lean)
   * Arabic identifier and digit parsers, `arSym`, `.name` dot-identifiers, formatters
 *
-  * [AlBurhan/Syntax.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Syntax.lean)
+  * [AlBurhan/Syntax.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Syntax.lean)
   * The short forms: commands, terms, do-elements, tactics
 *
-  * [AlBurhan/Prelude.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Prelude.lean)
+  * [AlBurhan/Prelude.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Prelude.lean)
   * Arabic type names, library functions, the `⟵` and `←` arrows
 *
-  * [examples/Examples.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Examples.brhn)
+  * [examples/Examples.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Examples.brhn)
   * Full tour with Arabic names (compiles)
 *
-  * [examples/Examples2.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Examples2.brhn)
+  * [examples/Examples2.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Examples2.brhn)
   * The same tour with Latin names (compiles)
 *
-  * [examples/Lean/](https://github.com/ArabicComputerScience/Burahan/tree/main/examples/Lean)
+  * [examples/Lean/](https://github.com/ArabicComputerScience/Alburhan/tree/main/examples/Lean)
   * One file per chapter of the Lean reference, for every capability of Lean
 *
-  * [tests/Coverage.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/tests/Coverage.lean), [tests/RoundTrip.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/tests/RoundTrip.lean)
+  * [tests/Coverage.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/Coverage.lean), [tests/RoundTrip.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/RoundTrip.lean)
   * The two tests that compare AlBurhan with Lean
 *
-  * [tests/Examples.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/tests/Examples.lean)
+  * [tests/Examples.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/Examples.lean)
   * Checks that every word of the tables has an example
 *
-  * [tests/Arrows.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/tests/Arrows.brhn)
+  * [tests/Arrows.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/Arrows.brhn)
   * Checks of the arrows (`<=`, `←`, `⟵`); no output from `lake env lean` means they pass
 *
-  * [docs/AlBurhanDocs/Syntax.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/docs/AlBurhanDocs/Syntax.lean)
+  * [docs/AlBurhanDocs/Syntax.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/docs/AlBurhanDocs/Syntax.lean)
   * This reference
 *
-  * [.vscode/settings.json](https://github.com/ArabicComputerScience/Burahan/blob/main/.vscode/settings.json)
+  * [.vscode/settings.json](https://github.com/ArabicComputerScience/Alburhan/blob/main/.vscode/settings.json)
   * `*.brhn` → `lean4`, plus the `\from` / `\mf` abbreviations
 *
-  * [tools/vscode-alburhan-rtl/](https://github.com/ArabicComputerScience/Burahan/tree/main/tools/vscode-alburhan-rtl/)
+  * [tools/vscode-alburhan-rtl/](https://github.com/ArabicComputerScience/Alburhan/tree/main/tools/vscode-alburhan-rtl/)
   * "البرهان" VS Code extension: RTL preview panel
 *
-  * [assets/logo/](https://github.com/ArabicComputerScience/Burahan/tree/main/assets/logo/)
+  * [assets/logo/](https://github.com/ArabicComputerScience/Alburhan/tree/main/assets/logo/)
   * The logo: SVG, PDF, PNG and favicons
 :::
 

@@ -18,7 +18,7 @@ file := "lean-automation"
 
 يبرهن Lean وحده كثيرًا من الأهداف: بإعادة الكتابة (`تبسيط`)، وبالحساب (`بالحساب`)، وبتنفيذ الشفرة (`قرر`)، وبالبحث (`اطحن`).
 
-_In the Lean reference: The Simplifier and automation. The whole file: [examples/Lean/08-Automation.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/08-Automation.brhn)._
+_In the Lean reference: The Simplifier and automation. The whole file: [examples/Lean/08-Automation.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/08-Automation.brhn)._
 
 ```brhn -show
 namespace LeanChapter08

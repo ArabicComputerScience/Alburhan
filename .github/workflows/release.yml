@@ -41,7 +41,7 @@ jobs:
               pip install alburhan
               katib alburhan
 
-          Documentation: https://arabiccomputerscience.github.io/Burahan/
+          Documentation: https://arabiccomputerscience.github.io/Alburhan/
           NOTES
           gh release create "$GITHUB_REF_NAME" python/dist/* --title "AlBurhan ${GITHUB_REF_NAME#v}" --notes-file notes.md
 

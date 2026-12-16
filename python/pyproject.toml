@@ -21,8 +21,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/ArabicComputerScience/Burahan"
-Documentation = "https://arabiccomputerscience.github.io/Burahan/"
+Homepage = "https://github.com/ArabicComputerScience/Alburhan"
+Documentation = "https://arabiccomputerscience.github.io/Alburhan/"
 Editor = "https://arabiccomputerscience.github.io/Katib/"
 
 [project.scripts]

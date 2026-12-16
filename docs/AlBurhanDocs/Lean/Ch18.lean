@@ -19,7 +19,7 @@ file := "lean-proof-mode"
 
 تكتب مواصفة البرنامج مع تعريفه: `يتطلب` لما يصح قبله، و`يضمن` لما يصح بعده، و`لا_متغير` لكل حلقة. هذه الصيغ تجريبية في Lean. والقسم الثاني لمنطق الحالات `Std.Do`، وهو قديم في Lean 4.36 وما زال يعمل.
 
-_In the Lean reference: Program logic. The whole file: [examples/Lean/18-ProofMode.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/18-ProofMode.brhn)._
+_In the Lean reference: Program logic. The whole file: [examples/Lean/18-ProofMode.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/18-ProofMode.brhn)._
 
 ```brhn -show
 namespace LeanChapter18

@@ -17,7 +17,7 @@ file := "lean-attributes"
 
 السمة تصف تعريفًا لـ Lean أو للمترجم، والخيار يغيّر سلوك Lean. أسماء السمات والخيارات العربية تُفهم في مكانها فقط، ولا تحجز شيئًا من أسمائك.
 
-_In the Lean reference: Attributes, Options, Run-Time Code. The whole file: [examples/Lean/13-AttributesOptions.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/13-AttributesOptions.brhn)._
+_In the Lean reference: Attributes, Options, Run-Time Code. The whole file: [examples/Lean/13-AttributesOptions.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/13-AttributesOptions.brhn)._
 
 ```brhn -show
 namespace LeanChapter13

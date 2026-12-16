@@ -18,7 +18,7 @@ file := "lean-program-proofs"
 
 تبرهن على برنامج أمري بمواصفة: ما يصح قبله وما يصح بعده، ولا متغير لكل حلقة. `شروط_التحقق` هو `vcgen` في Lean، وهو ما زال تجريبيًا. ملفه يحتاج سطر `import Std.WP`.
 
-_In the Lean reference: Program logic. The whole file: [examples/Lean/14-ProgramProofs.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/14-ProgramProofs.brhn)._
+_In the Lean reference: Program logic. The whole file: [examples/Lean/14-ProgramProofs.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/14-ProgramProofs.brhn)._
 
 ```brhn -show
 namespace LeanChapter14

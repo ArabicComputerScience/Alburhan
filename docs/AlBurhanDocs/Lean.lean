@@ -35,7 +35,7 @@ file := "lean"
 shortTitle := "قدرات Lean"
 %%%
 
-كل ما يُكتب في Lean يُكتب في «البرهان» بكلمات عربية: الأصناف والمثيلات، والفضاءات، والأنواع المعتمدة، وكل التكتيكات، والماكرو والبرمجة الفوقية. لكل فصل من [مرجع Lean](https://lean-lang.org/doc/reference/latest/) فصل هنا، ولكل فصل ملف أمثلة في [examples/Lean](https://github.com/ArabicComputerScience/Burahan/tree/main/examples/Lean) يتحقق منه Lean.
+كل ما يُكتب في Lean يُكتب في «البرهان» بكلمات عربية: الأصناف والمثيلات، والفضاءات، والأنواع المعتمدة، وكل التكتيكات، والماكرو والبرمجة الفوقية. لكل فصل من [مرجع Lean](https://lean-lang.org/doc/reference/latest/) فصل هنا، ولكل فصل ملف أمثلة في [examples/Lean](https://github.com/ArabicComputerScience/Alburhan/tree/main/examples/Lean) يتحقق منه Lean.
 
 # كيف يعمل هذا؟
 %%%
@@ -70,9 +70,9 @@ tag := "lean-equivalent"
 
 ثلاثة اختبارات تعمل عند كل تغيير في اللغة:
 
-* [tests/Coverage.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/tests/Coverage.lean) يسرد كل كلمة في قواعد Lean، ويفشل إن بقيت واحدة بلا مقابل عربي. المستثنى منها مكتوب فيه مع سببه: كلمات لا تُستعمل إلا لبناء مكتبة Lean نفسها، وبدايات لغات صغيرة داخل Lean مثل `json%` و`date(` تُكتب كما هي.
-* [tests/RoundTrip.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/tests/RoundTrip.lean) يأخذ أوامر من مكتبة Lean، ويضع الكلمات العربية مكان كلماتها، ثم يتأكد أن البرهان يقرأ منها الشجرة نفسها التي يقرؤها Lean.
-* [tests/Examples.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/tests/Examples.lean) يتأكد أن لكل كلمة في الجداول مثالًا في `examples/Lean`، وإلا فسبب مكتوب.
+* [tests/Coverage.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/Coverage.lean) يسرد كل كلمة في قواعد Lean، ويفشل إن بقيت واحدة بلا مقابل عربي. المستثنى منها مكتوب فيه مع سببه: كلمات لا تُستعمل إلا لبناء مكتبة Lean نفسها، وبدايات لغات صغيرة داخل Lean مثل `json%` و`date(` تُكتب كما هي.
+* [tests/RoundTrip.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/RoundTrip.lean) يأخذ أوامر من مكتبة Lean، ويضع الكلمات العربية مكان كلماتها، ثم يتأكد أن البرهان يقرأ منها الشجرة نفسها التي يقرؤها Lean.
+* [tests/Examples.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/tests/Examples.lean) يتأكد أن لكل كلمة في الجداول مثالًا في `examples/Lean`، وإلا فسبب مكتوب.
 
 # كلمات معناها من مكانها
 %%%

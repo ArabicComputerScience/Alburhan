@@ -29,9 +29,9 @@ file := "start"
 tag := "start-1"
 %%%
 
-«كاتب» هو محرر البرهان، يكتب من اليمين إلى اليسار.
+«[كاتب](https://arabiccomputerscience.github.io/Katib/)» هو محرر البرهان، يكتب من اليمين إلى اليسار.
 
-1. افتح كاتب، واختر «فتح مجلد…» (أو Ctrl+O).
+1. افتح [كاتب](https://arabiccomputerscience.github.io/Katib/)، واختر «فتح مجلد…» (أو Ctrl+O).
 2. افتح مجلد البرهان، أو أي مشروع فيه ملفات `.brhn`.
 3. افتح ملفًا من `examples`، أو أنشئ ملفًا جديدًا.
 
@@ -1003,5 +1003,5 @@ file := "summary"
   * `return`
 :::
 
-للتفاصيل التقنية، ولقائمة الكلمات كاملة، انظر {ref "syntax"}[مرجع الصيغة (بالإنجليزية)]. وأمثلة أطول في [examples](https://github.com/ArabicComputerScience/Burahan/tree/main/examples).
+للتفاصيل التقنية، ولقائمة الكلمات كاملة، انظر {ref "syntax"}[مرجع الصيغة (بالإنجليزية)]. وأمثلة أطول في [examples](https://github.com/ArabicComputerScience/Alburhan/tree/main/examples).
 

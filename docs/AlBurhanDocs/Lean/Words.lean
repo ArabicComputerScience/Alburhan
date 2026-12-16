@@ -10,7 +10,7 @@ tag := "lean-words"
 file := "lean-words"
 %%%
 
-هذه الجداول مصنوعة من ملف اللغة نفسه ([AlBurhan/Words.lean](https://github.com/ArabicComputerScience/Burahan/blob/main/AlBurhan/Words.lean)): تغيير كلمة هناك يغيرها في اللغة وفي هذه الصفحة معًا. الكلمات التي كانت في البرهان من قبل (`قيم`، `افحص`، `و`، `أو`، `ليس`، `صحيح`، `خطأ`، `بعض`، `اطبع`…) في {ref "summary"}[ملخص الكلمات].
+هذه الجداول مصنوعة من ملف اللغة نفسه ([AlBurhan/Words.lean](https://github.com/ArabicComputerScience/Alburhan/blob/main/AlBurhan/Words.lean)): تغيير كلمة هناك يغيرها في اللغة وفي هذه الصفحة معًا. الكلمات التي كانت في البرهان من قبل (`قيم`، `افحص`، `و`، `أو`، `ليس`، `صحيح`، `خطأ`، `بعض`، `اطبع`…) في {ref "summary"}[ملخص الكلمات].
 
 # الكلمات المحجوزة
 

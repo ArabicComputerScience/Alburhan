@@ -17,7 +17,7 @@ file := "lean-propositions"
 
 لكل رابط منطقي طريقة يُبرهن بها وطريقة يُستعمل بها. وبأمر `اعرض الموضوعات` تعرف على ماذا يعتمد برهانك.
 
-_In the Lean reference: Basic Propositions. The whole file: [examples/Lean/09-Propositions.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/09-Propositions.brhn)._
+_In the Lean reference: Basic Propositions. The whole file: [examples/Lean/09-Propositions.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/09-Propositions.brhn)._
 
 ```brhn -show
 namespace LeanChapter09

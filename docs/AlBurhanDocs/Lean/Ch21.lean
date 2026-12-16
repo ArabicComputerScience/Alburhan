@@ -19,7 +19,7 @@ file := "lean-inspecting"
 
 أوامر تسأل Lean عن تعريف أو تتحقق من رسالة. لا تغير شيئًا في برنامجك.
 
-_In the Lean reference: Interacting with Lean. The whole file: [examples/Lean/21-Inspecting.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/21-Inspecting.brhn)._
+_In the Lean reference: Interacting with Lean. The whole file: [examples/Lean/21-Inspecting.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/21-Inspecting.brhn)._
 
 ```brhn -show
 namespace LeanChapter21

@@ -18,7 +18,7 @@ file := "lean-tactics-in-depth"
 
 كل تكتيك لم يظهر في الفصول السابقة، ومثال قصير لكل واحد: التحويل بين الأعداد، وترتيب الأهداف، وبراهين التناهي، وإعدادات التكتيكات.
 
-_In the Lean reference: Tactic Reference. The whole file: [examples/Lean/16-TacticsInDepth.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/16-TacticsInDepth.brhn)._
+_In the Lean reference: Tactic Reference. The whole file: [examples/Lean/16-TacticsInDepth.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/16-TacticsInDepth.brhn)._
 
 ```brhn -show
 namespace LeanChapter16

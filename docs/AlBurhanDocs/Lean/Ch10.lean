@@ -17,7 +17,7 @@ file := "lean-basic-types"
 
 الأعداد والنصوص والقوائم والمصفوفات والخرائط، بأسماء عربية لأكثر عملياتها. ما ليس له اسم عربي يُكتب باسمه في Lean، مثل `ق.mergeSort`.
 
-_In the Lean reference: Basic Types. The whole file: [examples/Lean/10-BasicTypes.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/10-BasicTypes.brhn)._
+_In the Lean reference: Basic Types. The whole file: [examples/Lean/10-BasicTypes.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/10-BasicTypes.brhn)._
 
 ```brhn -show
 namespace LeanChapter10

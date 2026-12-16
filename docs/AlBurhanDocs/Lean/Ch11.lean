@@ -17,7 +17,7 @@ file := "lean-io"
 
 كتلة `افعل` هي `do`: متغيرات وحلقات واستثناءات ومخرج مبكر، في `إجراء` (`IO`) أو في أي موناد.
 
-_In the Lean reference: IO and do-notation. The whole file: [examples/Lean/11-IO.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/11-IO.brhn)._
+_In the Lean reference: IO and do-notation. The whole file: [examples/Lean/11-IO.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/11-IO.brhn)._
 
 ```brhn -show
 namespace LeanChapter11

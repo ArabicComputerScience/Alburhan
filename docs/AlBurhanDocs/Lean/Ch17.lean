@@ -18,7 +18,7 @@ file := "lean-grind-mode"
 
 `اطحن` يبرهن بالتناقض: يجمع الحقائق ويستنتج منها حتى يصل إلى `كذب`. هنا تختار له المبرهنات وتقوده خطوة خطوة. الأمثلة التي فيها متجهات بتات تحتاج سطر `import Std.Tactic.BVDecide`.
 
-_In the Lean reference: The grind tactic. The whole file: [examples/Lean/17-GrindMode.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/17-GrindMode.brhn)._
+_In the Lean reference: The grind tactic. The whole file: [examples/Lean/17-GrindMode.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/17-GrindMode.brhn)._
 
 ```brhn -show
 namespace LeanChapter17

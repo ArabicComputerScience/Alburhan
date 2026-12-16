@@ -17,7 +17,7 @@ file := "lean-coercions"
 
 الإكراه يحوّل قيمة من نوعها إلى النوع المنتظر دون أن تكتب التحويل.
 
-_In the Lean reference: Coercions. The whole file: [examples/Lean/05-Coercions.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/05-Coercions.brhn)._
+_In the Lean reference: Coercions. The whole file: [examples/Lean/05-Coercions.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/05-Coercions.brhn)._
 
 ```brhn -show
 namespace LeanChapter05

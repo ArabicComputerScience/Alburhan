@@ -17,7 +17,7 @@ file := "lean-iterators"
 
 المكرر ينتج عناصره عند الطلب، والفاحص ينبه إلى ما يبدو خطأ، و`اعرض الموضوعات` يكشف البرهان الناقص.
 
-_In the Lean reference: Iterators, Linters, Validating Proofs. The whole file: [examples/Lean/15-IteratorsLinters.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/15-IteratorsLinters.brhn)._
+_In the Lean reference: Iterators, Linters, Validating Proofs. The whole file: [examples/Lean/15-IteratorsLinters.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/15-IteratorsLinters.brhn)._
 
 ```brhn -show
 namespace LeanChapter15

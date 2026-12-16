@@ -17,7 +17,7 @@ file := "lean-terms"
 
 كل ما يُحسب أو يُبرهن به حدّ: دالة، أو مطابقة، أو شرط، أو سلسلة مساويات.
 
-_In the Lean reference: Terms. The whole file: [examples/Lean/06-Terms.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/06-Terms.brhn)._
+_In the Lean reference: Terms. The whole file: [examples/Lean/06-Terms.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/06-Terms.brhn)._
 
 ```brhn -show
 namespace LeanChapter06

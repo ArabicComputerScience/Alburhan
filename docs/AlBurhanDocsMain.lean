@@ -15,8 +15,8 @@ def main (args : List String) : IO UInt32 := do
     extraCss := (∅ : Std.HashSet CSS).insert ⟨css⟩
     extraJs := (∅ : Std.HashSet JS).insert ⟨js⟩
     extraDataFiles := Std.HashSet.ofList fonts
-    sourceLink := some "https://github.com/ArabicComputerScience/Burahan"
-    issueLink := some "https://github.com/ArabicComputerScience/Burahan/issues"
+    sourceLink := some "https://github.com/ArabicComputerScience/Alburhan"
+    issueLink := some "https://github.com/ArabicComputerScience/Alburhan/issues"
     emitTeX := false
     -- The logo's mark (⊢ب) left of the title, as the Lean logo in
     -- Functional Programming in Lean, and as the site's icon.

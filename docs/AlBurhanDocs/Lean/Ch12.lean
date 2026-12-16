@@ -17,7 +17,7 @@ file := "lean-metaprogramming"
 
 توسّع اللغة بنفسك: مؤثرات، وماكرو، ولغة صغيرة داخل اللغة، وتكتيكات وأوامر جديدة. كل هذا يُكتب بالعربية، وتُكتب الكلمات الجديدة بالعربية أيضًا.
 
-_In the Lean reference: Notations, Macros, Lean as a Library. The whole file: [examples/Lean/12-Metaprogramming.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/12-Metaprogramming.brhn)._
+_In the Lean reference: Notations, Macros, Lean as a Library. The whole file: [examples/Lean/12-Metaprogramming.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/12-Metaprogramming.brhn)._
 
 ```brhn -show
 namespace LeanChapter12

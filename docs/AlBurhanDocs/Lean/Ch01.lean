@@ -17,7 +17,7 @@ file := "lean-namespaces"
 
 الفضاء يجمع أسماء تحت اسم واحد، والمقطع يجمع تعريفات تشترك في المتغيرات والأسماء المفتوحة. كل ما يُفتح داخل مقطع ينتهي أثره عند `نهاية`.
 
-_In the Lean reference: Namespaces and Sections. The whole file: [examples/Lean/01-Namespaces.brhn](https://github.com/ArabicComputerScience/Burahan/blob/main/examples/Lean/01-Namespaces.brhn)._
+_In the Lean reference: Namespaces and Sections. The whole file: [examples/Lean/01-Namespaces.brhn](https://github.com/ArabicComputerScience/Alburhan/blob/main/examples/Lean/01-Namespaces.brhn)._
 
 ```brhn -show
 namespace LeanChapter01
