@@ -16,8 +16,9 @@ namespace AlBurhanDocs
 /-- The name alone, also used where only plain text can be shown (the browser tab, the search). -/
 def languageName (latin : Bool) : String := if latin then "Al-Burhan" else "البرهان"
 
-/- ⊢ comes first in the text, so it is on the right of the Arabic name and on the left of the
-Latin one. In the Arabic mark the browser mirrors it, and its bar points at the name in both. -/
+/- ⊢ is on the left of the name in both marks, as in the logo. The mark is laid out left to right
+(`dir="ltr"`) for that: right to left, the browser would put ⊢ on the right and mirror it. The
+letters of البرهان still run right to left. -/
 inline_extension Inline.wordmark (latin : Bool) where
   data := ToJson.toJson latin
   traverse := fun _ _ _ => pure none
@@ -27,8 +28,7 @@ inline_extension Inline.wordmark (latin : Bool) where
   toHtml := some fun _ _ data _ => do
     let latin := (FromJson.fromJson? (α := Bool) data).toOption.getD false
     let lang := if latin then "en" else "ar"
-    let dir := if latin then "ltr" else "rtl"
-    pure html%{<bdi class="alburhan-wordmark" lang={lang} dir={dir}>{"⊢" ++ languageName latin}</bdi>}
+    pure html%{<bdi class="alburhan-wordmark" lang={lang} dir="ltr">{"⊢" ++ languageName latin}</bdi>}
 
 /-- The wordmark, for code that makes pages (`Lean/Tables.lean`). -/
 def wordmark (latin : Bool := false) : Doc.Inline Manual := .other (Inline.wordmark latin) #[]
