@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "alburhan"
-version = "0.2.0"
+version = "0.2.1"
 description = "AlBurhan (البرهان): Arabic programming and proofs on Lean 4. `katib alburhan` opens Katib, its editor, with Lean on your computer."
 readme = "README.md"
 license = "Apache-2.0"

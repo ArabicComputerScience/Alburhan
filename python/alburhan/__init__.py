@@ -8,7 +8,7 @@ bridge that lets Katib on GitHub Pages use Lean on this computer.
 """
 from pathlib import Path
 
-__version__ = "0.2.0"
+__version__ = "0.2.1"
 
 # The built AlBurhan library (.olean files) and its sources (.lean files).
 LIB = Path(__file__).parent / "lib"
