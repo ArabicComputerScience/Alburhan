@@ -393,7 +393,7 @@ def translate (tokens : TokenTable) (toks : Array Tok) : Array (Option String) :
           |>.any (fun (_, u) => u.text == "في") then "for" else "∀")
       | "صحيح" | "خطأ" =>
         -- Lean reads the words `true` and `false` themselves here, not a term
-        if i ≥ 2 && (["اضبط", "set_option"].contains toks[i-2]!.text || prev == ":=" &&
+        if i ≥ 2 && (["اضبط", "set_option"].contains toks[i-2]!.text || (prev == ":=" || prev == "=:") &&
             ["جزء_من", "المواضع", "استوعب", "substring", "positions", "internalize", "dependent"].contains
               toks[i-2]!.text) then
           word := some (if t.text == "صحيح" then "true" else "false")

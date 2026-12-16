@@ -69,7 +69,7 @@ The parser for Eastern Arabic digits (`arNumFn`, which turns `١٢٣` into `123`
   * `؛` (U+061B) separates `ليكن` from its body. `;` is also accepted.
 * *Hamza variants:* several keywords accept both spellings: `إذا`/`اذا`, `فإن`/`فان`, `وإلا`/`والا`, `أو`/`او`, `أرجع`/`ارجع`. Every spelling works the same: these macros read their parts by position (`stx[i]`), because a quotation pattern only matches the spelling written in it, and before this fix the second spelling of `إذا`, `ليكن ... ;`, `لكل ... ,` and `أرجع` failed with "elaboration function ... has not been implemented".
 * *Arrows read right to left:* a function or a case is written `دالة س <= س + 1` and `| 0 <= 1`. `<=` points from the arguments to the result. `=>` and `↤` still work. A pattern stops before `<=` (it is read at precedence 51), so a result may itself compare with `<=`. In Katib `<=` is shown as typed; without its own left-to-right isolate the browser would mirror it into `=>`.
-* *`=:` is `:=`:* the sign of a definition may be written either way, `عرف ثلاثة =: 3` or `عرف ثلاثة := 3`, in `عرف`, `ليكن` (in a term and in a `do` block) and `متغير`.
+* *`=:` is `:=`:* the sign of a definition may be written either way, `عرف ثلاثة =: 3` (the form used in these pages) or `عرف ثلاثة := 3`, in `عرف`, `ليكن` (in a term and in a `do` block) and `متغير`.
 * *Reverse implication:* `ب ← أ` is `أ → ب` (left-associative, so `ج ← ب ← أ` is `أ → ب → ج`). Inside `do`, `x ← e` still assigns to a `let mut` variable, and `(← e)` and `rw [← h]` are unchanged. The long arrow `⟵` (`\from`) follows the same rule: `ب ⟵ أ` is `أ → ب`, so a function from `عدد` to `نص` has type `نص ⟵ عدد`. (Before this change `أ ⟵ ب` meant `أ → ب`.)
 * *The same word in several contexts:* `ليكن`, `لكل`, `إذا` and `افعل` mean different things in a term, in a `do` block, and in a tactic block (see the tables below).
 * *Output arabizing:* `افحص` rewrites Lean's output: `«»` are removed and `Prop` becomes `عبارة`. The arrow stays Lean's `→` (`عدد → نص`), because writing it as `⟵` would mean swapping its two sides.
@@ -91,9 +91,9 @@ These are the forms AlBurhan adds to Lean's own. All of them are in [AlBurhan/Sy
   * Lean
   * Example
 *
-  * `عرف` _name binders_ `: T := v`
+  * `عرف` _name binders_ `: T =: v`
   * `def`
-  * `عرف مربع (س : عدد) : عدد := س * س`
+  * `عرف مربع (س : عدد) : عدد =: س * س`
 *
   * `عرف` _name_ `: T | p <= r | ...`
   * `def ... := fun | p => r ...` (definition by cases; patterns separated by `،` or `,`)
@@ -169,7 +169,7 @@ Binders (`arBinder`) can be written as `س`, `(س ص : T)`, `{ن : T}` or `{ن}`
   * _f_`(a، b)` (no space before `(`)
   * `f a b` (math-style call)
 *
-  * `ليكن` _x_ `(: T)? :=` _v_ `؛` _b_
+  * `ليكن` _x_ `(: T)? =:` _v_ `؛` _b_
   * `let x := v; b`
 *
   * `حسب` _t_ `مع | p <= r ...`
@@ -201,13 +201,13 @@ Binders (`arBinder`) can be written as `س`, `(س ص : T)`, `{ن : T}` or `{ن}`
   * AlBurhan
   * Lean
 *
-  * `ليكن` _x_ `(: T)? :=` _v_
+  * `ليكن` _x_ `(: T)? =:` _v_
   * `let x := v`
 *
   * `ليكن` _x_ `→` _action_
   * `let x ← action`
 *
-  * `متغير` _x_ `(: T)? :=` _v_
+  * `متغير` _x_ `(: T)? =:` _v_
   * `let mut x := v`
 *
   * _x_ `+=` _v_

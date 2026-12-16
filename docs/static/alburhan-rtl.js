@@ -44,14 +44,14 @@
   ].join("|"), "gu");
   var KIND = [null, "comment", "comment", "string", "qname", "number", "name", "op", "math", "punct", "bracket"];
 
-  function tokenize(text) {
+  function tokenize(text, keywordAt) {
     var out = [], m;
     TOKEN.lastIndex = 0;
     while ((m = TOKEN.exec(text))) {
       var k = 1;
       while (m[k] === undefined) k++;
       var t = { from: m.index, to: m.index + m[0].length, text: m[0], kind: KIND[k] };
-      if (t.kind === "name" && KEYWORDS.has(t.text)) t.kind = "keyword";
+      if (t.kind === "name" && (KEYWORDS.has(t.text) || keywordAt && keywordAt.has(t.from))) t.kind = "keyword";
       out.push(t);
     }
     return out;
@@ -129,9 +129,9 @@
   }
 
   /** The isolates for a piece of code: [from, to, opening mark]. */
-  function isolates(text) {
+  function isolates(text, keywordAt) {
     var out = [];
-    var all = tokenize(text);
+    var all = tokenize(text, keywordAt);
     var lineStart = 0;
     var lines = text.split("\n");
     var i = 0;
@@ -182,6 +182,19 @@
     return out;
   }
 
+  /** Where Lean's own highlighting has a keyword: every word of AlBurhan's
+   *  tables, not only the ones listed above (for code that is not highlighted). */
+  function keywordStarts(el) {
+    var out = new Set(), at = 0, n;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while ((n = walker.nextNode())) {
+      var token = n.parentElement.closest(".token");
+      if (token && el.contains(token) && token.classList.contains("keyword")) out.add(at);
+      at += n.data.length;
+    }
+    return out;
+  }
+
   /** Put the marks into the element's text, across its child elements. */
   function apply(el) {
     var text = el.textContent;
@@ -191,7 +204,7 @@
       return;
     }
     var marks = [];
-    isolates(text).forEach(function (r) {
+    isolates(text, keywordStarts(el)).forEach(function (r) {
       marks.push({ at: r[0], mark: r[2], len: r[1] - r[0], open: true });
       marks.push({ at: r[1], mark: PDI, len: r[1] - r[0], open: false });
     });
