@@ -304,7 +304,7 @@ def translate (tokens : TokenTable) (toks : Array Tok) : Array (Option String) :
   let mut binds : List Nat := []
   -- Names of namespaces: the parser looks them up, so it needs the name and not a placeholder.
   let mut spaces := false
-  -- Arrows `←` that bind: written `<-`, which AlBurhan's `ب ← أ` (an implication) does not take.
+  -- Arrows `←` that bind: written `<-`, which AlBurhan's `أ ← ب` (an implication) does not take.
   let mut assigns : List Nat := []
   let arabic := toks.any fun t => (t.kind == .word || t.kind == .sym) && hasArabic t.text
   for h : i in [0:toks.size] do
@@ -343,7 +343,7 @@ def translate (tokens : TokenTable) (toks : Array Tok) : Array (Option String) :
       let sign := r.find? fun (_, u) => [":=", "=:", "←", "<-"].contains u.text
       if let some (j, u) := sign then
         let typed := r.any fun (k, u) => k < j && u.text == ":"
-        -- `ليكن ح : ب ← أ := …`: there the arrow is part of the type
+        -- `ليكن ح : أ ← ب := …`: there the arrow is part of the type
         let type := typed && r.any fun (k, u) => k > j && (u.text == ":=" || u.text == "=:")
         if u.text == "←" && !type then assigns := j :: assigns
     if t.kind == .sym then

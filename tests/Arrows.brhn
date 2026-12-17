@@ -1,6 +1,6 @@
 import AlBurhan
 -- Checks for the signs that read right to left: `<=` in functions and cases,
--- `ب ← أ` = `ب ⟵ أ` = `أ → ب`, and `=:` = `:=`.
+-- `أ ← ب` = `أ ⟵ ب` = `أ → ب` (the arrow goes to the result, on the left), and `=:` = `:=`.
 -- Run: lake env lean tests/Arrows.brhn   (no output means every check passed)
 
 -- `<=` in a function and a λ, and the older `=>` and `↤`
@@ -25,7 +25,7 @@ example : مضروب 5 = 120 := rfl
   | _ <= "كثير"
 example : وصف 0 = "صفر" ∧ وصف 1 = "واحد" ∧ وصف 9 = "كثير" := ⟨rfl, rfl, rfl⟩
 
-عرف صغير_جدا : منطقي ⟵ عدد := دالة
+عرف صغير_جدا : عدد ⟵ منطقي := دالة
   | ن <= decide (ن <= 3)
 example : صغير_جدا 2 = true ∧ صغير_جدا 7 = false := ⟨rfl, rfl⟩
 
@@ -36,19 +36,25 @@ example : صغير_جدا 2 = true ∧ صغير_جدا 7 = false := ⟨rfl, rfl�
   | ن + 1، م + 1 <= أصغر ن م + 1
 example : أصغر 3 5 = 3 := rfl
 
--- `ب ← أ` is `أ → ب`, and `ج ← ب ← أ` is `أ → ب → ج`
-example : (عدد ← نص) = (نص → عدد) := rfl
-example : (نص ← منطقي ← عدد) = (عدد → منطقي → نص) := rfl
--- `⟵` follows the same rule: `ب ⟵ أ` is `أ → ب`
-example : (عدد ⟵ نص) = (نص → عدد) := rfl
-example : (نص ⟵ منطقي ⟵ عدد) = (عدد → منطقي → نص) := rfl
-example : (نص ⟵ عدد) = (نص ← عدد) := rfl
-مبرهنة رجوع : لكل أ ب : عبارة ، (أ ← ب) ← (ب → أ) البرهان
+-- A line reads right to left: `أ ← ب` is `أ → ب` (the arrow goes to the result, on the left),
+-- and `أ ← ب ← ج` is `أ → ب → ج`
+example : (عدد ← نص) = (عدد → نص) := rfl
+example : (عدد ← منطقي ← نص) = (عدد → منطقي → نص) := rfl
+-- `⟵` follows the same rule: `أ ⟵ ب` is `أ → ب`
+example : (عدد ⟵ نص) = (عدد → نص) := rfl
+example : (عدد ⟵ منطقي ⟵ نص) = (عدد → منطقي → نص) := rfl
+example : (عدد ⟵ نص) = (عدد ← نص) := rfl
+-- brackets: `(أ ← ب) ← ج` is `(أ → ب) → ج`
+example : ((عدد ← نص) ← منطقي) = ((عدد → نص) → منطقي) := rfl
+مبرهنة رجوع : لكل أ ب : عبارة ، (ب → أ) ← (ب ← أ) البرهان
   ليكن أ ب ح
   بالضبط ح
-مبرهنة وثب (أ ب ج : عبارة) : (ج ← أ) ← (ب → ج) ← (أ → ب) البرهان
+مبرهنة وثب (أ ب ج : عبارة) : (أ → ب) ← (ب → ج) ← (أ ← ج) البرهان
   ليكن ف ع س
   بالضبط ع (ف س)
+-- `افحص` shows Lean's `→` as `←`, in the same order
+/-- info: عدد ← نص : Type -/
+#guard_msgs in افحص (عدد ← نص)
 
 -- Lean's own ← is unchanged: binding in do, (← e) and rw [← h]
 def readNums : IO Nat := do

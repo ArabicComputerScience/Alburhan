@@ -73,9 +73,9 @@ The parser for Eastern Arabic digits (`arNumFn`, which turns `١٢٣` into `123`
 * *Arrows read right to left:* a function or a case is written `دالة س <= س + 1` and `| 0 <= 1`. `<=` points from the arguments to the result. `=>` and `↤` still work. A pattern stops before `<=` (it is read at precedence 51), so a result may itself compare with `<=`. In Katib this arrow is shown as typed; without its own left-to-right isolate the browser would mirror it into `=>`.
 * *Arithmetic reads left to right:* in a line that reads right to left, `10 - 4`, `س / ص` and `(ن + 1) * مضروب ن` (the signs `+ - * / % ^`) read as in mathematics. A call inside, such as `مضروب ن`, reads right to left, and so do comparisons, arrows and everything else. `<`, `>`, `≤`, `≥` and the comparison `<=` are mirrored, as in Arabic mathematics.
 * *`=:` is `:=`:* the sign of a definition may be written either way, `عرف ثلاثة =: 3` (the form used in these pages) or `عرف ثلاثة := 3`, in `عرف`, `ليكن` (in a term and in a `do` block) and `متغير`.
-* *Reverse implication:* `ب ← أ` is `أ → ب` (left-associative, so `ج ← ب ← أ` is `أ → ب → ج`). Inside `do`, `x ← e` still assigns to a `let mut` variable, and `(← e)` and `rw [← h]` are unchanged. The long arrow `⟵` (`\from`) follows the same rule: `ب ⟵ أ` is `أ → ب`, so a function from `عدد` to `نص` has type `نص ⟵ عدد`. (Before this change `أ ⟵ ب` meant `أ → ب`.)
+* *The arrow `←` reads right to left:* `أ ← ب` is `أ → ب`: the antecedent is on the right and the arrow goes to the result, on the left. It associates to the right like `→`, so `أ ← ب ← ج` is `أ → ب → ج`, and a function from `عدد` to `نص` has type `عدد ← نص`. The characters are Lean's (`\l` gives `←`, `\r` gives `→`, as in VS Code); only the meaning of `←` between two terms is AlBurhan's. Inside `do`, `x ← e` still assigns to a `let mut` variable, and `(← e)` and `rw [← h]` are unchanged. The long arrow `⟵` (`\from`) follows the same rule: `أ ⟵ ب` is `أ → ب`. (Until December 2026 `ب ← أ` meant `أ → ب`.)
 * *The same word in several contexts:* `ليكن`, `لكل`, `إذا` and `افعل` mean different things in a term, in a `do` block, and in a tactic block (see the tables below).
-* *Output arabizing:* `افحص` rewrites Lean's output: `«»` are removed and `Prop` becomes `عبارة`. The arrow stays Lean's `→` (`عدد → نص`), because writing it as `⟵` would mean swapping its two sides.
+* *Output arabizing:* `افحص` rewrites Lean's output: `«»` are removed, `Prop` becomes `عبارة`, and the arrow `→` becomes `←` in the same order (`عدد ← نص`), since `أ ← ب` is `أ → ب`.
 * *Existing RTL viewer:* [tools/vscode-alburhan-rtl/extension.js](https://github.com/ArabicComputerScience/Alburhan/blob/main/tools/vscode-alburhan-rtl/extension.js) is a VS Code extension ("البرهان") that shows a `.brhn` file right-to-left in a side panel, with results and errors beside each line. Its `KEYWORDS`, `TYPES` and `CONSTS` sets can be reused for highlighting.
 
 # Short forms
@@ -100,7 +100,7 @@ These are the forms {alburhan +latin}[] adds to Lean's own. All of them are in [
 *
   * `عرف` _name_ `: T | p <= r | ...`
   * `def ... := fun | p => r ...` (definition by cases; patterns separated by `،` or `,`)
-  * `عرف مضروب : عدد ⟵ عدد | 0 <= 1 | ن + 1 <= (ن + 1) * مضروب ن`
+  * `عرف مضروب : عدد ← عدد | 0 <= 1 | ن + 1 <= (ن + 1) * مضروب ن`
 *
   * `قيم` _t_
   * `#eval t`
@@ -190,11 +190,11 @@ Binders (`arBinder`) can be written as `س`, `(س ص : T)`, `{ن : T}` or `{ن}`
   * `افعل` _do-seq_
   * `do ...`
 *
-  * _B_ `⟵` _A_
-  * `A → B`, the same as `←` (`\from`). Left-associative, precedence 25: `نص ⟵ منطقي ⟵ عدد` is `عدد → منطقي → نص`. (`Prelude.lean`)
+  * _A_ `⟵` _B_
+  * `A → B`, the same as `←` (`\from`). Right-associative, precedence 25: `عدد ⟵ منطقي ⟵ نص` is `عدد → منطقي → نص`. (`Prelude.lean`)
 *
-  * _B_ `←` _A_
-  * `A → B` (reverse implication, `\l`). Left-associative, precedence 25. `x ← e` inside `do` is still an assignment. (`Prelude.lean`)
+  * _A_ `←` _B_
+  * `A → B` (`\l`): read right to left, the arrow goes to the result. Right-associative, precedence 25. `x ← e` inside `do` is still an assignment. (`Prelude.lean`)
 :::
 
 ## Inside a do block (`افعل` / `نفذ`)

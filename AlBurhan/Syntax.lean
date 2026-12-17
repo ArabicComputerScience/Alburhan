@@ -212,7 +212,7 @@ syntax (name := arDef) "عرف " AlBurhan.arIdent arBinder* (" : " term)? arAssi
   if stx[3].isNone then `(def $n:ident $bs* := $v)
   else `(def $n:ident $bs* : $(⟨stx[3][1]⟩) := $v)
 
-/-- `عرف مضروب : عدد ⟵ عدد | 0 <= 1 | ن + 1 <= (ن + 1) * مضروب ن` -/
+/-- `عرف مضروب : عدد ← عدد | 0 <= 1 | ن + 1 <= (ن + 1) * مضروب ن` -/
 syntax (name := arDefAlts) "عرف " AlBurhan.arIdent arBinder* " : " term arAlt+ : command
 @[macro arDefAlts] def expandArDefAlts : Macro := fun stx => do
     let n := stx[1]; let t : Term := ⟨stx[4]⟩
@@ -225,11 +225,10 @@ syntax (name := arEval) "قيم " term : command
 @[macro arEval] def expandArEval : Macro := fun stx =>
   `(#eval $(⟨stx[1]⟩))
 
-/-- يجعل مخرجات Lean أقرب إلى البرهان: تُحذف «» من الأسماء العربية و`Prop` تصبح `عبارة`.
-The arrow `→` is kept: `أ → ب` would be `ب ⟵ أ`, and swapping the two sides
-cannot be done safely on text. -/
+/-- يجعل مخرجات Lean أقرب إلى البرهان: تُحذف «» من الأسماء العربية، و`Prop` تصبح `عبارة`،
+والسهم `→` يصبح `←` بالترتيب نفسه (`أ ← ب` هو `أ → ب`)، فيتجه إلى النتيجة على اليسار. -/
 def arabizeOutput (s : String) : String :=
-  ((s.replace "«" "").replace "»" "").replace "Prop" "عبارة"
+  ((((s.replace "«" "").replace "»" "").replace "Prop" "عبارة").replace " → " " ← ")
 
 open Elab Command Meta in
 /-- `افحص مربع` يعرض نوع الحد (= `#check`)، مثل

@@ -28,7 +28,7 @@ import AlBurhan
 
 -- ========== متغيرات بأحرف لاتينية ==========
 عرف power (x n : عدد) : عدد := x ^ n
-عرف succ1 : عدد → عدد := دالة x ↤ x + 1
+عرف succ1 : عدد ← عدد := دالة x ↤ x + 1
 قيم power(2، 10)                  -- 1024
 قيم حول succ1 [1, 2, 3]           -- [2, 3, 4]
 
@@ -38,19 +38,19 @@ import AlBurhan
 قيم خطأ أو صحيح                    -- صحيح
 
 -- ========== التعريف بالحالات (العودية) ==========
-عرف factorial : عدد → عدد
+عرف factorial : عدد ← عدد
   | 0 <= 1
   | n + 1 <= (n + 1) * factorial n
 
 قيم factorial 10                   -- 3628800
 
 -- ========== افحص: عرض النوع (= #check) ==========
-افحص factorial                      -- factorial : عدد → عدد
+افحص factorial                      -- factorial : عدد ← عدد
 افحص square                         -- square (x : عدد) : عدد
 افحص square 3                       -- square 3 : عدد
 افحص [1, 2, 3]                      -- [1, 2, 3] : قائمة عدد
 
-عرف fib : عدد → عدد
+عرف fib : عدد ← عدد
   | 0 <= 0
   | 1 <= 1
   | n + 2 <= fib n + fib (n + 1)
@@ -68,7 +68,7 @@ import AlBurhan
 -- ========== أنواع جديدة ==========
 نوع Color | red | green | blue
 
-عرف colorName : Color → نص
+عرف colorName : Color ← نص
   | .red <= "أحمر"
   | .green <= "أخضر"
   | .blue <= "أزرق"
@@ -77,7 +77,7 @@ import AlBurhan
 
 نوع Tree | leaf | node (left : Tree) (value : عدد) (right : Tree)
 
-عرف treeSum : Tree → عدد
+عرف treeSum : Tree ← عدد
   | .leaf <= 0
   | .node l v r <= treeSum l + v + treeSum r
 
@@ -115,12 +115,12 @@ import AlBurhan
 مبرهنة simpleAdd : 2 + 2 = 4 البرهان
   بالانعكاس
 
-مبرهنة implication : لكل A B : عبارة ، (A → B) → A → B البرهان
+مبرهنة implication : لكل A B : عبارة ، (A ← B) ← A ← B البرهان
   ليكن A B h a
   طبق h
   بالضبط a
 
-مبرهنة symmetry (a b : عدد) : a = b → b = a البرهان
+مبرهنة symmetry (a b : عدد) : a = b ← b = a البرهان
   ليكن h
   عوض [h]
 

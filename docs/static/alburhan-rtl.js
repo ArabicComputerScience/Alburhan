@@ -73,10 +73,6 @@
   var OPEN = "([{⟨⦃", CLOSE = ")]}⟩⦄";
   /** Signs with `<` or `>` that keep their shape: mirrored, `<=` would look like `=>`. */
   var ARROWS = new Set(["=>", "<="]);
-  /** Arrows drawn mirrored in Arabic code, so that they point at the result, as in
-   *  Katib (src/editor/bidi.ts): `نص ← لون` and `لون → نص` both point at نص. */
-  var MIRRORED = new Set(["→", "←", "⟶", "⟵", "↦"]);
-  var MIRROR = "mirror";
   var ARITHMETIC = new Set(["+", "-", "*", "/", "%", "^", "÷"]);
   /** Signs that belong to an operand: `.أحمر`, `$س`, `@ف`, `· + 1`. */
   var INSIDE = new Set([".", "$", "@", "!", "?", "#", "·"]);
@@ -184,7 +180,6 @@
       var t = toks[k];
       if (t.kind === "string" && ARABIC.test(t.text)) add(t.from, t.to, FSI);
       else if (t.kind === "number" || strongLtr(t)) add(t.from, t.to, LRI);
-      else if (MIRRORED.has(t.text)) add(t.from, t.to, MIRROR);
       // A sign keeps its shape, except a comparison such as `>=`, which is mirrored like `>`.
       else if (isSign(t) && t.to - t.from > 1 && (ARROWS.has(t.text) || !/[<>]/.test(t.text))) add(t.from, t.to, LRI);
     };
@@ -239,30 +234,6 @@
     return out;
   }
 
-  /** Wrap each arrow at the given ranges in a mirrored span. The text stays the same,
-   *  so the positions of the direction marks do not move. */
-  function mirror(el, ranges) {
-    if (!ranges.length) return;
-    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
-    var nodes = [], n;
-    while ((n = walker.nextNode())) nodes.push(n);
-    var base = 0, k = 0;
-    nodes.forEach(function (node) {
-      var len = node.data.length, end = base + len, inside = [];
-      while (k < ranges.length && ranges[k][1] <= end) { if (ranges[k][0] >= base) inside.push(ranges[k]); k++; }
-      // From the last, so the earlier offsets in this node stay right.
-      inside.reverse().forEach(function (r) {
-        var arrow = node.splitText(r[0] - base);
-        arrow.splitText(r[1] - r[0]);
-        var span = document.createElement("span");
-        span.className = "alburhan-mirrored";
-        arrow.parentNode.replaceChild(span, arrow);
-        span.appendChild(arrow);
-      });
-      base = end;
-    });
-  }
-
   /** Put the marks into the element's text, across its child elements. */
   function apply(el) {
     var text = el.textContent;
@@ -273,9 +244,8 @@
       if (LETTER.test(text) || !/[0-9]/.test(text)) { el.setAttribute("dir", "ltr"); return; }
     }
     el.setAttribute("dir", "rtl");
-    var marks = [], ranges = isolates(text, keywordStarts(el));
-    mirror(el, ranges.filter(function (r) { return r[2] === MIRROR; }).sort(function (a, b) { return a[0] - b[0]; }));
-    ranges.filter(function (r) { return r[2] !== MIRROR; }).forEach(function (r) {
+    var marks = [];
+    isolates(text, keywordStarts(el)).forEach(function (r) {
       marks.push({ at: r[0], mark: r[2], len: r[1] - r[0], open: true });
       marks.push({ at: r[1], mark: PDI, len: r[1] - r[0], open: false });
     });

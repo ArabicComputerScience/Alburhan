@@ -3,7 +3,7 @@ import AlBurhan
 -- Run: lake env lean tests/Explain.brhn   (no output means every check passed)
 
 /--
-info: رشح {α : Type} (p : α → منطقي) (l : قائمة α) : قائمة α
+info: رشح {α : Type} (p : α ← منطقي) (l : قائمة α) : قائمة α
 
 رشح (فعل أمر)
 يرشّح من القائمة العناصر التي يحقق فيها الشرط، أي يعطي `صحيح`، ويبقيها بترتيبها،
@@ -13,7 +13,7 @@ info: رشح {α : Type} (p : α → منطقي) (l : قائمة α) : قائم�
 افحص رشح
 
 /--
-info: List.length.{u_1} {α : Type u_1} : قائمة α → عدد
+info: List.length.{u_1} {α : Type u_1} : قائمة α ← عدد
 
 قائمة.طول (اسم)
 عدد عناصر القائمة.
@@ -35,7 +35,7 @@ info: مربع (س : عدد) : عدد
 افحص مربع
 
 -- without an Arabic explanation, the signature alone
-/-- info: Nat.add : عدد → عدد → عدد -/
+/-- info: Nat.add : عدد ← عدد ← عدد -/
 #guard_msgs in
 افحص Nat.add
 
