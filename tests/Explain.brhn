@@ -1,0 +1,49 @@
+import AlBurhan
+-- `افحص` shows the signature, then what the word is and what it does, in Arabic.
+-- Run: lake env lean tests/Explain.brhn   (no output means every check passed)
+
+/--
+info: رشح {α : Type} (p : α → منطقي) (l : قائمة α) : قائمة α
+
+رشح (فعل أمر)
+يرشّح من القائمة العناصر التي يحقق فيها الشرط، أي يعطي `صحيح`، ويبقيها بترتيبها،
+ويترك الباقي: `رشح زوجي [1, 2, 3, 4]` هي `[2, 4]`.
+-/
+#guard_msgs in
+افحص رشح
+
+/--
+info: List.length.{u_1} {α : Type u_1} : قائمة α → عدد
+
+قائمة.طول (اسم)
+عدد عناصر القائمة.
+-/
+#guard_msgs in
+افحص قائمة.طول
+
+-- a definition of the file, with its own explanation
+/-- مربع (اسم)
+مربع العدد: حاصل ضربه في نفسه. -/
+عرف مربع (س : عدد) : عدد =: س * س
+/--
+info: مربع (س : عدد) : عدد
+
+مربع (اسم)
+مربع العدد: حاصل ضربه في نفسه.
+-/
+#guard_msgs in
+افحص مربع
+
+-- without an Arabic explanation, the signature alone
+/-- info: Nat.add : عدد → عدد → عدد -/
+#guard_msgs in
+افحص Nat.add
+
+-- `صف` still works, and says its new name
+/--
+warning: `«صف»` has been deprecated: `صف` أصبحت `رشح`
+---
+info: [2, 4]
+-/
+#guard_msgs in
+قيم صف زوجي [1, 2, 3, 4]

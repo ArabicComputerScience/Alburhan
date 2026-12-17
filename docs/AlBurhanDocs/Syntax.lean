@@ -343,7 +343,7 @@ These are names, not keywords. A highlighter may color the types differently.
   * `حول`
   * `List.map` (function first)
 *
-  * `صف`
+  * `رشح`
   * `List.filter` (predicate first)
 *
   * `اطو`

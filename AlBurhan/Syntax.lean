@@ -1,4 +1,5 @@
 import AlBurhan.Parser
+import AlBurhan.Explain
 /-!
 # الكلمات المفتاحية للغة «البرهان»
 
@@ -239,7 +240,15 @@ elab tk:"افحص " t:term : command => liftTermElabM do
     if let some c := (← resolveGlobalName id.getId).head?.map (·.1) then
       if (← getEnv).contains c then
         let sig ← PrettyPrinter.ppSignature c
-        logInfoAt tk (arabizeOutput (toString sig.fmt))
+        -- then what the word is and what it does, in Arabic (AlBurhan/Explain.lean)
+        let own : Option String ← findDocString? (← getEnv) c
+        let own := own.filter fun (d : String) => d.any fun (ch : Char) => 0x0600 ≤ ch.val && ch.val ≤ 0x06FF
+        let doc : Option String := (libraryExplanation id.getId.toString).orElse fun _ => own
+        let shown := arabizeOutput (toString sig.fmt)
+        let msg : String := match doc with
+          | some d => shown ++ "\n\n" ++ d.trimAscii.toString
+          | none => shown
+        logInfoAt tk msg
         return
   -- أي حد آخر: نحسب نوعه.
   let e ← Term.elabTerm t none
