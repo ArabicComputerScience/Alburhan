@@ -196,4 +196,14 @@ run_cmd
 @[app_unexpander Option.none] def showNone : PrettyPrinter.Unexpander
   | `($_) => `(لاشيء)
 
+/-! `true` and `false` are shown, printed and written as AlBurhan writes them: `صحيح` and `خطأ`,
+in results (`قيم`), in lists, in `افحص` and in what a program prints. -/
+
+instance (priority := high) showBool : Repr Bool := ⟨fun b _ => if b then "صحيح" else "خطأ"⟩
+instance (priority := high) printBool : ToString Bool := ⟨fun b => if b then "صحيح" else "خطأ"⟩
+@[app_unexpander Bool.true] def showTrue : PrettyPrinter.Unexpander
+  | _ => `(صحيح)
+@[app_unexpander Bool.false] def showFalse : PrettyPrinter.Unexpander
+  | _ => `(خطأ)
+
 end AlBurhan

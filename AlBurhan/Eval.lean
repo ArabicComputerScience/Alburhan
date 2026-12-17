@@ -46,7 +46,7 @@ def evalStatement : CommandElab := fun stx => do
   let r ← try liftTermElabM (decideStatement stx[1]) catch _ => pure none
   set before
   match r with
-  | some b => logInfoAt stx[0] (toString b)
+  | some b => logInfoAt stx[0] (if b then "صحيح" else "خطأ")
   | none => throwUnsupportedSyntax
 
 end AlBurhan

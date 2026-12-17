@@ -8,32 +8,32 @@ import AlBurhan
 عرف مضاعف_اثنين (ن : عدد) : عبارة := ن % 2 = 0
 عرف كلاهما : عبارة := شرط_1 ∧ مضاعف_اثنين 10
 
-/-- info: true -/
+/-- info: صحيح -/
 #guard_msgs in
 قيم شرط_1
 
-/-- info: false -/
+/-- info: خطأ -/
 #guard_msgs in
 قيم شرط_2
 
-/-- info: true -/
+/-- info: صحيح -/
 #guard_msgs in
 قيم مضاعف_اثنين 4
 
-/-- info: false -/
+/-- info: خطأ -/
 #guard_msgs in
 قيم مضاعف_اثنين 7
 
-/-- info: true -/
+/-- info: صحيح -/
 #guard_msgs in
 قيم كلاهما
 
-/-- info: false -/
+/-- info: خطأ -/
 #guard_msgs in
 قيم ¬ شرط_1
 
 -- what Lean already did stays the same
-/-- info: true -/
+/-- info: صحيح -/
 #guard_msgs in
 قيم 1 < 3
 
