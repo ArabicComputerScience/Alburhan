@@ -1,0 +1,53 @@
+import AlBurhan
+-- `قيم` of a statement defined by `عرف`: AlBurhan opens the definition, as Lean
+-- does by itself for `قيم 1 < 3`.
+-- Run: lake env lean tests/Statements.brhn   (no output means every check passed)
+
+عرف شرط_1 : عبارة := 1 = 1
+عرف شرط_2 =: 1 > 3
+عرف مضاعف_اثنين (ن : عدد) : عبارة := ن % 2 = 0
+عرف كلاهما : عبارة := شرط_1 ∧ مضاعف_اثنين 10
+
+/-- info: true -/
+#guard_msgs in
+قيم شرط_1
+
+/-- info: false -/
+#guard_msgs in
+قيم شرط_2
+
+/-- info: true -/
+#guard_msgs in
+قيم مضاعف_اثنين 4
+
+/-- info: false -/
+#guard_msgs in
+قيم مضاعف_اثنين 7
+
+/-- info: true -/
+#guard_msgs in
+قيم كلاهما
+
+/-- info: false -/
+#guard_msgs in
+قيم ¬ شرط_1
+
+-- what Lean already did stays the same
+/-- info: true -/
+#guard_msgs in
+قيم 1 < 3
+
+/-- info: 7 -/
+#guard_msgs in
+قيم 3 + 4
+
+-- a statement that cannot be decided keeps Lean's message
+عرف كل_عدد : عبارة := ∀ ن : عدد, ن = ن
+/--
+error: failed to synthesize
+  «قابل_للبت» «كل_عدد»
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+-/
+#guard_msgs in
+قيم كل_عدد

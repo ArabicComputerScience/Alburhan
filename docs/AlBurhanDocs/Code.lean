@@ -63,6 +63,9 @@ def alignToken (content : String) : AlignM (String × String) := do
     return ("", "")
   -- the engine adds it to the syntax of tactics
   if content == "colGe" then return ("", "")
+  -- and `(-19)` around a number given to a function as `-19`
+  if content == "(" && (st.toks.find? (·.stop > st.pos)).any (·.text == "-") then return ("", "")
+  if content == ")" && st.pos.byteIdx > 0 && (at' st.src ⟨st.pos.byteIdx - 1⟩).isDigit then return ("", "")
   let some t := st.toks.find? fun t => t.stop > st.pos | return ("", "")
   let start := if t.start > st.pos then t.start else st.pos
   let gap := sub st.src st.pos start
