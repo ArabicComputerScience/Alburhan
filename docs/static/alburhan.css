@@ -161,3 +161,6 @@ header { color: var(--verso-text-color); }
    looks like a mistake. The result still opens under the mouse, and warnings
    and errors keep their line. */
 html .hl.lean .has-info.information { --verso--region-indicator-color: transparent; }
+
+/* An arrow in Arabic code, mirrored so that it points at the result (alburhan-rtl.js). */
+.alburhan-mirrored { display: inline-block; transform: scaleX(-1); }
