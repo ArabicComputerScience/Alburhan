@@ -234,6 +234,21 @@
     return out;
   }
 
+  /** Lean's own writing (`{ltrCode}[…]`, docs/AlBurhanDocs/Wordmark.lean): left to right as Lean
+   *  reads it, each Arabic word its own right-to-left island, so `عدد → نص` shows عدد on the
+   *  left and the arrow going right, to نص. */
+  function leftToRight(el) {
+    el.setAttribute("dir", "ltr");
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walker.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      node.data = node.data.replace(/[\u0600-\u06FF\u0750-\u077F_]+/g, function (w) {
+        return ARABIC.test(w) ? RLI + w + PDI : w;
+      });
+    });
+    el.classList.add("alburhan-bidi");
+  }
+
   /** Put the marks into the element's text, across its child elements. */
   function apply(el) {
     var text = el.textContent;
@@ -362,6 +377,7 @@
     });
     document.querySelectorAll("code").forEach(function (el) {
       if (el.closest(".alburhan-bidi")) return;
+      if (el.closest(".alburhan-ltr")) { leftToRight(el); return; }
       apply(el);
       if (el.parentElement && el.parentElement.tagName === "PRE" || el.classList.contains("block")) {
         if (!el.hasAttribute("dir")) el.setAttribute("dir", "ltr");

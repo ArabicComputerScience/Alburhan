@@ -53,4 +53,22 @@ def alburhan.inline_to_string : InlineToString
     guard (v.name.getId ∈ [`alburhan, ``alburhan])
     some (languageName ((stx.reprint.getD "").contains "+latin"))
 
+/- Lean's own writing in an Arabic page, laid out left to right as Lean reads it:
+`{ltrCode}[`عدد → نص`]` shows عدد on the left and نص on the right, the arrow going to the result.
+`static/alburhan-rtl.js` lays the code inside out left to right (`alburhan-ltr`), each Arabic word
+its own island. -/
+inline_extension Inline.ltr where
+  traverse := fun _ _ _ => pure none
+  toTeX := some fun go _ _ content => content.mapM go
+  toHtml :=
+    open Verso.Output.Html in
+    some fun go _ _ content => do
+      pure {{<bdi class="alburhan-ltr" dir="ltr">{{← content.mapM go}}</bdi>}}
+
+/-- `{ltrCode}[`عدد → نص`]`: Lean's own writing, left to right (see `Inline.ltr`). -/
+@[role]
+def ltrCode : RoleExpanderOf Unit
+  | (), content => do
+    ``(Verso.Doc.Inline.other AlBurhanDocs.Inline.ltr #[$[$(← content.mapM elabInline)],*])
+
 end AlBurhanDocs
