@@ -359,6 +359,13 @@ def translate (tokens : TokenTable) (toks : Array Tok) : Array (Option String) :
           out := out.set! i (some "=>")
           arrows := arrows.set! t.depth false
       | "=:" => out := out.set! i (some ":=")
+      | "-" =>
+        -- `القيمة_المطلقة -19`: a minus after a space and right before a number is the
+        -- number's sign, not a subtraction (`س - 1` and `س-1` subtract). Lean gets `(-19)`.
+        if let (some p, some n) := (prev?, toks[i+1]?) then
+          if !t.glued && n.glued && n.kind == .lit && (at' n.text 0).isDigit && !n.newline &&
+              (p.kind == .word || p.kind == .lit) then
+            out := (out.set! i (some "(-")).set! (i+1) (some (n.text ++ ")"))
       | "،" => out := out.set! i (some ",")
       | "؛" => out := out.set! i (some ";")
       | "؟" => out := out.set! i (some "?")

@@ -1,0 +1,26 @@
+import AlBurhan
+-- A minus after a space and right before a number is the number's sign:
+-- `ف -19` is `ف (-19)`. `س - 1` and `س-1` still subtract.
+-- Run: lake env lean tests/Minus.brhn   (no output means every check passed)
+
+عرف القيمة_المطلقة (س : عدد_صحيح) : عدد_صحيح := إذا س ≤ 0 فإن -س وإلا س
+example : القيمة_المطلقة -19 = 19 := rfl
+example : القيمة_المطلقة -19 + 1 = 20 := rfl
+example : القيمة_المطلقة (-19) = 19 := rfl
+
+عرف جمع (أ ب : عدد_صحيح) : عدد_صحيح := أ + ب
+example : جمع -2 -3 = -5 := rfl
+example : جمع 10 -4 = 6 := rfl
+example : (جمع 1 2) -3 = 0 := rfl   -- after a bracket it subtracts
+
+-- subtraction, written as before
+عرف ن : عدد_صحيح := 10
+example : ن - 1 = 9 := rfl
+example : ن-1 = 9 := rfl
+example : ن - -1 = 11 := rfl
+example : -3 + ن = 7 := rfl
+example : [1, -2, 3].length = 3 := rfl
+example : (-1.5 : Float) < 0 := by native_decide
+
+-- `لاشيء` is `none`
+example : ([] : قائمة عدد).head? = لاشيء := rfl

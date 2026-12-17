@@ -142,7 +142,7 @@ Binders (`arBinder`) can be written as `س`, `(س ص : T)`, `{ن : T}` or `{ن}`
   * `خطأ`
   * `false`
 *
-  * `لا_شيء`
+  * `لاشيء`
   * `none`
 *
   * `بعض` _t_

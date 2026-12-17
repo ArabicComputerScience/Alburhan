@@ -52,7 +52,7 @@ def wrapFun (b : TSyntax `arBinder) (body : Term) : MacroM Term :=
 
 macro "صحيح" : term => `(true)
 macro "خطأ" : term => `(false)
-macro "لا_شيء" : term => `(none)
+macro "لاشيء" : term => `(none)
 macro:lead "بعض " t:term:max : term => `(some $t)
 
 /-- `أ و ب` -/

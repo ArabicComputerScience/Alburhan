@@ -17,7 +17,7 @@ jobs:
         uses: leanprover/lean-action@v1
       - name: Check the examples and tests
         run: |
-          for f in examples/Examples.brhn examples/Examples2.brhn examples/Lean/*.brhn tests/Arrows.brhn tests/Coverage.lean tests/Examples.lean tests/RoundTrip.lean; do
+          for f in examples/Examples.brhn examples/Examples2.brhn examples/Lean/*.brhn tests/Arrows.brhn tests/Minus.brhn tests/Coverage.lean tests/Examples.lean tests/RoundTrip.lean; do
             echo "== $f"
             lake env lean "$f"
           done

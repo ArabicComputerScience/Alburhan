@@ -136,7 +136,7 @@ def libraryNames : String := "
 قائمة.مدى = List.range
 قائمة.لكل_عنصر = List.forM
 اختياري.بعض = Option.some
-اختياري.لا_شيء = Option.none
+اختياري.لاشيء = Option.none
 اختياري.وإلا_فهو = Option.getD
 مصفوفة.حجم = Array.size
 مصفوفة.ادفع = Array.push
@@ -194,6 +194,6 @@ run_cmd
   | `($_ $x) => `(بعض $x)
   | _ => throw ()
 @[app_unexpander Option.none] def showNone : PrettyPrinter.Unexpander
-  | `($_) => `(لا_شيء)
+  | `($_) => `(لاشيء)
 
 end AlBurhan
